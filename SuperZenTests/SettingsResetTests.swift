@@ -4,7 +4,7 @@ import Testing
 @testable import SuperZen
 
 @MainActor private func makeSuite() -> (UserDefaults, String) {
-  let name = "com.himudigonda.SuperZenTests.reset.\(UUID().uuidString)"
+  let name = TestDefaults.suiteName("reset")
   let suite = UserDefaults(suiteName: name)!
   SettingKey.registerDefaults(in: suite)
   return (suite, name)

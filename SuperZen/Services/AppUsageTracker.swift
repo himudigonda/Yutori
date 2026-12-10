@@ -84,6 +84,16 @@ final class AppUsageTracker {
     accumulators[key] = accumulator
   }
 
+  func pause(at timestamp: Date) {
+    settleCurrent(until: timestamp)
+    currentStartedAt = nil
+  }
+
+  func resume(at timestamp: Date) {
+    guard currentKey != nil, currentStartedAt == nil else { return }
+    currentStartedAt = timestamp
+  }
+
   func end(at timestamp: Date) -> [AppUsageEntry] {
     defer { reset() }
     settleCurrent(until: timestamp)

@@ -7,7 +7,7 @@ import Testing
 @MainActor
 struct DiagnosticsTests {
   @Test func homePathAndCustomImagePathNeverAppear() {
-    let name = "com.himudigonda.SuperZenTests.diagnostics.\(UUID().uuidString)"
+    let name = TestDefaults.suiteName("diagnostics")
     let defaults = UserDefaults(suiteName: name)!
     defer { defaults.removePersistentDomain(forName: name) }
     let home = "/Users/alice"

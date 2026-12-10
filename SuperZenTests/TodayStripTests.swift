@@ -8,7 +8,7 @@ import Testing
 @MainActor
 struct TodayStripTests {
   private func makeModel(container: ModelContainer, center: NotificationCenter) -> TodayStripModel {
-    let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.strip.\(UUID().uuidString)")!
+    let defaults = TestDefaults.make("strip")
     return TodayStripModel(
       context: { container.mainContext }, defaults: defaults, notificationCenter: center,
       liveActivity: { nil })

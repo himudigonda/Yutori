@@ -8,7 +8,7 @@ import Testing
 @MainActor
 @Suite struct AppLifecycleTests {
   private func makeDefaults() -> (UserDefaults, String) {
-    let name = "lifecycle.\(UUID().uuidString)"
+    let name = TestDefaults.suiteName("lifecycle")
     return (UserDefaults(suiteName: name)!, name)
   }
 

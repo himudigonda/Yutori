@@ -8,10 +8,15 @@ struct OnboardingView: View {
   @AppStorage(SettingKey.launchAtLogin) private var launchAtLogin = false
 
   @State private var step: OnboardingStep
+  @State private var opensAtLogin: Bool
+  @State private var loginNote: String?
+  private let loginItem: LaunchManager
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  init(initialStep: OnboardingStep = .welcome) {
+  init(initialStep: OnboardingStep = .welcome, loginItem: LaunchManager = .shared) {
     _step = State(initialValue: initialStep)
+    _opensAtLogin = State(initialValue: loginItem.unavailableReason == nil)
+    self.loginItem = loginItem
   }
 
   private var difficulty: BreakDifficulty {
@@ -191,13 +196,11 @@ struct OnboardingView: View {
           subtitle: String(
             localized: "Recommended, so your eyes are looked after every day.",
             comment: "Onboarding launch at login toggle subtitle"),
-          isOn: $launchAtLogin
+          isOn: $opensAtLogin
         )
-        .disabled(LaunchManager.shared.unavailableReason != nil)
-        if let reason = LaunchManager.shared.unavailableReason ?? LaunchManager.shared.failureNote
-          ?? LaunchManager.shared.approvalNote
-        {
-          ValidationNote(reason)
+        .disabled(loginItem.unavailableReason != nil)
+        if let note = loginItem.unavailableReason ?? loginNote {
+          ValidationNote(note)
         }
         CardDivider()
         SettingRow(
@@ -207,11 +210,6 @@ struct OnboardingView: View {
             comment: "Onboarding shortcut hint subtitle with the start break shortcut"))
       }
       .zenSurface(cornerRadius: ZenRadius.md)
-      .onAppear { launchAtLogin = LaunchManager.shared.isEnabled }
-      .onChange(of: launchAtLogin) { _, newValue in
-        let actual = LaunchManager.shared.setLaunchAtLogin(newValue)
-        if actual != newValue { launchAtLogin = actual }
-      }
     }
   }
 
@@ -250,12 +248,26 @@ struct OnboardingView: View {
 
   private func advance() {
     guard let next = step.next else {
-      LaunchManager.shared.setLaunchAtLogin(launchAtLogin)
+      launchAtLogin = Self.applyLoginChoice(opensAtLogin, to: loginItem)
+      if loginNote == nil, let note = Self.loginProblem(wanted: opensAtLogin, in: loginItem) {
+        loginNote = note
+        return
+      }
       hasCompletedOnboarding = true
       MainWindow.find()?.close()
       return
     }
     move(to: next)
+  }
+
+  static func applyLoginChoice(_ wanted: Bool, to loginItem: LaunchManager) -> Bool {
+    guard loginItem.unavailableReason == nil else { return loginItem.isEnabled }
+    return loginItem.setLaunchAtLogin(wanted)
+  }
+
+  static func loginProblem(wanted: Bool, in loginItem: LaunchManager) -> String? {
+    guard wanted, loginItem.unavailableReason == nil else { return nil }
+    return loginItem.failureNote ?? loginItem.approvalNote
   }
 
   private func stepHeading(_ title: String, _ subtitle: String) -> some View {
@@ -281,7 +293,7 @@ struct OnboardingView: View {
         localized: "A short wait before you can skip. The recommended balance.", comment: "Onboarding difficulty blurb")
     case .hardcore:
       return String(
-        localized: "No skips, except during a call. Commit fully to every break.",
+        localized: "No skips, except during a call or by a 10 second emergency exit.",
         comment: "Onboarding difficulty blurb")
     }
   }

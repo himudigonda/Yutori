@@ -36,7 +36,7 @@ struct ScreenInteractionTests {
 
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
   private let locker = FakeLocker(outcome: false)
-  private let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.screens.\(UUID().uuidString)")!
+  private let defaults = TestDefaults.make("screens")
 
   private func makeManager(difficulty: BreakDifficulty = .casual) -> StateManager {
     for key in [
@@ -199,7 +199,7 @@ struct ScreenInteractionTests {
   }
 
   @Test func breakTipsNeverRepeatConsecutively() {
-    let suite = UserDefaults(suiteName: "tips-\(UUID().uuidString)")!
+    let suite = TestDefaults.make("tips")
     suite.set(true, forKey: SettingKey.breakTipsEnabled)
     var last: String?
     for _ in 0..<40 {

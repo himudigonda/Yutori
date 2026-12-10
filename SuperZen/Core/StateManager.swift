@@ -16,6 +16,7 @@ final class StateManager: ObservableObject {
   @Published private(set) var dayProgressEnabled = false
   @Published private(set) var menuBar = MenuBarSnapshot.initial
   @Published private(set) var needsSetup = false
+  @Published private(set) var emergencyExit = EmergencyExitCountdown()
 
   private(set) var session: SessionState
 
@@ -31,6 +32,7 @@ final class StateManager: ObservableObject {
   private static let hotkeyRetryInterval = 30
   private var ticksSinceHotkeyRetry = 0
   private var heartbeat: AnyCancellable?
+  private var emergencyExitTask: Task<Void, Never>?
   private var awaitingOnboarding = false
   private var defaultsObserver: AnyCancellable?
   private var systemObserver: SystemActivityObserver?
@@ -90,6 +92,30 @@ final class StateManager: ObservableObject {
 
   func startBreak() { send(.startBreak) }
   func skipBreak() { send(.skipBreak) }
+  func emergencyExitBreak() { send(.emergencyExit) }
+
+  func toggleEmergencyExit() {
+    guard case .onBreak = session.phase else { return }
+    emergencyExit.toggle()
+    emergencyExitTask?.cancel()
+    guard emergencyExit.isRunning else { return }
+    emergencyExitTask = Task { [weak self] in
+      while self?.emergencyExit.isRunning == true {
+        do { try await Task.sleep(for: .seconds(1)) } catch { return }
+        self?.advanceEmergencyExit()
+      }
+    }
+  }
+
+  func advanceEmergencyExit() {
+    if emergencyExit.tick() { emergencyExitBreak() }
+  }
+
+  private func dropEmergencyExit() {
+    guard emergencyExit.isRunning else { return }
+    emergencyExitTask?.cancel()
+    emergencyExit = EmergencyExitCountdown()
+  }
   func togglePause() { send(.togglePause) }
   func extendBreak(by seconds: TimeInterval) { send(.extendBreak(seconds)) }
   func snoozeNudge(by seconds: TimeInterval? = nil) { send(.snooze(seconds)) }
@@ -162,6 +188,7 @@ final class StateManager: ObservableObject {
   }
 
   private func publish() {
+    if case .onBreak = session.phase {} else { dropEmergencyExit() }
     let now = clock.now
     let newStatus = AppStatus(phase: session.phase)
     if status != newStatus { status = newStatus }

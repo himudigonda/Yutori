@@ -5,6 +5,7 @@ enum SettingsSections {
     SettingKey.hasCompletedOnboarding,
     SettingKey.launchAtLogin,
     SettingKey.wellnessCadenceVersion,
+    SettingKey.automaticUpdateChecks,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {

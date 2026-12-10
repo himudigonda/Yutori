@@ -46,9 +46,17 @@ struct BreakOverlayView: View {
         if let tip { BreakTipView(tip: tip) }
       }
 
-      ViewThatFits(in: .horizontal) {
-        HStack(spacing: ZenSpacing.md) { actions }
-        VStack(spacing: ZenSpacing.md) { actions }
+      VStack(spacing: ZenSpacing.lg) {
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: ZenSpacing.md) { actions }
+          VStack(spacing: ZenSpacing.md) { actions }
+        }
+
+        if stateManager.difficulty == .hardcore && !stateManager.canSkip {
+          EmergencyExitButton(remaining: stateManager.emergencyExit.remaining) {
+            stateManager.toggleEmergencyExit()
+          }
+        }
       }
     }
     .frame(maxWidth: ZenOverlayMetrics.contentMaxWidth)

@@ -24,7 +24,7 @@ A native macOS menu bar app that paces your screen time with the **20-20-20 rule
 3. Launch it. SuperZen lives in the menu bar and has no Dock icon. A short onboarding sets your focus block length and break style.
 4. If the release is not notarized, macOS will refuse to open it the first time. Open **System Settings, Privacy & Security**, choose **Open Anyway**, then confirm. The release notes say which kind of build you have.
 
-SuperZen does not update itself. **About, Updates** opens the latest release; quit SuperZen, then replace the copy in Applications.
+SuperZen does not install updates by itself. **About, Updates** checks for a newer version when you ask, or at launch and once a day if you switch on **Check automatically** (off by default), and links to the download. Quit SuperZen, then replace the copy in Applications.
 
 ## Uninstall
 
@@ -53,10 +53,10 @@ SuperZen asks for **no special permissions**.
 * **Typing and idle detection** read only how many seconds have passed since your last keyboard or mouse input (`CGEventSource`). No keystrokes are read or stored.
 * **The cursor nudge** follows the pointer with standard `NSEvent` mouse-move monitors.
 * **App usage in Insights** records the name of the frontmost app from `NSWorkspace` while you focus. You can turn it off in Advanced.
-* **Waiting during calls** asks Core Audio which processes are using a microphone. No audio is read.
+* **Waiting during calls** asks Core Audio which processes are using a microphone, and Core Media I/O whether a camera is running. No audio or video is read.
 * **Waiting during fullscreen apps** reads the position and size of the frontmost app's windows, never their contents or titles.
 
-Everything is stored locally with SwiftData. There are no accounts, no analytics service and no network calls.
+Everything is stored locally with SwiftData. There are no accounts and no analytics service. The only network request SuperZen makes is the update check, which asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.
 
 ---
 
@@ -79,7 +79,7 @@ Three break styles decide how firm skipping is:
 
 * **Casual:** skip any time.
 * **Balanced:** skip after a short wait (half the break by default, never more than a fixed cap).
-* **Hardcore:** no skipping or snoozing, except that a break can be skipped during a call.
+* **Hardcore:** no skipping or snoozing. The two ways out are a skip during a call, and an emergency exit that waits 10 seconds and records the break as skipped.
 
 ### Wellness reminders
 

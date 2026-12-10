@@ -14,7 +14,7 @@ private func temporaryStoreURL() throws -> URL {
 
 @MainActor
 private func isolatedDefaults() -> UserDefaults {
-  let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.\(UUID().uuidString)")!
+  let defaults = TestDefaults.make("telemetry")
   SettingKey.registerDefaults(in: defaults)
   defaults.set(false, forKey: SettingKey.dataRetentionEnabled)
   return defaults
@@ -277,6 +277,17 @@ struct TelemetryServiceTests {
     #expect(setAside.allSatisfy { !left.contains($0) })
     #expect(left.contains("notes.corrupt-1"))
     #expect(left.contains("telemetry.store"))
+  }
+
+  @Test func idleTimeIsNotCreditedToTheFrontmostApp() throws {
+    let tracker = AppUsageTracker()
+    let service = TelemetryService(saveDelay: .milliseconds(5), appUsage: tracker)
+    service.attach(container.mainContext, defaults: isolatedDefaults(), now: start)
+    play([.focusStarted], on: service, from: start)
+    tracker.activate(name: "Editor", bundleIdentifier: "test.editor", at: start)
+    play([.activeTime(90), .idleTime(60), .idleTime(60), .activeTime(30), .focusEnded], on: service, from: start)
+    let usage = try container.mainContext.fetch(FetchDescriptor<WorkBlockAppUsage>())
+    #expect(usage.map(\.activeSeconds) == [120])
   }
 
   @Test func appUsageOffRecordsNoRows() throws {

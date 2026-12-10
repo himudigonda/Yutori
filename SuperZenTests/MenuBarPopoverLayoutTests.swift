@@ -8,7 +8,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct MenuBarPopoverLayoutTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.popover.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("popover")
   private let defaults: UserDefaults
 
   init() {

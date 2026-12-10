@@ -109,7 +109,7 @@ struct OverlayCoordinatorTests {
 @MainActor
 @Suite(.serialized)
 struct HotkeyCenterTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.hotkeys.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("hotkeys")
   private let defaults: UserDefaults
   private let registrar = FakeHotkeyRegistrar()
 
@@ -238,7 +238,7 @@ struct HotkeyCenterTests {
 @MainActor
 struct HotkeySuspensionTests {
   @Test func hotkeysStayOffUntilEveryRecorderHasFinished() {
-    let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.\(UUID().uuidString)")!
+    let defaults = TestDefaults.make("platform")
     let center = HotkeyCenter(registrar: FakeHotkeyRegistrar(), defaults: defaults)
     center.reload()
     center.suspend()

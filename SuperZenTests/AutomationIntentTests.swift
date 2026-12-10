@@ -7,7 +7,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct AutomationIntentTests {
-  private let defaults = UserDefaults(suiteName: "automation.\(UUID().uuidString)")!
+  private let defaults = TestDefaults.make("automation")
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
 
   private func makeManager(onboarded: Bool = true) -> StateManager {

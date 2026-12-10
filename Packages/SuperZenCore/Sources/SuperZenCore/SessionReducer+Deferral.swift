@@ -14,7 +14,7 @@ extension Reducer {
     guard isDeferralEnabled else { return false }
     let context = state.context
     return isListedAppFrontmost
-      || (deferral.duringCalls && context.isMicrophoneInUse)
+      || (deferral.duringCalls && context.isCallInProgress)
       || (deferral.duringFullscreen && context.isFullscreenAppFrontmost)
   }
 

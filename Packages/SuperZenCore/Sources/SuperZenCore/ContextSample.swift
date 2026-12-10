@@ -2,14 +2,14 @@ import Foundation
 
 public struct ContextSample: Equatable, Sendable {
   public var frontmostBundleID: String?
-  public var isMicrophoneInUse: Bool
+  public var isCallInProgress: Bool
   public var isFullscreenAppFrontmost: Bool
 
   public init(
-    frontmostBundleID: String? = nil, isMicrophoneInUse: Bool = false, isFullscreenAppFrontmost: Bool = false
+    frontmostBundleID: String? = nil, isCallInProgress: Bool = false, isFullscreenAppFrontmost: Bool = false
   ) {
     self.frontmostBundleID = frontmostBundleID
-    self.isMicrophoneInUse = isMicrophoneInUse
+    self.isCallInProgress = isCallInProgress
     self.isFullscreenAppFrontmost = isFullscreenAppFrontmost
   }
 

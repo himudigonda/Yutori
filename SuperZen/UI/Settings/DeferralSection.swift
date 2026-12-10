@@ -88,7 +88,7 @@ struct DeferralSection: View {
         LabeledToggle(
           String(localized: "During calls", comment: "Deferral settings row title"),
           subtitle: String(
-            localized: "Waits while an app is using the microphone",
+            localized: "Waits while the microphone or camera is in use",
             comment: "Deferral settings row subtitle for the call switch"),
           isOn: $duringCalls)
         CardDivider()

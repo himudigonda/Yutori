@@ -27,6 +27,7 @@ struct Reducer {
     case .settingsChanged(let settings): apply(settings)
     case .startBreak: startBreakOnRequest()
     case .skipBreak: skip()
+    case .emergencyExit: emergencyExit()
     case .snooze(let duration): snooze(duration ?? timer.snoozeDuration)
     case .extendBreak(let seconds): extendBreak(by: seconds)
     case .togglePause: togglePause()

@@ -5,7 +5,7 @@ import Testing
 @testable import SuperZen
 
 private func isolatedDefaults() -> (UserDefaults, String) {
-  let name = "com.himudigonda.SuperZenTests.catalog.\(UUID().uuidString)"
+  let name = TestDefaults.suiteName("catalog")
   return (UserDefaults(suiteName: name)!, name)
 }
 

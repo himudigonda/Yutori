@@ -6,9 +6,9 @@ import Testing
 private let keynote = ContextSample(frontmostBundleID: "com.apple.iWork.Keynote")
 private let zoom = ContextSample(frontmostBundleID: "us.zoom.xos")
 private let editor = ContextSample(frontmostBundleID: "com.apple.dt.Xcode")
-private let onCall = ContextSample(frontmostBundleID: "com.apple.dt.Xcode", isMicrophoneInUse: true)
+private let onCall = ContextSample(frontmostBundleID: "com.apple.dt.Xcode", isCallInProgress: true)
 private let busy = ContextSample(
-  frontmostBundleID: "com.apple.iWork.Keynote", isMicrophoneInUse: true, isFullscreenAppFrontmost: true)
+  frontmostBundleID: "com.apple.iWork.Keynote", isCallInProgress: true, isFullscreenAppFrontmost: true)
 private let fullscreen = ContextSample(frontmostBundleID: "com.apple.dt.Xcode", isFullscreenAppFrontmost: true)
 
 private func deferring(cap: TimeInterval = 600, recheck: TimeInterval = 15) -> Settings {

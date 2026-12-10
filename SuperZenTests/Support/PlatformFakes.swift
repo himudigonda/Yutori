@@ -120,9 +120,8 @@ final class AnnouncementRecorder {
 @MainActor
 enum StateManagerStub {
   static func make() -> StateManager {
-    let suite = "com.himudigonda.SuperZenTests.stub.\(UUID().uuidString)"
     return StateManager(
-      defaults: UserDefaults(suiteName: suite)!, effects: RecordingEffects(),
+      defaults: TestDefaults.make("stub"), effects: RecordingEffects(),
       locker: FakeLocker(), hotkeyRegistrar: FakeHotkeyRegistrar(), startsAutomatically: false)
   }
 }

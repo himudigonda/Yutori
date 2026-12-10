@@ -97,6 +97,10 @@ enum TelemetryStore {
     preconditionFailure("SwiftData cannot create any container for the telemetry schema")
   }
 
+  static func keepsHistory(_ container: ModelContainer) -> Bool {
+    !container.configurations.allSatisfy(\.isStoredInMemoryOnly)
+  }
+
   static func makeInMemoryContainer() throws -> ModelContainer {
     try open(ModelConfiguration(schema: schema, isStoredInMemoryOnly: true), usesMigrationPlan: true)
   }

@@ -28,7 +28,7 @@ final class RecordingEffects: SessionEffectPerforming {
 @MainActor
 @Suite(.serialized)
 struct StateManagerTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("state-manager")
   private let defaults: UserDefaults
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
   private let effects = RecordingEffects()

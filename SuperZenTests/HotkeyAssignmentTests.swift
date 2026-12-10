@@ -7,7 +7,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct HotkeyAssignmentTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.assign.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("assign")
   private let defaults: UserDefaults
   private let registrar = FakeHotkeyRegistrar()
 
@@ -83,7 +83,7 @@ struct HotkeyAssignmentTests {
     center.assign("⌃⌥⌘K", to: .startBreak)
     center.assign("⌃⌥⌘L", to: .skipBreak)
     center.resetToDefaults()
-    #expect(center.combos == HotkeyCenter.combos(in: UserDefaults(suiteName: "\(suiteName).empty")!))
+    #expect(center.combos == HotkeyCenter.combos(in: TestDefaults.make("empty")))
     #expect(registrar.active[.startBreak] == Hotkey(SettingsCatalog.shortcutStartBreakDefault))
   }
 

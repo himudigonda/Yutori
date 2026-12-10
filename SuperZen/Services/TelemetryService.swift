@@ -76,6 +76,11 @@ final class TelemetryService {
     let isOpen = recorder.sessionID != nil
     if wasOpen && !isOpen { store(usage: appUsage.end(at: now)) }
     if !wasOpen && isOpen && usageTrackingActive { appUsage.begin(at: now) }
+    switch event {
+    case .activeTime(let seconds): appUsage.resume(at: now.addingTimeInterval(-seconds))
+    case .idleTime(let seconds): appUsage.pause(at: now.addingTimeInterval(-seconds))
+    default: break
+    }
     store(records)
     pruneIfNewDay(at: now)
 

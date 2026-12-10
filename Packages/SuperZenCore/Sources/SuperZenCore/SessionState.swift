@@ -82,7 +82,7 @@ public struct SessionState: Equatable, Sendable {
     case .casual: return true
     case .hardcore:
       return currentBreak != nil && settings.deferral.isActive && settings.deferral.duringCalls
-        && context.isMicrophoneInUse
+        && context.isCallInProgress
     case .balanced: return skipLockRemaining(at: now) <= 0
     }
   }

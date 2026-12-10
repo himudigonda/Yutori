@@ -16,6 +16,7 @@ struct MenuBarPopover: View {
       } else {
         session
       }
+      UpdateNotice(checker: UpdateChecker.shared)
       ZenDivider()
       footer
     }

@@ -18,6 +18,16 @@ struct InsightsView: View {
         viewModel: viewModel,
         range: rangeBinding,
         onDeleteHistory: { confirmingClear = true })
+      if !TelemetryStore.keepsHistory(modelContext.container) {
+        Card {
+          SettingRow(
+            String(localized: "History is not being saved", comment: "Insights warning title"),
+            subtitle: String(
+              localized: "SuperZen could not open its history file. What you see here is lost when you quit.",
+              comment: "Insights warning shown when history can only be kept in memory"),
+            icon: "exclamationmark.triangle")
+        }
+      }
       if let outcome = viewModel.clearOutcome {
         InsightsClearBanner(outcome: outcome, viewModel: viewModel)
           .transition(ZenTransition.slide(insertion: .top, removal: .top, reduceMotion: reduceMotion))

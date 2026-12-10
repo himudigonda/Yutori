@@ -12,7 +12,7 @@ struct DeferralSectionTests {
     override var canBecomeKey: Bool { true }
   }
 
-  private let suiteName = "com.himudigonda.SuperZenTests.deferral-section.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("deferral-section")
   private let defaults: UserDefaults
 
   init() {

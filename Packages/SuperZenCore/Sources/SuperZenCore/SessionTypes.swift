@@ -167,6 +167,7 @@ public enum SessionEvent: Equatable, Sendable {
   case settingsChanged(Settings)
   case startBreak
   case skipBreak
+  case emergencyExit
   case snooze(TimeInterval?)
   case extendBreak(TimeInterval)
   case togglePause

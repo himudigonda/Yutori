@@ -84,6 +84,7 @@ enum SettingKey {
   static let plannedBreaks = LegacyKey.plannedBreaks.rawValue
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
+  static let automaticUpdateChecks = "automaticUpdateChecks"
 
   /// Every settings key above, in one place. Used by the test suite to snapshot and
   /// restore the real UserDefaults domain around each test (the test target's TEST_HOST
@@ -107,6 +108,7 @@ enum SettingKey {
     shortcutSkipBreak, hasCompletedOnboarding, longBreakDuration, longBreakEvery, typingDeferralCap,
     wellnessCadenceVersion, maxPostpones, snoozeDuration, deferralApps, deferralCap, deferralDuringCalls,
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
+    automaticUpdateChecks,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -172,6 +174,7 @@ enum SettingKey {
       dataRetentionEnabled: true,
       dataRetentionDays: SettingsCatalog.dataRetentionDaysDefault,
       appUsageTrackingEnabled: true,
+      automaticUpdateChecks: false,
       shortcutStartBreak: SettingsCatalog.shortcutStartBreakDefault,
       shortcutTogglePause: SettingsCatalog.shortcutTogglePauseDefault,
       shortcutSkipBreak: SettingsCatalog.shortcutSkipBreakDefault,

@@ -14,7 +14,7 @@ struct BreakBannerTests {
   private let announcer = AnnouncementRecorder()
   private let scheduler = ManualScheduler()
   private let coordinator: OverlayCoordinator
-  private let suiteName = "com.himudigonda.SuperZenTests.banner.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("banner")
   private let defaults: UserDefaults
 
   init() {

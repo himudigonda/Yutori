@@ -24,7 +24,7 @@ extension Reducer {
   }
 
   mutating func playSound(_ cue: SoundCue) {
-    guard !(deferral.isActive && deferral.duringCalls && state.context.isMicrophoneInUse) else { return }
+    guard !(deferral.isActive && deferral.duringCalls && state.context.isCallInProgress) else { return }
     emit(.play(cue))
   }
 
@@ -120,9 +120,7 @@ extension Reducer {
     switch state.phase {
     case .onBreak(let session):
       guard state.canSkip(at: now) else { return }
-      emit(.hideOverlays)
-      if session.kind == .long { state.cyclesSinceLongBreak = session.cyclesBeforeBreak }
-      finishBreak(session, completed: false, rested: session.elapsed(at: now))
+      abandonBreak(session)
     case .nudge:
       guard state.settings.skipPolicy.difficulty != .hardcore else { return }
       let kind = state.nextBreakKind
@@ -135,6 +133,17 @@ extension Reducer {
     default:
       return
     }
+  }
+
+  mutating func emergencyExit() {
+    guard case .onBreak(let session) = state.phase, state.settings.skipPolicy.difficulty == .hardcore else { return }
+    abandonBreak(session)
+  }
+
+  private mutating func abandonBreak(_ session: BreakSession) {
+    emit(.hideOverlays)
+    if session.kind == .long { state.cyclesSinceLongBreak = session.cyclesBeforeBreak }
+    finishBreak(session, completed: false, rested: session.elapsed(at: now))
   }
 
   mutating func snooze(_ duration: TimeInterval) {

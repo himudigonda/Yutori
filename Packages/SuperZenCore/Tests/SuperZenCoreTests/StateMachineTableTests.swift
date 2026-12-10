@@ -95,7 +95,7 @@ extension Phase {
       .tick(.present), .tick(.typing), .tick(.away(for: 500)), .suspend(.sleep), .suspend(.screenLock),
       .resume(.sleep), .resume(.sessionSwitch), .settingsChanged(settings), .settingsChanged(Settings()),
       .startBreak, .skipBreak, .snooze(nil), .snooze(30), .snooze(-1), .snooze(0), .extendBreak(10),
-      .extendBreak(-10), .extendBreak(0), .togglePause, .togglePause,
+      .extendBreak(-10), .extendBreak(0), .togglePause, .togglePause, .emergencyExit,
     ]
     for event in events {
       var harness = setup.build()

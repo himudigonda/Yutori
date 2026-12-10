@@ -1,5 +1,6 @@
 import AppKit
 import CoreAudio
+import CoreMediaIO
 
 enum MicrophoneActivity {
   // CoreSpeech listens for "Hey Siri" on its own, which is not a call.
@@ -46,6 +47,39 @@ enum MicrophoneActivity {
     let length = proc_pidpath(processID, &buffer, UInt32(buffer.count))
     guard length > 0 else { return nil }
     return String(bytes: buffer.prefix(Int(length)).map { UInt8(bitPattern: $0) }, encoding: .utf8)
+  }
+}
+
+enum CameraActivity {
+  static func isAnyCameraRunning() -> Bool {
+    devices().contains(where: isRunning)
+  }
+
+  private static func address(_ selector: Int) -> CMIOObjectPropertyAddress {
+    CMIOObjectPropertyAddress(
+      mSelector: CMIOObjectPropertySelector(selector),
+      mScope: CMIOObjectPropertyScope(kCMIOObjectPropertyScopeGlobal),
+      mElement: CMIOObjectPropertyElement(kCMIOObjectPropertyElementMain))
+  }
+
+  private static func devices() -> [CMIOObjectID] {
+    var list = address(kCMIOHardwarePropertyDevices)
+    var byteCount: UInt32 = 0
+    let system = CMIOObjectID(kCMIOObjectSystemObject)
+    guard CMIOObjectGetPropertyDataSize(system, &list, 0, nil, &byteCount) == 0, byteCount > 0 else { return [] }
+    var devices = [CMIOObjectID](repeating: 0, count: Int(byteCount) / MemoryLayout<CMIOObjectID>.size)
+    var used: UInt32 = 0
+    guard CMIOObjectGetPropertyData(system, &list, 0, nil, byteCount, &used, &devices) == 0 else { return [] }
+    return devices
+  }
+
+  private static func isRunning(_ device: CMIOObjectID) -> Bool {
+    var property = address(kCMIODevicePropertyDeviceIsRunningSomewhere)
+    var running: UInt32 = 0
+    var used: UInt32 = 0
+    let byteCount = UInt32(MemoryLayout<UInt32>.size)
+    let status = CMIOObjectGetPropertyData(device, &property, 0, nil, byteCount, &used, &running)
+    return status == 0 && running != 0
   }
 }
 

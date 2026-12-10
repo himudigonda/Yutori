@@ -47,19 +47,22 @@ final class FrontmostContext: ContextProviding {
   private let clock: any WallClock
   private let frontmost: @MainActor () -> (bundleID: String?, pid: pid_t?)
   private let microphone: @MainActor () -> Bool
+  private let camera: @MainActor () -> Bool
   private let fullscreen: @MainActor (pid_t) -> Bool
-  private var microphoneProbe = ExpiringProbe<Bool>(lifetime: FrontmostContext.probeLifetime)
+  private var callProbe = ExpiringProbe<Bool>(lifetime: FrontmostContext.probeLifetime)
   private var fullscreenProbe = ExpiringProbe<pid_t>(lifetime: FrontmostContext.probeLifetime)
 
   init(
     clock: any WallClock = SystemClock(),
     frontmost: @escaping @MainActor () -> (bundleID: String?, pid: pid_t?) = FrontmostContext.workspaceFrontmost,
     microphone: @escaping @MainActor () -> Bool = MicrophoneActivity.isAnyInputRunning,
+    camera: @escaping @MainActor () -> Bool = CameraActivity.isAnyCameraRunning,
     fullscreen: @escaping @MainActor (pid_t) -> Bool = FullscreenDetector.hasFullscreenWindow(ownedBy:)
   ) {
     self.clock = clock
     self.frontmost = frontmost
     self.microphone = microphone
+    self.camera = camera
     self.fullscreen = fullscreen
   }
 
@@ -68,14 +71,14 @@ final class FrontmostContext: ContextProviding {
     let now = clock.now
     var sample = ContextSample(frontmostBundleID: app.bundleID)
     guard settings.isActive else {
-      microphoneProbe.invalidate()
+      callProbe.invalidate()
       fullscreenProbe.invalidate()
       return sample
     }
     if settings.duringCalls {
-      sample.isMicrophoneInUse = microphoneProbe.value(at: now, probe: microphone)
+      sample.isCallInProgress = callProbe.value(at: now) { microphone() || camera() }
     } else {
-      microphoneProbe.invalidate()
+      callProbe.invalidate()
     }
     if settings.duringFullscreen, let pid = app.pid, pid != ProcessInfo.processInfo.processIdentifier {
       sample.isFullscreenAppFrontmost = fullscreenProbe.value(for: pid, at: now) { fullscreen(pid) }

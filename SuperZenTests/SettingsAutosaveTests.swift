@@ -7,7 +7,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct SettingsAutosaveTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.autosave.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("autosave")
   private let defaults: UserDefaults
 
   init() {

@@ -7,7 +7,7 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct MenuBarTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.menubar.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("menubar")
   private let defaults: UserDefaults
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
 

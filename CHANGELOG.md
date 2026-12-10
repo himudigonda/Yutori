@@ -9,7 +9,11 @@
 * **Banner breaks**: in Appearance, Break style can show a break as a small banner at the top of the screen instead of covering it. Hardcore always uses the full screen.
 * **Snooze** is the one name for putting off a break, on the break screen, the banner, the reminder card and the menu bar. It keeps its place on the break screen and stays dimmed until it can be used.
 * **Fewer settings**: the daily wellness goal, goal guideline, scoring profile, forecast switch, interruption threshold and Prune Data button are gone. The quality score always uses the balanced weighting.
-* **Insights** sits second in the sidebar, and About links to the latest release, the issue tracker and the source.
+* **Check for updates** from About, or turn on a daily automatic check (off by default). The menu bar says when a newer version is out. SuperZen does not install it for you.
+* **Calls with a muted microphone** now hold breaks too: a running camera counts as a call.
+* **Emergency exit** on Hardcore: ask to leave, wait 10 seconds, and the break ends and is recorded as skipped. Press again to stay.
+* **Open at login** is on in onboarding unless you switch it off.
+* **Insights** sits second in the sidebar, and About links to the issue tracker and the source.
 * Wellness reminders stay for 2 seconds (3.5 for affirmations) instead of flashing past, and with **Dim screen** off they show a small card without covering the screen.
 
 ### 🐛 Bug Fixes
@@ -29,6 +33,7 @@
 * Recording a shortcut no longer triggers other shortcuts, and stops when you click away.
 * Dialogs keep keyboard focus, sliders show a focus ring, custom durations reject negative numbers, and a planned break cannot be added twice.
 * A failure to open at login is now explained.
+* Time away from the Mac is no longer counted as time in whichever app was in front.
 * The menu bar buttons are no longer cut off in German or French, and German addresses you informally throughout.
 
 ## [0.1.0] - 2026-11-03

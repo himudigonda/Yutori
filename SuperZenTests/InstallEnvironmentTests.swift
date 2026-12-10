@@ -9,6 +9,7 @@ private final class FakeLoginItem: LoginItemService {
 
   var isEnabled: Bool
   var registerFails = false
+  var needsApproval = false
   private(set) var registerCalls = 0
   private(set) var unregisterCalls = 0
 
@@ -143,5 +144,34 @@ struct InstallEnvironmentTests {
     let manager = LaunchManager(service: service, location: { .readOnlyVolume })
     #expect(manager.setLaunchAtLogin(false) == false)
     #expect(service.unregisterCalls == 1)
+  }
+}
+
+@MainActor
+struct OnboardingLoginChoiceTests {
+  @Test func theChoiceIsAppliedOnlyFromAnInstalledCopy() {
+    let installed = FakeLoginItem()
+    let manager = LaunchManager(service: installed, location: { .supported })
+    #expect(OnboardingView.applyLoginChoice(true, to: manager))
+    #expect(!OnboardingView.applyLoginChoice(false, to: manager))
+    #expect(installed.registerCalls == 1)
+    #expect(installed.unregisterCalls == 1)
+
+    let fromDiskImage = FakeLoginItem(isEnabled: true)
+    let refused = LaunchManager(service: fromDiskImage, location: { .readOnlyVolume })
+    #expect(OnboardingView.applyLoginChoice(false, to: refused))
+    #expect(fromDiskImage.unregisterCalls == 0)
+  }
+
+  @Test func onboardingStaysOpenOnlyWhenTheLoginItemNeedsAttention() {
+    let working = LaunchManager(service: FakeLoginItem(), location: { .supported })
+    _ = OnboardingView.applyLoginChoice(true, to: working)
+    #expect(OnboardingView.loginProblem(wanted: true, in: working) == nil)
+
+    let waiting = FakeLoginItem(isEnabled: true)
+    waiting.needsApproval = true
+    let pending = LaunchManager(service: waiting, location: { .supported })
+    #expect(OnboardingView.loginProblem(wanted: true, in: pending) == pending.approvalNote)
+    #expect(OnboardingView.loginProblem(wanted: false, in: pending) == nil)
   }
 }

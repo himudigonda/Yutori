@@ -14,7 +14,7 @@ struct BreakOverlayLabelTests {
 
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
   private let context = FakeContext()
-  private let suiteName = "com.himudigonda.SuperZenTests.labels.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("labels")
   private let defaults: UserDefaults
   private let laterX: CGFloat = 656
   private let buttonRowY: CGFloat = 532
@@ -113,7 +113,7 @@ struct BreakOverlayLabelTests {
     defer { defaults.removePersistentDomain(forName: suiteName) }
     manager.startBreak()
     #expect(!manager.breakOverlayCopy.showsLater)
-    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isCallInProgress: true)
     clock.advance(by: 1)
     manager.tick()
     #expect(manager.canSkip)
@@ -147,7 +147,7 @@ struct BreakOverlayLabelTests {
     let manager = makeManager(difficulty: .hardcore)
     defer { defaults.removePersistentDomain(forName: suiteName) }
     manager.startBreak()
-    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isCallInProgress: true)
     clock.advance(by: 1)
     manager.tick()
     #expect(manager.canSkip)

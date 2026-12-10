@@ -15005,36 +15005,6 @@
         }
       }
     },
-    "Waits while an app is using the microphone": {
-      "comment": "Deferral settings: during calls subtitle",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waits while an app is using the microphone"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Espera mientras una aplicación usa el micrófono"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attend tant qu'une app utilise le microphone"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wartet, solange eine App das Mikrofon verwendet"
-          }
-        }
-      }
-    },
     "In fullscreen apps": {
       "comment": "Deferral settings: switch title",
       "extractionState": "manual",
@@ -15875,36 +15845,6 @@
         }
       }
     },
-    "No skips, except during a call": {
-      "comment": "Break skip difficulty subtitle: hardcore",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No skips, except during a call"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin omitir, salvo en una llamada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune ignorée, sauf pendant un appel"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Überspringen, außer bei einem Anruf"
-          }
-        }
-      }
-    },
     "After this, you get the usual heads-up and the break starts.": {
       "comment": "Deferral settings note under the cap row",
       "extractionState": "manual",
@@ -16261,36 +16201,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Dauer darf höchstens %@ betragen."
-          }
-        }
-      }
-    },
-    "No skips, except during a call. Commit fully to every break.": {
-      "comment": "Onboarding difficulty blurb",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No skips, except during a call. Commit fully to every break."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin omitir, salvo en una llamada. Comprométete con cada pausa."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune ignorée, sauf pendant un appel. Engagez-vous à chaque pause."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Überspringen, außer bei einem Anruf. Halte jede Pause ein."
           }
         }
       }
@@ -16685,36 +16595,6 @@
         }
       }
     },
-    "Latest release": {
-      "comment": "About screen link label",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Latest release"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última versión"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernière version"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neueste Version"
-          }
-        }
-      }
-    },
     "Report a problem": {
       "comment": "About screen row title: issue tracker link",
       "extractionState": "manual",
@@ -16831,6 +16711,516 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Bereinigung läuft einmal täglich. Serien, Trends und Verlauf reichen nur so weit zurück."
+          }
+        }
+      }
+    },
+    "Waits while the microphone or camera is in use": {
+      "comment": "Deferral settings row subtitle for the call switch",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waits while the microphone or camera is in use"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espera mientras se usa el micrófono o la cámara"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attend tant que le micro ou la caméra est utilisé"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet, solange Mikrofon oder Kamera verwendet wird"
+          }
+        }
+      }
+    },
+    "No skips, except a call or emergency exit": {
+      "comment": "Break skip difficulty subtitle: hardcore",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except a call or emergency exit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo llamada o salida de emergencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf appel ou sortie d’urgence"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer Anruf oder Notausstieg"
+          }
+        }
+      }
+    },
+    "No skips, except during a call or by a 10 second emergency exit.": {
+      "comment": "Onboarding difficulty blurb",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except during a call or by a 10 second emergency exit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo durante una llamada o con una salida de emergencia de 10 segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf pendant un appel ou par une sortie d’urgence de 10 secondes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer während eines Anrufs oder per Notausstieg nach 10 Sekunden."
+          }
+        }
+      }
+    },
+    "Ends this break after a 10 second wait. Press again to stay.": {
+      "comment": "VoiceOver hint for the hardcore break screen emergency exit button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends this break after a 10 second wait. Press again to stay."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina este descanso tras 10 segundos de espera. Pulsa otra vez para quedarte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termine cette pause après 10 secondes d’attente. Appuyez à nouveau pour rester."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beendet diese Pause nach 10 Sekunden Wartezeit. Drücke erneut, um zu bleiben."
+          }
+        }
+      }
+    },
+    "Leaving in %llds. Press to stay": {
+      "comment": "Hardcore break screen emergency exit button while counting down, with seconds remaining",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving in %llds. Press to stay"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saliendo en %llds. Pulsa para quedarte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortie dans %llds. Appuyez pour rester"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ende in %llds. Drücken, um zu bleiben"
+          }
+        }
+      }
+    },
+    "Emergency exit": {
+      "comment": "Hardcore break screen button that ends the break after a wait",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency exit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida de emergencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortie d’urgence"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notausstieg"
+          }
+        }
+      }
+    },
+    "Check now": {
+      "comment": "About screen button that looks for a newer version",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt prüfen"
+          }
+        }
+      }
+    },
+    "Check automatically": {
+      "comment": "About screen switch for daily update checks",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check automatically"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar automáticamente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier automatiquement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch prüfen"
+          }
+        }
+      }
+    },
+    "SuperZen does not install updates by itself": {
+      "comment": "Update row before any check",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen does not install updates by itself"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen no instala actualizaciones por sí solo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen n’installe pas les mises à jour tout seul"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen installiert Updates nicht selbst"
+          }
+        }
+      }
+    },
+    "Checking…": {
+      "comment": "Update row while asking GitHub",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft…"
+          }
+        }
+      }
+    },
+    "You have the newest version": {
+      "comment": "Update row after a check found nothing newer",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have the newest version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tienes la versión más reciente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez la dernière version"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast die neueste Version"
+          }
+        }
+      }
+    },
+    "Version %@ is available": {
+      "comment": "Update row and menu bar notice naming the newer version",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ is available"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La versión %@ está disponible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La version %@ est disponible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ ist verfügbar"
+          }
+        }
+      }
+    },
+    "Could not check. Try again later.": {
+      "comment": "Update row after a failed check",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not check. Try again later."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo comprobar. Inténtalo más tarde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification impossible. Réessayez plus tard."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfung nicht möglich. Versuche es später erneut."
+          }
+        }
+      }
+    },
+    "Download": {
+      "comment": "Button that opens the release page for a newer version",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden"
+          }
+        }
+      }
+    },
+    "History is not being saved": {
+      "comment": "Insights warning title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History is not being saved"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El historial no se está guardando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique n’est pas enregistré"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Verlauf wird nicht gespeichert"
+          }
+        }
+      }
+    },
+    "SuperZen could not open its history file. What you see here is lost when you quit.": {
+      "comment": "Insights warning shown when history can only be kept in memory",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen could not open its history file. What you see here is lost when you quit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen no pudo abrir su archivo de historial. Lo que ves aquí se pierde al salir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen n’a pas pu ouvrir son fichier d’historique. Ce que vous voyez ici sera perdu à la fermeture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen konnte die Verlaufsdatei nicht öffnen. Was du hier siehst, geht beim Beenden verloren."
+          }
+        }
+      }
+    },
+    "Asks GitHub for the newest version at launch and daily. Nothing about you is sent.": {
+      "comment": "About screen subtitle for the automatic update check switch",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks GitHub for the newest version at launch and daily. Nothing about you is sent."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consulta a GitHub la versión más reciente al abrirse y a diario. No se envía nada sobre ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande à GitHub la dernière version à l’ouverture et chaque jour. Aucune donnée vous concernant n’est envoyée."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragt beim Start und täglich bei GitHub die neueste Version ab. Über dich wird nichts gesendet."
           }
         }
       }

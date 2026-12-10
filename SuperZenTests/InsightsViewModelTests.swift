@@ -12,7 +12,7 @@ private func november(_ day: Int, hour: Int, minute: Int = 0) -> Date {
 
 @MainActor
 private func insightsDefaults() -> UserDefaults {
-  let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.insights.\(UUID().uuidString)")!
+  let defaults = TestDefaults.make("insights")
   SettingKey.registerDefaults(in: defaults)
   defaults.set(false, forKey: SettingKey.dataRetentionEnabled)
   defaults.set(60, forKey: SettingKey.dailyFocusGoalMinutes)

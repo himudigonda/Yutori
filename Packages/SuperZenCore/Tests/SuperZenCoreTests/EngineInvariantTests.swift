@@ -84,12 +84,13 @@ private func randomActivity(_ generator: inout SeededGenerator) -> ActivitySampl
 }
 
 private func randomEvent(_ generator: inout SeededGenerator) -> SessionEvent {
-  switch Int.random(in: 0..<27, using: &generator) {
+  switch Int.random(in: 0..<28, using: &generator) {
   case 0: return .suspend(SuspendCause.allCases.randomElement(using: &generator) ?? .sleep)
   case 1, 2: return .resume(SuspendCause.allCases.randomElement(using: &generator) ?? .sleep)
   case 3: return .settingsChanged(randomSettings(&generator))
   case 4: return .startBreak
   case 5: return .skipBreak
+  case 15: return .emergencyExit
   case 6: return .snooze(Bool.random(using: &generator) ? nil : Double.random(in: -5...60, using: &generator))
   case 7: return .extendBreak(Double.random(in: -5...30, using: &generator))
   case 8: return .togglePause

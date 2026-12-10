@@ -61,7 +61,7 @@ import Testing
 
   @Test func soundsStayQuietDuringACallButTheBreakStillShows() {
     var harness = Harness(settings: quietSettings())
-    harness.send(.context(ContextSample(isMicrophoneInUse: true)))
+    harness.send(.context(ContextSample(isCallInProgress: true)))
     harness.clearEffects()
     harness.send(.startBreak)
     #expect(harness.visualEffects == [.showBreak(.short)])
@@ -71,7 +71,7 @@ import Testing
     var settings = quietSettings()
     settings.plannedBreaks = [PlannedBreak(id: "lunch", minuteOfDay: 12 * 60 + 1, weekdays: [2], duration: 600)]
     var harness = Harness(settings: settings)
-    harness.send(.context(ContextSample(isMicrophoneInUse: true)))
+    harness.send(.context(ContextSample(isCallInProgress: true)))
     harness.run(for: 90)
     #expect(harness.phase.isFocus)
     #expect(harness.state.plannedBreaksFired["lunch"] == nil)

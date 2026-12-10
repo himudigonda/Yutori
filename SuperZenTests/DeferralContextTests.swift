@@ -25,7 +25,7 @@ final class FakeContext: ContextProviding {
 @MainActor
 @Suite(.serialized)
 struct DeferralContextTests {
-  private let suiteName = "com.himudigonda.SuperZenTests.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("deferral-context")
   private let defaults: UserDefaults
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
   private let effects = RecordingEffects()
@@ -130,7 +130,7 @@ struct DeferralContextTests {
   }
 
   @Test func activeMicrophoneDefersWithAnEmptyListAndEndsWithTheCall() {
-    context.current = ContextSample(frontmostBundleID: "com.apple.dt.Xcode", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "com.apple.dt.Xcode", isCallInProgress: true)
     let manager = makeManager()
     defer { defaults.removePersistentDomain(forName: suiteName) }
     advance(manager, by: 1230)
@@ -148,7 +148,7 @@ struct DeferralContextTests {
     manager.startBreak()
     advance(manager, by: 3)
     #expect(!manager.canSkip)
-    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isCallInProgress: true)
     advance(manager, by: 1)
     #expect(manager.canSkip)
     manager.skipBreak()
@@ -161,7 +161,7 @@ struct DeferralContextTests {
     let manager = makeManager()
     defer { defaults.removePersistentDomain(forName: suiteName) }
     manager.startBreak()
-    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isCallInProgress: true)
     advance(manager, by: 2)
     #expect(!manager.canSkip)
     manager.skipBreak()
@@ -212,7 +212,7 @@ struct LiveContextProbeTests {
     let context = makeContext()
     let sample = context.sample(for: settings(calls: false, fullscreen: false, apps: ["us.zoom.xos"]))
     #expect(sample.frontmostBundleID == "com.apple.dt.Xcode")
-    #expect(!sample.isMicrophoneInUse)
+    #expect(!sample.isCallInProgress)
     #expect(!sample.isFullscreenAppFrontmost)
     #expect(microphoneCalls.count == 0)
     #expect(fullscreenCalls.count == 0)
@@ -221,7 +221,7 @@ struct LiveContextProbeTests {
   @Test func onlyTheEnabledProbeRuns() {
     let context = makeContext()
     let sample = context.sample(for: settings(calls: true, fullscreen: false))
-    #expect(sample.isMicrophoneInUse)
+    #expect(sample.isCallInProgress)
     #expect(!sample.isFullscreenAppFrontmost)
     #expect(microphoneCalls.count == 1)
     #expect(fullscreenCalls.count == 0)
@@ -244,7 +244,7 @@ struct LiveContextProbeTests {
     #expect(microphoneCalls.count == 1)
     #expect(fullscreenCalls.count == 1)
     microphoneCalls.answer = false
-    #expect(context.sample(for: both).isMicrophoneInUse == false)
+    #expect(context.sample(for: both).isCallInProgress == false)
     #expect(microphoneCalls.count == 2)
     #expect(fullscreenCalls.count == 2)
   }
@@ -252,12 +252,12 @@ struct LiveContextProbeTests {
   @Test func cacheHoldsAStaleAnswerUntilItExpires() {
     let context = makeContext()
     let calls = settings(calls: true, fullscreen: false)
-    #expect(context.sample(for: calls).isMicrophoneInUse)
+    #expect(context.sample(for: calls).isCallInProgress)
     microphoneCalls.answer = false
     clock.advance(by: 4.9)
-    #expect(context.sample(for: calls).isMicrophoneInUse)
+    #expect(context.sample(for: calls).isCallInProgress)
     clock.advance(by: 0.1)
-    #expect(!context.sample(for: calls).isMicrophoneInUse)
+    #expect(!context.sample(for: calls).isCallInProgress)
   }
 
   @Test func clockStepBackDoesNotFreezeTheCache() {

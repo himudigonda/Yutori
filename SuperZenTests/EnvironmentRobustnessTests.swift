@@ -40,7 +40,7 @@ private nonisolated let environments: [Environment] = [
 @Suite(.serialized)
 struct EnvironmentRobustnessTests {
   private func defaults() -> UserDefaults {
-    let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.env.\(UUID().uuidString)")!
+    let defaults = TestDefaults.make("env")
     SettingKey.registerDefaults(in: defaults)
     defaults.set(false, forKey: SettingKey.dataRetentionEnabled)
     return defaults

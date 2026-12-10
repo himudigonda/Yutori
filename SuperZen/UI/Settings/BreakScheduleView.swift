@@ -171,7 +171,7 @@ struct SuperZenBreakScheduleView: View {
         localized: "Wait, then skip", comment: "Break skip difficulty subtitle: balanced")
     case .hardcore:
       return String(
-        localized: "No skips, except during a call", comment: "Break skip difficulty subtitle: hardcore")
+        localized: "No skips, except a call or emergency exit", comment: "Break skip difficulty subtitle: hardcore")
     }
   }
 

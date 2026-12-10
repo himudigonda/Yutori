@@ -14,7 +14,7 @@ struct HardcoreCallSkipTests {
 
   private let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
   private let context = FakeContext()
-  private let suiteName = "com.himudigonda.SuperZenTests.hardcore.\(UUID().uuidString)"
+  private let suiteName = TestDefaults.suiteName("hardcore")
   private let defaults: UserDefaults
 
   init() {
@@ -74,7 +74,7 @@ struct HardcoreCallSkipTests {
     defer { window.close() }
     click(window, x: 550, y: 532)
     #expect(manager.status == .onBreak)
-    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isMicrophoneInUse: true)
+    context.current = ContextSample(frontmostBundleID: "us.zoom.xos", isCallInProgress: true)
     clock.advance(by: 1)
     manager.tick()
     settle()

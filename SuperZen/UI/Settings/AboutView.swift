@@ -37,10 +37,7 @@ struct AboutView: View {
       }
 
       Card {
-        linkRow(
-          String(localized: "Updates", comment: "About screen row title: newest release link"),
-          label: String(localized: "Latest release", comment: "About screen link label"),
-          address: "https://github.com/himudigonda/SuperZen/releases/latest")
+        UpdateRows(checker: UpdateChecker.shared)
         CardDivider()
         linkRow(
           String(localized: "Report a problem", comment: "About screen row title: issue tracker link"),
