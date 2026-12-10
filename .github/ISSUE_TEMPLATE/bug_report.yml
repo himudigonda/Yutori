@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in SuperZen does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: In SuperZen, open About and choose Copy diagnostics, then paste here. It holds the version, settings and record counts, with no file paths or app names.
+      render: text
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 15.5, MacBook Air M2, two displays
+    validations:
+      required: true

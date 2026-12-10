@@ -1,16 +1,18 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+adhoc := "CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="
+
 default:
     @just --list
 
 build:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' build
+    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' build {{adhoc}}
 
 test:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -skip-testing:SuperZenUITests test
+    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -skip-testing:SuperZenUITests test {{adhoc}}
 
 test-ui:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -only-testing:SuperZenUITests test
+    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -only-testing:SuperZenUITests test {{adhoc}}
 
 test-core:
     swift test --package-path Packages/SuperZenCore

@@ -125,7 +125,7 @@ test_notes_add_install_note_only_when_not_notarized() {
   local notes
   notes="$(release_notes 1.4.0 CHANGELOG.md)"
   assert_contains "$notes" "Release pipeline hardened."
-  assert_contains "$notes" "xattr -cr /Applications/SuperZen.app"
+  assert_contains "$notes" "xattr -dr com.apple.quarantine /Applications/SuperZen.app"
   export DEVELOPER_ID_APPLICATION="Developer ID Application: Test (ABCDE12345)" APPLE_TEAM_ID=ABCDE12345
   export NOTARY_APPLE_ID=dev@example.com NOTARY_PASSWORD=secret
   notes="$(release_notes 1.4.0 CHANGELOG.md)"

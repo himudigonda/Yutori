@@ -24,6 +24,22 @@ A native macOS menu bar app that paces your screen time with the **20-20-20 rule
 3. Launch it. SuperZen lives in the menu bar and has no Dock icon. A short onboarding sets your focus block length and break style.
 4. If the release is not notarized, macOS will refuse to open it the first time. Open **System Settings, Privacy & Security**, choose **Open Anyway**, then confirm. The release notes say which kind of build you have.
 
+SuperZen does not update itself. **About, Updates** opens the latest release; quit SuperZen, then replace the copy in Applications.
+
+## Uninstall
+
+1. If you turned on **Open at login**, turn it off in SuperZen's General settings.
+2. Quit SuperZen from the menu bar and move it from Applications to the Trash.
+3. To remove your history and settings as well:
+
+```bash
+rm -rf ~/Library/Application\ Support/SuperZen
+```
+
+```bash
+defaults delete com.himudigonda.SuperZen
+```
+
 ## Requirements
 
 * macOS 15 (Sequoia) or later.
@@ -36,7 +52,9 @@ SuperZen asks for **no special permissions**.
 * **Global shortcuts** use Carbon hotkeys (`RegisterEventHotKey`), so there is no Accessibility prompt.
 * **Typing and idle detection** read only how many seconds have passed since your last keyboard or mouse input (`CGEventSource`). No keystrokes are read or stored.
 * **The cursor nudge** follows the pointer with standard `NSEvent` mouse-move monitors.
-* **App usage in Insights** records the name of the frontmost app from `NSWorkspace` while you focus.
+* **App usage in Insights** records the name of the frontmost app from `NSWorkspace` while you focus. You can turn it off in Advanced.
+* **Waiting during calls** asks Core Audio which processes are using a microphone. No audio is read.
+* **Waiting during fullscreen apps** reads the position and size of the frontmost app's windows, never their contents or titles.
 
 Everything is stored locally with SwiftData. There are no accounts, no analytics service and no network calls.
 
@@ -51,6 +69,7 @@ Everything is stored locally with SwiftData. There are no accounts, no analytics
 * **Respectful of your flow.** If you are typing during the heads-up, the countdown holds on every surface until you pause, for at most 2 minutes.
 * **Stepping away counts.** If you are idle for at least 2 minutes (or the break length, if that is longer), it counts as a natural break and the next focus block starts fresh.
 * **Sleep, lock and user switching pause the timer**, so a closed lid never turns into fake focus time or an instant break on wake.
+* **A new day starts fresh.** Focus left over from before a long overnight pause or outside your schedule is not carried into the next block.
 
 ### The break screen
 
@@ -69,6 +88,7 @@ Short, non-activating pulses for posture, blinking, drinking water and an occasi
 ### Scheduling
 
 * **Focus schedule:** choose working hours and weekdays. Outside them SuperZen sleeps.
+* **Planned breaks:** a break at a set time on the days you choose. It starts right at that time, without the heads-up, and is skipped if a call or listed app holds it for more than 5 minutes.
 * **Quiet hours:** silence wellness reminders during a window, including one that crosses midnight.
 * **Day progress:** an optional menu bar bar or label showing how much of your workday is done.
 
@@ -121,7 +141,8 @@ git clone https://github.com/himudigonda/SuperZen.git
 cd SuperZen
 
 just build          # debug build
-just test           # app and UI tests through xcodebuild
+just test           # unit and integration tests through xcodebuild
+just test-ui        # launch tests; macOS asks to allow UI automation
 just lint           # swiftlint --strict
 just test-scripts   # shellcheck and the release script tests
 ```

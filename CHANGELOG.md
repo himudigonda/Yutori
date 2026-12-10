@@ -2,10 +2,34 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-10
+
 ### ✨ Changes
 
 * **Banner breaks**: in Appearance, Break style can show a break as a small banner at the top of the screen instead of covering it. Hardcore always uses the full screen.
-* **Later keeps its place** on the break screen and stays dimmed until it can be used, so the other buttons no longer move.
+* **Snooze** is the one name for putting off a break, on the break screen, the banner, the reminder card and the menu bar. It keeps its place on the break screen and stays dimmed until it can be used.
+* **Fewer settings**: the daily wellness goal, goal guideline, scoring profile, forecast switch, interruption threshold and Prune Data button are gone. The quality score always uses the balanced weighting.
+* **Insights** sits second in the sidebar, and About links to the latest release, the issue tracker and the source.
+* Wellness reminders stay for 2 seconds (3.5 for affirmations) instead of flashing past, and with **Dim screen** off they show a small card without covering the screen.
+
+### 🐛 Bug Fixes
+
+* The countdown holds on every surface while you type, snooze limits apply everywhere, and shortcuts and links only act when the action makes sense.
+* The menu bar no longer offers to start a break before onboarding is finished.
+* Locking and unlocking the screen is noticed at once, and a time zone change applies without a relaunch.
+* Fullscreen apps are detected on displays with a notch.
+* An idle microphone, a combined audio device or Siri listening no longer counts as a call.
+* Opening an installed copy takes over from one still running from the DMG.
+* A `superzen://pause` link can no longer dismiss a locked break, and pausing for zero minutes reports failure.
+* Snoozing a planned or long break brings the same break back, and changing break lengths leaves a running planned break alone.
+* A new day no longer inherits yesterday's focus, and **Until tomorrow** is no longer cut to 24 hours.
+* Exporting from Insights keeps tracking app usage for the current block.
+* The trend is hidden when your retention window has already removed the period it would compare against.
+* Deleting history also removes damaged stores that were set aside.
+* Recording a shortcut no longer triggers other shortcuts, and stops when you click away.
+* Dialogs keep keyboard focus, sliders show a focus ring, custom durations reject negative numbers, and a planned break cannot be added twice.
+* A failure to open at login is now explained.
+* The menu bar buttons are no longer cut off in German or French, and German addresses you informally throughout.
 
 ## [0.1.0] - 2026-11-03
 
@@ -58,7 +82,7 @@ A ground-up rebuild. The timer, telemetry, overlays, settings, menu bar and Insi
 * Starting a break or opening SuperZen from the menu bar closes the popover, and focus returns to the app you were in when the break ends.
 * Only one copy of SuperZen runs at a time.
 * A shortcut held by another app recovers on its own once that app lets go of it.
-* Installs from before 2.0 that never changed their break settings keep their 25 minute focus and 5 minute break instead of moving to 20-20-20.
+* Installs from earlier builds that never changed their break settings keep their 25 minute focus and 5 minute break instead of moving to 20-20-20.
 * Turning on launch at login during onboarding reflects what is already set, so finishing onboarding cannot remove an existing login item.
 * A heads-up as long as the focus block no longer pins the nudge for the whole block. Custom durations have sensible minimums.
 * Day progress accepts overnight windows, and the Appearance screen says when a custom break image has gone missing.

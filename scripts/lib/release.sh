@@ -133,13 +133,13 @@ release_notes() {
 
 ## Installation note
 
-This build is not notarized by Apple, so macOS may say SuperZen "is damaged" or "cannot be opened". Drag SuperZen into Applications, then run:
+This build is not notarized by Apple, so macOS blocks it the first time. Drag SuperZen into Applications and open it once, then open System Settings, Privacy & Security, and choose **Open Anyway**.
+
+If macOS says SuperZen "is damaged" and offers no Open Anyway button, check the DMG against the published SHA-256 checksum, then run:
 
 ```bash
-xattr -cr /Applications/SuperZen.app
+xattr -dr com.apple.quarantine /Applications/SuperZen.app
 ```
-
-Or open System Settings, Privacy & Security, and choose Open Anyway.
 EOF
   fi
 }
