@@ -164,6 +164,18 @@ private func nyDate(_ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute
     #expect(none.trend == nil)
   }
 
+  @Test func trendIsHiddenWhenRetentionAlreadyRemovedPartOfTheComparison() {
+    let data = TelemetrySnapshot(activity: [
+      span(from: utcDate(2026, 11, 2, 9), seconds: 3600),
+      span(from: utcDate(2026, 10, 26, 9), seconds: 1800),
+    ])
+    var configuration = config()
+    configuration.historyStart = mondayNoon.addingTimeInterval(-7 * 86_400)
+    #expect(utcCalculator.compute(.week, at: mondayNoon, data: data, configuration: configuration).trend == nil)
+    configuration.historyStart = mondayNoon.addingTimeInterval(-14 * 86_400)
+    #expect(utcCalculator.compute(.week, at: mondayNoon, data: data, configuration: configuration).trend == 1.0)
+  }
+
   @Test func fetchStartCoversComparisonAndStreak() {
     let start = utcCalculator.fetchStart(for: .month, at: mondayNoon, streakLookbackDays: 35)
     #expect(start == utcDate(2026, 9, 4))

@@ -27,12 +27,6 @@ struct GeneralSettingsView: View {
   @AppStorage(SettingKey.dailyFocusGoalMinutes) private var dailyFocusGoalMinutes = SettingsCatalog
     .dailyFocusGoalDefault
   @AppStorage(SettingKey.dailyBreakGoalCount) private var dailyBreakGoalCount = SettingsCatalog.dailyBreakGoalDefault
-  @AppStorage(SettingKey.dailyWellnessGoalCount) private var dailyWellnessGoalCount = SettingsCatalog
-    .dailyWellnessGoalDefault
-  @AppStorage(SettingKey.insightsShowGoalLine) private var insightsShowGoalLine = true
-  @AppStorage(SettingKey.insightScoringProfile) private var insightScoringProfile: String = SettingsCatalog
-    .scoringProfileDefault
-  @AppStorage(SettingKey.insightsForecastEnabled) private var insightsForecastEnabled = true
 
   private var scheduleIssues: [SettingsIssue] {
     SettingsValidation.issues(in: .standard).filter { $0.section == .general }
@@ -46,7 +40,9 @@ struct GeneralSettingsView: View {
           isOn: $launchAtLogin
         )
         .disabled(LaunchManager.shared.unavailableReason != nil)
-        if let reason = LaunchManager.shared.unavailableReason ?? LaunchManager.shared.approvalNote {
+        if let reason = LaunchManager.shared.unavailableReason ?? LaunchManager.shared.failureNote
+          ?? LaunchManager.shared.approvalNote
+        {
           ValidationNote(reason)
         }
       }
@@ -176,38 +172,6 @@ struct GeneralSettingsView: View {
               String(localized: "\($0) breaks", comment: "Daily break goal option, plural count")
             })
         }
-        CardDivider()
-        SettingRow(String(localized: "Daily wellness goal", comment: "Goals settings row title")) {
-          MenuPicker(
-            String(localized: "Daily wellness goal", comment: "Goals settings row title"),
-            selection: $dailyWellnessGoalCount,
-            options: SettingsCatalog.dailyWellnessGoalOptions,
-            label: {
-              String(
-                localized: "\($0) reminders", comment: "Daily wellness goal option, plural count")
-            })
-        }
-        CardDivider()
-        LabeledToggle(
-          String(localized: "Show goal guideline in Insights", comment: "Goals settings row title"),
-          isOn: $insightsShowGoalLine)
-        CardDivider()
-        SettingRow(
-          String(localized: "Insight scoring profile", comment: "Goals settings row title"),
-          subtitle: String(
-            localized: "Choose whether SuperZen prioritizes focus intensity, recovery, or balance",
-            comment: "Goals settings row subtitle for insight scoring profile")
-        ) {
-          MenuPicker(
-            String(localized: "Insight scoring profile", comment: "Goals settings row title"),
-            selection: $insightScoringProfile,
-            options: SettingsCatalog.scoringProfiles,
-            label: { SettingsCatalog.scoringProfileDisplayName($0) })
-        }
-        CardDivider()
-        LabeledToggle(
-          String(localized: "Enable focus goal forecast", comment: "Goals settings row title"),
-          isOn: $insightsForecastEnabled)
       }
     }
   }

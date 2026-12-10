@@ -107,60 +107,6 @@ private struct ZenPressReportingStyle: ButtonStyle {
   }
 }
 
-struct ZenCheckboxStyle: ToggleStyle {
-  func makeBody(configuration: Configuration) -> some View {
-    ZenCheckboxBody(configuration: configuration)
-  }
-}
-
-private struct ZenCheckboxBody: View {
-  let configuration: ToggleStyleConfiguration
-  @Environment(\.isEnabled) private var isEnabled
-  @State private var isHovered = false
-
-  var body: some View {
-    Button {
-      configuration.isOn.toggle()
-    } label: {
-      HStack(spacing: ZenSpacing.sm) {
-        ZStack {
-          RoundedRectangle(cornerRadius: ZenRadius.xs / 2, style: .continuous)
-            .fill(configuration.isOn ? AnyShapeStyle(ZenColor.primary) : AnyShapeStyle(Color.clear))
-          RoundedRectangle(cornerRadius: ZenRadius.xs / 2, style: .continuous)
-            .strokeBorder(
-              configuration.isOn ? AnyShapeStyle(Color.clear) : AnyShapeStyle(ZenColor.onSurfaceVariant), lineWidth: 2)
-          if configuration.isOn {
-            Image(systemName: "checkmark")
-              .font(ZenFont.labelSmall)
-              .foregroundStyle(ZenColor.onPrimary)
-              .accessibilityHidden(true)
-          }
-        }
-        .frame(width: 18, height: 18)
-        .background {
-          Circle().fill(ZenColor.onSurface).frame(width: 40, height: 40)
-            .opacity(isHovered && isEnabled ? ZenStateLayer.hover : 0)
-        }
-        configuration.label
-          .font(ZenFont.bodyMedium)
-          .foregroundStyle(ZenColor.onSurface)
-      }
-      .contentShape(Rectangle())
-      .opacity(isEnabled ? 1 : ZenStateLayer.disabledContent)
-    }
-    .buttonStyle(.plain)
-    .onHover { isHovered = $0 }
-    .accessibilityRepresentation {
-      Toggle(isOn: configuration.$isOn) { configuration.label }
-        .toggleStyle(.checkbox)
-    }
-  }
-}
-
 extension ToggleStyle where Self == ZenSwitchStyle {
   static var zenSwitch: ZenSwitchStyle { ZenSwitchStyle() }
-}
-
-extension ToggleStyle where Self == ZenCheckboxStyle {
-  static var zenCheckbox: ZenCheckboxStyle { ZenCheckboxStyle() }
 }

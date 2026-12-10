@@ -12,7 +12,8 @@ struct KeyboardShortcutsView: View {
         ForEach(Array(HotkeyAction.allCases.enumerated()), id: \.element) { index, action in
           if index > 0 { CardDivider() }
           ShortcutRow(
-            title: action.title, shortcut: binding(for: action), issue: issue(for: action))
+            title: action.title, shortcut: binding(for: action), issue: issue(for: action),
+            onRecordingChange: { recording in recording ? hotkeys.suspend() : hotkeys.resume() })
         }
         CardDivider()
         SettingRow(
@@ -64,6 +65,7 @@ struct ShortcutRow: View {
   let title: String
   @Binding var shortcut: String
   var issue: HotkeyIssue?
+  var onRecordingChange: (Bool) -> Void = { _ in }
   @State private var isRecording = false
   @State private var monitor: Any?
 
@@ -75,6 +77,9 @@ struct ShortcutRow: View {
       }
     }
     .onDisappear { stopRecording() }
+    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in
+      stopRecording()
+    }
   }
 
   private var recorder: some View {
@@ -106,14 +111,21 @@ struct ShortcutRow: View {
       return
     }
     isRecording = true
-    monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+    onRecordingChange(true)
+    monitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .leftMouseUp]) { event in
+      guard event.type == .keyDown else {
+        Task { @MainActor in stopRecording() }
+        return event
+      }
       handleEvent(event)
       return nil
     }
   }
 
   private func stopRecording() {
+    guard isRecording else { return }
     isRecording = false
+    onRecordingChange(false)
     if let localMonitor = monitor {
       NSEvent.removeMonitor(localMonitor)
       monitor = nil
@@ -128,8 +140,8 @@ struct ShortcutRow: View {
       return
     }
     guard !modifiers.isEmpty, KeyCodes.label(for: keyCode) != nil else { return }
-    shortcut = Hotkey(keyCode: keyCode, modifiers: modifiers).description
     stopRecording()
+    shortcut = Hotkey(keyCode: keyCode, modifiers: modifiers).description
   }
 }
 

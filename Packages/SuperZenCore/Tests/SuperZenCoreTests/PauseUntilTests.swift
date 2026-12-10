@@ -84,7 +84,7 @@ private func userPause(_ harness: Harness) -> Pause? {
     harness.send(.pause(for: 0.2))
     #expect(userPause(harness)?.until == harness.now.addingTimeInterval(1))
     harness.send(.pause(for: 1e12))
-    #expect(userPause(harness)?.until == harness.now.addingTimeInterval(Settings.maximumDuration))
+    #expect(userPause(harness)?.until == harness.now.addingTimeInterval(Settings.maximumPauseDuration))
   }
 
   @Test func scheduleAndSystemPausesIgnoreTheRequest() {

@@ -95,10 +95,10 @@ struct PopoverActionButton: View {
     Button(action: action) {
       Label(title, systemImage: symbol)
         .lineLimit(1)
-        .minimumScaleFactor(0.85)
+        .minimumScaleFactor(0.75)
         .frame(maxWidth: .infinity)
     }
-    .buttonStyle(style)
+    .buttonStyle(ZenButtonStyle(kind: style.kind, size: style.size, fillsWidth: true))
     .disabled(!isEnabled)
   }
 }

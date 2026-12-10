@@ -194,7 +194,9 @@ struct OnboardingView: View {
           isOn: $launchAtLogin
         )
         .disabled(LaunchManager.shared.unavailableReason != nil)
-        if let reason = LaunchManager.shared.unavailableReason {
+        if let reason = LaunchManager.shared.unavailableReason ?? LaunchManager.shared.failureNote
+          ?? LaunchManager.shared.approvalNote
+        {
           ValidationNote(reason)
         }
         CardDivider()

@@ -6,6 +6,7 @@ enum CommandRouter {
   @discardableResult
   static func handle(_ url: URL, on manager: StateManager, defaults: UserDefaults = .standard) -> Bool {
     guard let command = RemoteCommand(url: url) else { return false }
+    if case .pause = command, manager.menuBar.isOnBreak, !manager.canSkip { return false }
     return perform(command, on: manager, defaults: defaults)
   }
 
@@ -21,7 +22,7 @@ enum CommandRouter {
       guard actions.canSkip else { return false }
       manager.skipBreak()
     case .pause(let minutes):
-      guard actions.canPause else { return false }
+      guard actions.canPause, (minutes ?? 1) > 0 else { return false }
       manager.pause(for: minutes.map { TimeInterval($0) * 60 })
     case .resume:
       guard case .paused(let pause) = manager.session.phase, pause.reason == .user else { return false }

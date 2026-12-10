@@ -37,9 +37,7 @@ extension InsightsViewModel {
         kind: .quality,
         title: String(localized: "Quality", comment: "Insights KPI title"),
         value: result.hasData ? "\(result.qualityScore)" : InsightsFormat.noValue,
-        caption: String(
-          localized: "\(SettingsCatalog.scoringProfileDisplayName(configuration.profile.rawValue)) score out of 100",
-          comment: "Insights KPI caption: scoring profile"),
+        caption: String(localized: "Score out of 100", comment: "Insights KPI caption under the quality score"),
         progress: result.hasData ? Double(result.qualityScore) / 100 : nil,
         icon: "checkmark.seal"),
     ]

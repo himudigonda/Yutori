@@ -5,8 +5,8 @@ public enum WellnessKind: String, CaseIterable, Codable, Sendable {
 
   public var displayDuration: TimeInterval {
     switch self {
-    case .posture, .blink, .water: return 0.75
-    case .affirmation: return 2.0
+    case .posture, .blink, .water: return 2
+    case .affirmation: return 3.5
     }
   }
 }

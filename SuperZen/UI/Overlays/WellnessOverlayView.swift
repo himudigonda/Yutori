@@ -59,11 +59,16 @@ struct WellnessOverlayView: View {
     }
     .frame(maxWidth: ZenOverlayMetrics.contentMaxWidth)
     .padding(ZenSpacing.xxxl)
+    .background {
+      if !dimScreenWellness {
+        RoundedRectangle(cornerRadius: ZenRadius.xxl, style: .continuous).fill(ZenColor.overlayScrim)
+      }
+    }
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .overlayContentScale()
     .background {
-      ZenBackgroundView(atmosphereColors: ZenPalette.wellnessAtmosphere(type))
       if dimScreenWellness {
+        ZenBackgroundView(atmosphereColors: ZenPalette.wellnessAtmosphere(type))
         Rectangle().fill(ZenColor.overlayScrim).ignoresSafeArea()
       }
     }

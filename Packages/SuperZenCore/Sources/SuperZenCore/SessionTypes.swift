@@ -38,6 +38,11 @@ public struct ActivitySample: Equatable, Sendable {
   public var isTyping: Bool { secondsSinceKeyboard < Self.typingWindow }
 }
 
+public struct OwedBreak: Equatable, Sendable {
+  public var kind: BreakKind
+  public var duration: TimeInterval
+}
+
 public struct FocusBlock: Equatable, Sendable {
   public var deadline: Date
   public var startedAt: Date?

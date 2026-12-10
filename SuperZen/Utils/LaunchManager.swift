@@ -47,6 +47,8 @@ final class LaunchManager {
 
   var isEnabled: Bool { service.isEnabled }
 
+  private(set) var failureNote: String?
+
   var unavailableReason: String? { location().launchAtLoginExplanation }
 
   var approvalNote: String? {
@@ -64,6 +66,7 @@ final class LaunchManager {
       return isEnabled
     }
     guard enabled != isEnabled else { return enabled }
+    failureNote = nil
     do {
       if enabled {
         try service.register()
@@ -71,6 +74,9 @@ final class LaunchManager {
         try service.unregister()
       }
     } catch {
+      failureNote = String(
+        localized: "macOS couldn't change the login item. Check System Settings, General, Login Items.",
+        comment: "Launch at login could not be turned on or off")
       logger.error("Launch at login update failed: \(error.localizedDescription, privacy: .public)")
     }
     return isEnabled

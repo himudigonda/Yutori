@@ -33,8 +33,6 @@ enum SettingKey {
   static let affirmationEnabled = LegacyKey.affirmationEnabled.rawValue
   static let affirmationFrequency = LegacyKey.affirmationFrequency.rawValue
   static let focusIdleThreshold = LegacyKey.focusIdleThreshold.rawValue
-  static let interruptionThreshold = "interruptionThreshold"
-  static let insightScoringProfile = "insightScoringProfile"
   static let breakBackground = "breakBackground"  // one of SettingsCatalog.breakBackgroundOptions
   static let blurBackground = "blurBackground"
   static let customImagePath = "customImagePath"
@@ -64,8 +62,6 @@ enum SettingKey {
   static let quietHoursEndMinute = LegacyKey.quietHoursEndMinute.rawValue
   static let dailyFocusGoalMinutes = "dailyFocusGoalMinutes"
   static let dailyBreakGoalCount = "dailyBreakGoalCount"
-  static let dailyWellnessGoalCount = "dailyWellnessGoalCount"
-  static let insightsShowGoalLine = "insightsShowGoalLine"
   static let uiAccentPalette = "uiAccentPalette"
   static let uiContrastProfile = "uiContrastProfile"
   static let forceResetFocusAfterBreak = LegacyKey.forceResetFocusAfterBreak.rawValue
@@ -73,7 +69,6 @@ enum SettingKey {
   static let wellnessDurationMultiplier = LegacyKey.wellnessDurationMultiplier.rawValue
   static let dataRetentionEnabled = "dataRetentionEnabled"
   static let dataRetentionDays = "dataRetentionDays"
-  static let insightsForecastEnabled = "insightsForecastEnabled"
   static let appUsageTrackingEnabled = "appUsageTrackingEnabled"
   static let shortcutStartBreak = "shortcutStartBreak"
   static let shortcutTogglePause = "shortcutTogglePause"
@@ -98,17 +93,17 @@ enum SettingKey {
     workDuration, breakDuration, difficulty, nudgeLeadTime, dontShowWhileTyping,
     launchAtLogin, menuBarDisplay, timerStyle, postureEnabled, postureFrequency,
     blinkEnabled, blinkFrequency, dimScreenWellness, waterEnabled, waterFrequency,
-    affirmationEnabled, affirmationFrequency, focusIdleThreshold, interruptionThreshold,
-    insightScoringProfile, breakBackground, blurBackground, customImagePath, alertPosition,
+    affirmationEnabled, affirmationFrequency, focusIdleThreshold,
+    breakBackground, blurBackground, customImagePath, alertPosition,
     reminderEnabled, reminderDuration, soundVolume, soundBreakStart, soundBreakEnd,
     soundNudge, focusScheduleEnabled, focusScheduleStartMinute, focusScheduleEndMinute,
     focusScheduleWeekdays, focusScheduleAutoResume, dayProgressEnabled,
     dayProgressStartMinute, dayProgressEndMinute, dayProgressBarStyle, dayProgressMetric,
     dayProgressFills, quietHoursEnabled, quietHoursStartMinute, quietHoursEndMinute,
-    dailyFocusGoalMinutes, dailyBreakGoalCount, dailyWellnessGoalCount,
-    insightsShowGoalLine, uiAccentPalette, uiContrastProfile, forceResetFocusAfterBreak,
+    dailyFocusGoalMinutes, dailyBreakGoalCount,
+    uiAccentPalette, uiContrastProfile, forceResetFocusAfterBreak,
     balancedSkipLockRatio, wellnessDurationMultiplier, dataRetentionEnabled,
-    dataRetentionDays, insightsForecastEnabled, shortcutStartBreak, shortcutTogglePause,
+    dataRetentionDays, shortcutStartBreak, shortcutTogglePause,
     shortcutSkipBreak, hasCompletedOnboarding, longBreakDuration, longBreakEvery, typingDeferralCap,
     wellnessCadenceVersion, maxPostpones, snoozeDuration, deferralApps, deferralCap, deferralDuringCalls,
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
@@ -143,8 +138,6 @@ enum SettingKey {
       affirmationEnabled: true,
       affirmationFrequency: SettingsCatalog.longWellnessFrequencyDefault,
       focusIdleThreshold: SettingsCatalog.idleThresholdDefault,
-      interruptionThreshold: SettingsCatalog.interruptionThresholdDefault,
-      insightScoringProfile: SettingsCatalog.scoringProfileDefault,
       breakBackground: SettingsCatalog.breakBackgroundDefault,
       blurBackground: true,
       customImagePath: "",
@@ -171,8 +164,6 @@ enum SettingKey {
       quietHoursEndMinute: SettingsCatalog.defaultQuietHoursEndMinute,
       dailyFocusGoalMinutes: SettingsCatalog.dailyFocusGoalDefault,
       dailyBreakGoalCount: SettingsCatalog.dailyBreakGoalDefault,
-      dailyWellnessGoalCount: SettingsCatalog.dailyWellnessGoalDefault,
-      insightsShowGoalLine: true,
       uiAccentPalette: SettingsCatalog.accentPaletteDefault,
       uiContrastProfile: SettingsCatalog.contrastProfileDefault,
       forceResetFocusAfterBreak: true,
@@ -180,7 +171,6 @@ enum SettingKey {
       wellnessDurationMultiplier: SettingsCatalog.wellnessDurationMultiplierDefault,
       dataRetentionEnabled: true,
       dataRetentionDays: SettingsCatalog.dataRetentionDaysDefault,
-      insightsForecastEnabled: true,
       appUsageTrackingEnabled: true,
       shortcutStartBreak: SettingsCatalog.shortcutStartBreakDefault,
       shortcutTogglePause: SettingsCatalog.shortcutTogglePauseDefault,

@@ -93,6 +93,11 @@ final class TelemetryService {
     saveNow()
   }
 
+  func persistOpenInterval() {
+    store(recorder.flush())
+    saveNow()
+  }
+
   func saveNow() {
     saveTask?.cancel()
     saveTask = nil
@@ -108,6 +113,7 @@ final class TelemetryService {
   @discardableResult
   func clearAllTelemetryData() throws -> PruneSummary {
     let summary = try delete(activity: nil, breaks: nil, wellness: nil, usage: nil)
+    if let url = context?.container.configurations.first?.url { try TelemetryStore.removeQuarantined(beside: url) }
     _ = recorder.flush()
     appUsage.reset()
     if recorder.sessionID != nil && usageTrackingActive { appUsage.begin(at: Date()) }

@@ -7,9 +7,6 @@ struct AdvancedSettingsView: View {
   @AppStorage(SettingKey.difficulty) private var difficultyRaw = BreakDifficulty.balanced.rawValue
   @AppStorage(SettingKey.dataRetentionEnabled) private var dataRetentionEnabled = true
   @AppStorage(SettingKey.dataRetentionDays) private var dataRetentionDays = SettingsCatalog.dataRetentionDaysDefault
-  @State private var pruneStatusMessage = String(
-    localized: "Retention cleanup runs automatically once a day.",
-    comment: "Advanced settings: default status message before a manual prune has run")
 
   var body: some View {
     SettingsPage {
@@ -51,28 +48,18 @@ struct AdvancedSettingsView: View {
                   String(localized: "\($0) days", comment: "Retention window option, plural count")
                 })
             }
-            CardDivider()
-            SettingRow(String(localized: "Run cleanup now", comment: "Advanced settings row title")) {
-              PillButton(String(localized: "Prune Data", comment: "Advanced settings button")) {
-                prune()
-              }
-            }
           }
           .disabled(!dataRetentionEnabled)
         }
 
-        Text(pruneStatusMessage)
-          .font(ZenFont.bodySmall)
-          .foregroundStyle(ZenColor.onSurfaceVariant)
+        Text(
+          String(
+            localized: "Cleanup runs once a day. Streaks, trends and history reach back only this far.",
+            comment: "Advanced settings: when old history is removed")
+        )
+        .font(ZenFont.bodySmall)
+        .foregroundStyle(ZenColor.onSurfaceVariant)
       }
     }
-  }
-
-  private func prune() {
-    let summary = TelemetryService.shared.pruneHistoricalData(retainingDays: dataRetentionDays)
-    pruneStatusMessage = String(
-      localized:
-        "Deleted \(summary.totalDeleted) records (\(summary.sessionsDeleted) sessions, \(summary.breaksDeleted) breaks, \(summary.wellnessDeleted) wellness, \(summary.appUsageDeleted) app-usage rows).",
-      comment: "Status message after pruning telemetry, with per-category counts")
   }
 }

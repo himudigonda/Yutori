@@ -4,6 +4,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public static let currentVersion = 1
   public static let minimumDuration: TimeInterval = 1
   public static let maximumDuration: TimeInterval = 86_400
+  public static let maximumPauseDuration: TimeInterval = 7 * maximumDuration
 
   public var version: Int = Settings.currentVersion
   public var timer = TimerSettings()

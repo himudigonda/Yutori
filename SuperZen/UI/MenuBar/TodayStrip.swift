@@ -68,8 +68,7 @@ final class TodayStripModel: ObservableObject {
     if let open = liveActivity(), open.end > start { snapshot.activity.append(open) }
     let goals = InsightsGoals(
       focusMinutes: defaults.integer(forKey: SettingKey.dailyFocusGoalMinutes),
-      breaks: defaults.integer(forKey: SettingKey.dailyBreakGoalCount),
-      wellness: defaults.integer(forKey: SettingKey.dailyWellnessGoalCount))
+      breaks: defaults.integer(forKey: SettingKey.dailyBreakGoalCount))
     let insights = InsightsCalculator(calendar: calendar).compute(
       .today, at: now, data: snapshot, configuration: InsightsConfiguration(goals: goals))
     return TodaySummary(insights: insights, goals: goals)

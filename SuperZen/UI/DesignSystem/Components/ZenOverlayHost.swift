@@ -1,12 +1,17 @@
 import SwiftUI
 
 private struct ZenOverlayHost: ViewModifier {
+  @State private var isModal = false
+
   func body(content: Content) -> some View {
     content
+      .disabled(isModal)
       .overlayPreferenceValue(ZenDialogPreferenceKey.self) { presentation in
         ZStack {
           if let presentation {
             ZenDialogLayer(presentation: presentation)
+              .onAppear { isModal = true }
+              .onDisappear { isModal = false }
           }
         }
         .zenAnimation(.standard, value: presentation != nil)

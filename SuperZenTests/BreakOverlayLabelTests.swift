@@ -100,7 +100,7 @@ struct BreakOverlayLabelTests {
     #expect(copy.showsLater)
     #expect(copy.postponesExhausted)
     #expect(!copy.canPostpone)
-    #expect(copy.laterAccessibilityLabel == "No postpones left for this break")
+    #expect(copy.laterAccessibilityLabel == "No snoozes left for this break")
     let window = show(manager)
     defer { window.close() }
     click(window, x: laterX, y: buttonRowY)
@@ -127,9 +127,9 @@ struct BreakOverlayLabelTests {
     let locked = BreakOverlayCopy(difficulty: .balanced, canSkip: false, skipSecondsRemaining: 7)
     let exhausted = BreakOverlayCopy(
       difficulty: .casual, canSkip: true, skipSecondsRemaining: 0, postponesExhausted: true)
-    #expect(available.laterAccessibilityLabel == "Postpone break")
-    #expect(locked.laterAccessibilityLabel == "Postpone available once skipping unlocks")
-    #expect(exhausted.laterAccessibilityLabel == "No postpones left for this break")
+    #expect(available.laterAccessibilityLabel == "Snooze break")
+    #expect(locked.laterAccessibilityLabel == "Snooze available once skipping unlocks")
+    #expect(exhausted.laterAccessibilityLabel == "No snoozes left for this break")
   }
 
   @Test func hardcoreLockedSkipButtonReadsNoSkipsAllowed() {

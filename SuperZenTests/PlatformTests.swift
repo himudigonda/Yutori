@@ -206,3 +206,49 @@ struct HotkeyCenterTests {
     #expect(activator.activated.isEmpty)
   }
 }
+
+@MainActor
+@Suite struct PlatformProbeTests {
+  private let notched = CGRect(x: 0, y: 0, width: 1800, height: 1169)
+
+  @Test func aFullscreenWindowBelowTheNotchCountsButAMaximizedOneDoesNot() {
+    let fullscreen = CGRect(x: 0, y: 38, width: 1800, height: 1131)
+    let maximized = CGRect(x: 0, y: 39, width: 1800, height: 1130)
+    #expect(FullscreenDetector.matches(fullscreen, screenFrame: notched, primaryHeight: 1169, topInset: 38))
+    #expect(!FullscreenDetector.matches(maximized, screenFrame: notched, primaryHeight: 1169, topInset: 38))
+    #expect(!FullscreenDetector.matches(fullscreen, screenFrame: notched, primaryHeight: 1169))
+  }
+
+  @Test func theSiriListenerIsNotACall() {
+    #expect(
+      !MicrophoneActivity.countsAsCall(
+        executablePath: "/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd"))
+    #expect(MicrophoneActivity.countsAsCall(executablePath: "/Applications/zoom.us.app/Contents/MacOS/zoom.us"))
+    #expect(MicrophoneActivity.countsAsCall(executablePath: nil))
+  }
+
+  @Test func onlyAnInstalledCopyTakesOverFromATemporaryOne() {
+    #expect(SingleInstance.replaces(.readOnlyVolume, with: .supported))
+    #expect(SingleInstance.replaces(.translocated, with: .supported))
+    #expect(!SingleInstance.replaces(.supported, with: .supported))
+    #expect(!SingleInstance.replaces(.supported, with: .readOnlyVolume))
+  }
+}
+
+@MainActor
+struct HotkeySuspensionTests {
+  @Test func hotkeysStayOffUntilEveryRecorderHasFinished() {
+    let defaults = UserDefaults(suiteName: "com.himudigonda.SuperZenTests.\(UUID().uuidString)")!
+    let center = HotkeyCenter(registrar: FakeHotkeyRegistrar(), defaults: defaults)
+    center.reload()
+    center.suspend()
+    center.suspend()
+    center.resume()
+    #expect(center.isSuspended)
+    center.resume()
+    center.resume()
+    #expect(!center.isSuspended)
+    center.suspend()
+    #expect(center.isSuspended)
+  }
+}

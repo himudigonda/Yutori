@@ -15,8 +15,6 @@ struct WellnessRemindersView: View {
     .longWellnessFrequencyDefault
   @AppStorage(SettingKey.focusIdleThreshold) private var focusIdleThreshold: Double = SettingsCatalog
     .idleThresholdDefault
-  @AppStorage(SettingKey.interruptionThreshold) private var interruptionThreshold: Double = SettingsCatalog
-    .interruptionThresholdDefault
   @AppStorage(SettingKey.dimScreenWellness) private var dimScreen = true
   @AppStorage(SettingKey.quietHoursEnabled) private var quietHoursEnabled = false
   @AppStorage(SettingKey.quietHoursStartMinute) private var quietHoursStartMinute = SettingsCatalog
@@ -85,18 +83,6 @@ struct WellnessRemindersView: View {
             String(localized: "Idle cutoff", comment: "Duration picker sheet subject"),
             value: $focusIdleThreshold,
             options: SettingsCatalog.idleThresholdOptions)
-        }
-        CardDivider()
-        SettingRow(
-          String(localized: "Interruption threshold", comment: "Wellness settings row title"),
-          subtitle: String(
-            localized: "Idle gaps at least this long count as interruptions in Insights",
-            comment: "Wellness settings row subtitle for the interruption threshold")
-        ) {
-          DurationPicker(
-            String(localized: "Interruption threshold", comment: "Duration picker sheet subject"),
-            value: $interruptionThreshold,
-            options: SettingsCatalog.interruptionThresholdOptions)
         }
         CardDivider()
         SettingRow(

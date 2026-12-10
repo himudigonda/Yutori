@@ -26,7 +26,7 @@ struct BreakOverlayView: View {
       }
 
       VStack(spacing: ZenSpacing.lg) {
-        Text(formatTime(stateManager.timeRemaining))
+        Text(DurationFormat.clock(stateManager.timeRemaining))
           .font(ZenFont.overlayTimer)
           .foregroundStyle(ZenColor.overlayText)
           .lineLimit(1)
@@ -76,7 +76,7 @@ struct BreakOverlayView: View {
     skipButton
 
     if copy.showsLater {
-      OverlayActionButton(icon: "clock.arrow.circlepath", title: "Later") {
+      OverlayActionButton(icon: "clock.arrow.circlepath", title: "Snooze") {
         stateManager.postponeBreak()
       }
       .disabled(!copy.canPostpone)
@@ -110,12 +110,5 @@ struct BreakOverlayView: View {
   private var skipSymbol: String {
     if stateManager.difficulty == .hardcore && !stateManager.canSkip { return "nosign" }
     return stateManager.canSkip ? "forward.end.fill" : "hourglass"
-  }
-
-  private func formatTime(_ seconds: TimeInterval) -> String {
-    let total = Int(max(0, ceil(seconds)))
-    let mins = total / 60
-    let secs = total % 60
-    return String(format: "%02d:%02d", mins, secs)
   }
 }

@@ -3,7 +3,10 @@ import SwiftUI
 
 nonisolated enum PlannedBreakList {
   static func adding(_ item: PlannedBreak, to list: [PlannedBreak]) -> [PlannedBreak] {
-    (list + [item]).sorted { $0.minuteOfDay < $1.minuteOfDay }
+    let isRepeat = list.contains {
+      $0.minuteOfDay == item.minuteOfDay && $0.weekdays == item.weekdays && $0.duration == item.duration
+    }
+    return (isRepeat ? list : list + [item]).sorted { $0.minuteOfDay < $1.minuteOfDay }
   }
 
   static func removing(id: String, from list: [PlannedBreak]) -> [PlannedBreak] {

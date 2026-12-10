@@ -42,10 +42,6 @@ nonisolated enum ZenPalette {
     return atmosphere(palette(source))
   }
 
-  static func wellnessTint(_ type: AppStatus.WellnessType) -> Color {
-    palette(type).tone(80).color
-  }
-
   static func wellnessContainer(_ type: AppStatus.WellnessType, scheme: ColorScheme) -> Color {
     palette(type).tone(scheme == .dark ? 30 : 90).color
   }

@@ -74,7 +74,7 @@ private struct ZenButtonBody: View {
       .font(size.font)
       .lineLimit(1)
       .foregroundStyle(foreground)
-      .padding(.horizontal, size.horizontalPadding)
+      .padding(.horizontal, fillsWidth ? ZenSpacing.xs : size.horizontalPadding)
       .frame(maxWidth: fillsWidth ? .infinity : nil, minHeight: size.height)
       .background {
         shape.fill(container)
@@ -289,16 +289,12 @@ extension ButtonStyle where Self == ZenButtonStyle {
   static var zenTonal: ZenButtonStyle { ZenButtonStyle(kind: .tonal) }
   static var zenOutlined: ZenButtonStyle { ZenButtonStyle(kind: .outlined) }
   static var zenText: ZenButtonStyle { ZenButtonStyle(kind: .text) }
-  static var zenElevated: ZenButtonStyle { ZenButtonStyle(kind: .elevated) }
   static var zenDestructive: ZenButtonStyle { ZenButtonStyle(kind: .destructive) }
   static var zenOverlay: ZenButtonStyle { ZenButtonStyle(kind: .overlay) }
 }
 
 extension ButtonStyle where Self == ZenIconButtonStyle {
   static var zenIcon: ZenIconButtonStyle { ZenIconButtonStyle(kind: .standard) }
-  static var zenIconFilled: ZenIconButtonStyle { ZenIconButtonStyle(kind: .filled) }
-  static var zenIconTonal: ZenIconButtonStyle { ZenIconButtonStyle(kind: .tonal) }
-  static var zenIconOutlined: ZenIconButtonStyle { ZenIconButtonStyle(kind: .outlined) }
 }
 
 extension ButtonStyle where Self == ZenCardButtonStyle {

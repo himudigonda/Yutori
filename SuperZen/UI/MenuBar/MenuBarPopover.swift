@@ -11,19 +11,11 @@ struct MenuBarPopover: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: ZenSpacing.md) {
-      header
-      HStack(alignment: .center, spacing: ZenSpacing.lg) {
-        ProgressRing(menu: menu)
-        VStack(alignment: .leading, spacing: ZenSpacing.sm) {
-          scheduleSummary
-          if stateManager.dayProgressEnabled && !menu.isPaused && menu.glyph != .away && !menu.deferredByApp {
-            DayProgressSummary(progress: stateManager.dayProgress)
-          }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+      if stateManager.needsSetup {
+        setupPrompt
+      } else {
+        session
       }
-      actions
-      TodayStrip()
       ZenDivider()
       footer
     }
@@ -33,6 +25,31 @@ struct MenuBarPopover: View {
     .zenOverlayHost()
     .zenThemed()
     .zenAnimation(.standard, value: menu.glyph)
+  }
+
+  @ViewBuilder private var session: some View {
+    header
+    HStack(alignment: .center, spacing: ZenSpacing.lg) {
+      ProgressRing(menu: menu)
+      VStack(alignment: .leading, spacing: ZenSpacing.sm) {
+        scheduleSummary
+        if stateManager.dayProgressEnabled && !menu.isPaused && menu.glyph != .away && !menu.deferredByApp {
+          DayProgressSummary(progress: stateManager.dayProgress)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    actions
+    TodayStrip()
+  }
+
+  private var setupPrompt: some View {
+    InfoLine(
+      title: "",
+      value: String(localized: "Finish setting up", comment: "Menu bar popover title before onboarding is finished"),
+      detail: String(
+        localized: "Pick your focus length and break style, then your breaks begin.",
+        comment: "Menu bar popover text before onboarding is finished"))
   }
 
   private var header: some View {
@@ -56,7 +73,7 @@ struct MenuBarPopover: View {
       InfoLine(
         title: String(localized: "Next break", comment: "Menu bar popover label"),
         value: nextBreak.formatted(date: .omitted, time: .shortened),
-        detail: "\(menu.nextBreakKind.title), \(DurationFormat.compact(timer.duration(of: menu.nextBreakKind)))")
+        detail: "\(menu.nextBreakKind.title), \(DurationFormat.compact(stateManager.session.nextBreakDuration))")
     } else if let kind = menu.currentBreakKind {
       InfoLine(
         title: String(localized: "Back to work at", comment: "Menu bar popover label during a break"),
@@ -130,9 +147,11 @@ private struct InfoLine: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: ZenSpacing.xxs / 2) {
-      Text(title)
-        .font(ZenFont.bodySmall)
-        .foregroundStyle(ZenColor.onSurfaceVariant)
+      if !title.isEmpty {
+        Text(title)
+          .font(ZenFont.bodySmall)
+          .foregroundStyle(ZenColor.onSurfaceVariant)
+      }
       Text(value)
         .font(ZenFont.titleSmall)
         .foregroundStyle(ZenColor.onSurface)

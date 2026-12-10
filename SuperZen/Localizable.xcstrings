@@ -237,36 +237,6 @@
         }
       }
     },
-    "%@ score out of 100": {
-      "comment": "Insights KPI caption: scoring profile",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ score out of 100"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puntuación %@ sobre 100"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Score %@ sur 100"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@-Wert von 100"
-          }
-        }
-      }
-    },
     "%@ to %@, %@": {
       "extractionState": "manual",
       "localizations": {
@@ -321,7 +291,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ bis zu Ihrer Pause"
+            "value": "%@ bis zu deiner Pause"
           }
         }
       }
@@ -888,84 +858,6 @@
                       "value": "%arg Sekunden"
                     }
                   }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "%lld reminders": {
-      "comment": "Wellness settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld reminder"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld reminders"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld recordatorio"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld recordatorios"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld rappel"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld rappels"
-                }
-              }
-            }
-          }
-        },
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Erinnerung"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Erinnerungen"
                 }
               }
             }
@@ -2148,7 +2040,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ein motivierender Schub, der Sie in Schwung hält."
+            "value": "Ein motivierender Schub, der dich in Schwung hält."
           }
         }
       }
@@ -2656,7 +2548,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gleich geschafft. Warten Sie nur noch ein paar Sekunden."
+            "value": "Gleich geschafft. Warte nur noch ein paar Sekunden."
           }
         }
       }
@@ -2686,7 +2578,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es ist gleich so weit. Ihre Augen werden eine kurze Pause zu schätzen wissen."
+            "value": "Es ist gleich so weit. Deine Augen werden eine kurze Pause zu schätzen wissen."
           }
         }
       }
@@ -3252,7 +3144,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glauben Sie an die Arbeit. Glauben Sie an sich selbst."
+            "value": "Glaub an die Arbeit. Glaub an dich selbst."
           }
         }
       }
@@ -3342,7 +3234,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Blinzeln Sie mit den Augen"
+            "value": "Blinzle mit den Augen"
           }
         }
       }
@@ -3886,36 +3778,6 @@
         }
       }
     },
-    "Choose whether SuperZen prioritizes focus intensity, recovery, or balance": {
-      "comment": "Goals settings row subtitle for insight scoring profile",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose whether SuperZen prioritizes focus intensity, recovery, or balance"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige si SuperZen prioriza la intensidad del enfoque, la recuperación o el equilibrio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez si SuperZen privilégie l'intensité de concentration, la récupération ou l'équilibre"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Legen Sie fest, ob SuperZen Fokusintensität, Erholung oder Ausgewogenheit priorisiert"
-          }
-        }
-      }
-    },
     "Common settings": {
       "comment": "Wellness settings section header",
       "extractionState": "manual",
@@ -4216,36 +4078,6 @@
         }
       }
     },
-    "Daily wellness goal": {
-      "comment": "Goals settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily wellness goal"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objetivo diario de bienestar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Objectif quotidien de bien-être"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tägliches Wellnessziel"
-          }
-        }
-      }
-    },
     "Day Progress": {
       "comment": "General settings section header",
       "extractionState": "manual",
@@ -4482,36 +4314,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gesamten Statistikverlauf löschen?"
-          }
-        }
-      }
-    },
-    "Deleted %lld records (%lld sessions, %lld breaks, %lld wellness, %lld app-usage rows).": {
-      "comment": "Status message after pruning telemetry, with per-category counts",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deleted %lld records (%lld sessions, %lld breaks, %lld wellness, %lld app-usage rows)."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Se eliminaron %lld registros (%lld sesiones, %lld descansos, %lld bienestar, %lld filas de uso de apps)."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld enregistrements supprimés (%lld sessions, %lld pauses, %lld bien-être, %lld lignes d'utilisation d'applis)."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Einträge gelöscht (%lld Sitzungen, %lld Pausen, %lld Wellness, %lld Zeilen zur App-Nutzung)."
           }
         }
       }
@@ -4857,7 +4659,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trinken Sie Wasser"
+            "value": "Trink Wasser"
           }
         }
       }
@@ -4888,36 +4690,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Smaragd"
-          }
-        }
-      }
-    },
-    "Enable focus goal forecast": {
-      "comment": "Goals settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enable focus goal forecast"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activar la previsión del objetivo de enfoque"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activer la prévision de l'objectif de concentration"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prognose für Fokusziel aktivieren"
           }
         }
       }
@@ -5097,7 +4869,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Genießen Sie eine kurze Pause zum Entspannen und Auftanken!"
+            "value": "Genieße eine kurze Pause zum Entspannen und Auftanken!"
           }
         }
       }
@@ -6379,7 +6151,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wie streng sollen Pausen sein? Sie können dies jederzeit ändern."
+            "value": "Wie streng sollen Pausen sein? Du kannst das jederzeit ändern."
           }
         }
       }
@@ -6564,36 +6336,6 @@
         }
       }
     },
-    "Insight scoring profile": {
-      "comment": "Goals settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Insight scoring profile"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Perfil de puntuación de estadísticas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil de notation des aperçus"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bewertungsprofil für Insights"
-          }
-        }
-      }
-    },
     "Insights": {
       "comment": "Settings sidebar section / Insights screen title",
       "extractionState": "manual",
@@ -6684,36 +6426,6 @@
         }
       }
     },
-    "Interruption threshold": {
-      "comment": "Wellness settings row title / duration picker sheet subject",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interruption threshold"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Umbral de interrupciones"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seuil d'interruption"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unterbrechungsschwelle"
-          }
-        }
-      }
-    },
     "Interruptions": {
       "comment": "Insights card title",
       "extractionState": "manual",
@@ -6769,7 +6481,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Halten Sie Ihre Augen durch Blinzeln feucht."
+            "value": "Halte deine Augen durch Blinzeln feucht."
           }
         }
       }
@@ -7905,7 +7617,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eine konzentrierte Sitzung nach der anderen. Sie schaffen das."
+            "value": "Eine konzentrierte Sitzung nach der anderen. Du schaffst das."
           }
         }
       }
@@ -8295,7 +8007,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wählen Sie Ihre Intensität"
+            "value": "Wähle deine Intensität"
           }
         }
       }
@@ -8325,7 +8037,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bitte achten Sie auf sich"
+            "value": "Bitte achte auf dich"
           }
         }
       }
@@ -8562,37 +8274,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fortschritt statt Perfektion. Machen Sie weiter."
-          }
-        }
-      }
-    },
-    "Prune Data": {
-      "comment": "Advanced settings button",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prune Data"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Depurar datos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Purger les données"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daten bereinigen"
+            "value": "Fortschritt statt Perfektion. Mach weiter."
           }
         }
       }
@@ -9165,36 +8847,6 @@
         }
       }
     },
-    "Run cleanup now": {
-      "comment": "Advanced settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Run cleanup now"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ejecutar limpieza ahora"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lancer le nettoyage maintenant"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bereinigung jetzt ausführen"
-          }
-        }
-      }
-    },
     "Scale reminder visibility across posture, blink, hydration, and affirmations": {
       "comment": "Wellness settings row subtitle for overlay duration",
       "extractionState": "manual",
@@ -9399,7 +9051,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Legen Sie %@ in Stunden, Minuten und Sekunden fest."
+            "value": "Lege %@ in Stunden, Minuten und Sekunden fest."
           }
         }
       }
@@ -9524,36 +9176,6 @@
         }
       }
     },
-    "Show goal guideline in Insights": {
-      "comment": "Goals settings row title",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show goal guideline in Insights"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mostrar la línea guía del objetivo en Estadísticas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher le repère d'objectif dans Aperçus"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zielrichtlinie in Einblicken anzeigen"
-          }
-        }
-      }
-    },
     "Sit Up Straight": {
       "comment": "Wellness overlay title: posture reminder",
       "extractionState": "manual",
@@ -9579,7 +9201,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setzen Sie sich aufrecht hin"
+            "value": "Setz dich aufrecht hin"
           }
         }
       }
@@ -9609,7 +9231,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sitzen Sie aufrecht und entspannen Sie Ihre Schultern."
+            "value": "Sitz aufrecht und entspann deine Schultern."
           }
         }
       }
@@ -9986,7 +9608,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kleine Erfolge führen zu großen Siegen. Bleiben Sie am Ball."
+            "value": "Kleine Erfolge führen zu großen Siegen. Bleib am Ball."
           }
         }
       }
@@ -10190,7 +9812,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commencer la pause"
+            "value": "Faire une pause"
           }
         },
         "de": {
@@ -10346,7 +9968,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bleiben Sie fokussiert. Kein Überspringen erlaubt."
+            "value": "Bleib fokussiert. Kein Überspringen erlaubt."
           }
         }
       }
@@ -10376,7 +9998,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bleiben Sie hydriert für eine bessere geistige Konzentration."
+            "value": "Trink genug für eine bessere Konzentration."
           }
         }
       }
@@ -10406,7 +10028,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bleiben Sie geduldig. Bleiben Sie beständig. Gewinnen Sie."
+            "value": "Bleib geduldig. Bleib beständig. Gewinne."
           }
         }
       }
@@ -10854,7 +10476,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nehmen Sie sich einen Moment zum Durchatmen"
+            "value": "Nimm dir einen Moment zum Durchatmen"
           }
         }
       }
@@ -11003,7 +10625,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Arbeit, die Sie in stillen Momenten leisten, definiert Sie."
+            "value": "Die Arbeit, die du in stillen Momenten leistest, definiert dich."
           }
         }
       }
@@ -12409,7 +12031,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie machen echte Fortschritte. Machen Sie weiter."
+            "value": "Du machst echte Fortschritte. Mach weiter."
           }
         }
       }
@@ -12439,7 +12061,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie sind stärker als jede Ablenkung."
+            "value": "Du bist stärker als jede Ablenkung."
           }
         }
       }
@@ -12469,7 +12091,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie haben alles, was Sie brauchen, um das zu schaffen."
+            "value": "Du hast alles, was du brauchst, um das zu schaffen."
           }
         }
       }
@@ -12499,7 +12121,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie sind hier. Das allein macht Sie außergewöhnlich."
+            "value": "Du bist hier. Das allein macht dich außergewöhnlich."
           }
         }
       }
@@ -12559,7 +12181,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihre beste Arbeit liegt noch vor Ihnen."
+            "value": "Deine beste Arbeit liegt noch vor dir."
           }
         }
       }
@@ -12589,7 +12211,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ihr Einsatz heute ist die Grundlage für Ihren Erfolg von morgen."
+            "value": "Dein Einsatz heute ist die Grundlage für deinen Erfolg von morgen."
           }
         }
       }
@@ -13759,66 +13381,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geh nach draußen an die frische Luft, wenn du kannst."
-          }
-        }
-      }
-    },
-    "Later": {
-      "comment": "Button that postpones the break or reminder",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Later"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Más tarde"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plus tard"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Später"
-          }
-        }
-      }
-    },
-    "Postpone break": {
-      "comment": "VoiceOver label for the Later button on the break screen",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Postpone break"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Posponer descanso"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reporter la pause"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pause verschieben"
           }
         }
       }
@@ -15833,66 +15395,6 @@
         }
       }
     },
-    "No postpones left for this break": {
-      "comment": "VoiceOver label for the disabled Later button once every postpone has been used",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No postpones left for this break"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No quedan aplazamientos para este descanso"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plus de report possible pour cette pause"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Für diese Pause sind keine Verschiebungen mehr übrig"
-          }
-        }
-      }
-    },
-    "Postpone available once skipping unlocks": {
-      "comment": "VoiceOver label for the disabled Later button while the skip lock is still active",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Postpone available once skipping unlocks"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplazar estará disponible cuando se pueda omitir"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le report sera disponible quand le saut sera débloqué"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verschieben ist verfügbar, sobald Überspringen freigeschaltet ist"
-          }
-        }
-      }
-    },
     "Away": {
       "comment": "Menu bar status while the user has stepped away",
       "extractionState": "manual",
@@ -16583,36 +16085,6 @@
         }
       }
     },
-    "Retention cleanup runs automatically once a day.": {
-      "comment": "Advanced settings: default status message before a manual prune has run",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retention cleanup runs automatically once a day."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La limpieza se ejecuta automáticamente una vez al día."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le nettoyage s'exécute automatiquement une fois par jour."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Bereinigung läuft automatisch einmal täglich."
-          }
-        }
-      }
-    },
     "Count me as idle after": {
       "comment": "Wellness settings row title",
       "extractionState": "manual",
@@ -16669,36 +16141,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ohne Eingabe für diese Dauer zählt die Fokuszeit nicht weiter und Erinnerungen warten"
-          }
-        }
-      }
-    },
-    "Idle gaps at least this long count as interruptions in Insights": {
-      "comment": "Wellness settings row subtitle for the interruption threshold",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Idle gaps at least this long count as interruptions in Insights"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las pausas inactivas de al menos esta duración cuentan como interrupciones en Estadísticas"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les inactivités d'au moins cette durée comptent comme interruptions dans les statistiques"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inaktive Lücken ab dieser Dauer zählen in den Statistiken als Unterbrechungen"
           }
         }
       }
@@ -16969,6 +16411,426 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beginnt, sobald dein Anruf oder deine App beendet ist."
+          }
+        }
+      }
+    },
+    "Finish setting up": {
+      "comment": "Menu bar popover title before onboarding is finished",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish setting up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina la configuración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminez la configuration"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einrichtung abschließen"
+          }
+        }
+      }
+    },
+    "Pick your focus length and break style, then your breaks begin.": {
+      "comment": "Menu bar popover text before onboarding is finished",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick your focus length and break style, then your breaks begin."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige la duración de concentración y el estilo de las pausas; después empezarán."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez la durée de concentration et le style des pauses ; elles commenceront ensuite."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Fokusdauer und Pausenstil, danach beginnen deine Pausen."
+          }
+        }
+      }
+    },
+    "Score out of 100": {
+      "comment": "Insights KPI caption under the quality score",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score out of 100"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuación sobre 100"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score sur 100"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punktzahl von 100"
+          }
+        }
+      }
+    },
+    "macOS couldn't change the login item. Check System Settings, General, Login Items.": {
+      "comment": "Launch at login could not be turned on or off",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS couldn't change the login item. Check System Settings, General, Login Items."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS no pudo cambiar el ítem de inicio. Revisa Ajustes del Sistema, General, Ítems de inicio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a pas pu modifier l’élément d’ouverture. Vérifiez Réglages Système, Général, Ouverture."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS konnte das Anmeldeobjekt nicht ändern. Prüfe Systemeinstellungen, Allgemein, Anmeldeobjekte."
+          }
+        }
+      }
+    },
+    "Snooze": {
+      "comment": "Break screen and banner button that pushes the break back",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooze"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reporter"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlummern"
+          }
+        }
+      }
+    },
+    "Snooze break": {
+      "comment": "VoiceOver label for the Snooze button on the break screen",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooze break"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer descanso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reporter la pause"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause schlummern"
+          }
+        }
+      }
+    },
+    "No snoozes left for this break": {
+      "comment": "VoiceOver label for the disabled Snooze button once every snooze has been used",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No snoozes left for this break"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No quedan aplazamientos para este descanso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus aucun report pour cette pause"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diese Pause ist kein Schlummern mehr übrig"
+          }
+        }
+      }
+    },
+    "Snooze available once skipping unlocks": {
+      "comment": "VoiceOver label for the disabled Snooze button while the skip lock is still active",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snooze available once skipping unlocks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posponer estará disponible cuando se pueda omitir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le report sera disponible quand vous pourrez ignorer"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlummern ist verfügbar, sobald Überspringen freigeschaltet ist"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "comment": "About screen row title: newest release link",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates"
+          }
+        }
+      }
+    },
+    "Latest release": {
+      "comment": "About screen link label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest release"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière version"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neueste Version"
+          }
+        }
+      }
+    },
+    "Report a problem": {
+      "comment": "About screen row title: issue tracker link",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report a problem"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informar de un problema"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signaler un problème"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Problem melden"
+          }
+        }
+      }
+    },
+    "Open an issue": {
+      "comment": "About screen link label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an issue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir una incidencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir un ticket"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Issue erstellen"
+          }
+        }
+      }
+    },
+    "Source code": {
+      "comment": "About screen link label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellcode"
+          }
+        }
+      }
+    },
+    "Cleanup runs once a day. Streaks, trends and history reach back only this far.": {
+      "comment": "Advanced settings: when old history is removed",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleanup runs once a day. Streaks, trends and history reach back only this far."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limpieza se ejecuta una vez al día. Las rachas, tendencias e historial solo llegan hasta aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nettoyage s’exécute une fois par jour. Les séries, tendances et l’historique ne remontent pas au-delà."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bereinigung läuft einmal täglich. Serien, Trends und Verlauf reichen nur so weit zurück."
           }
         }
       }

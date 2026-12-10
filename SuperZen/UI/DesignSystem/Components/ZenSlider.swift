@@ -75,6 +75,7 @@ struct ZenSlider: View {
     }
     .frame(height: Self.handleHeight)
     .opacity(isEnabled ? 1 : ZenStateLayer.disabledContent)
+    .zenFocusRing(Capsule())
     .focusable()
     .focusEffectDisabled()
     .onKeyPress(.leftArrow) {

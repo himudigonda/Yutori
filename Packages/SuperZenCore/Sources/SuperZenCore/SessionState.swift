@@ -14,13 +14,19 @@ public struct SessionState: Equatable, Sendable {
   public internal(set) var context = ContextSample.unknown
   public internal(set) var postponesUsed = 0
   public internal(set) var plannedBreaksFired: [String: Date] = [:]
+  public internal(set) var owedBreak: OwedBreak?
 
   init(settings: Settings, phase: Phase) {
     self.settings = settings
     self.phase = phase
   }
 
+  public var nextBreakDuration: TimeInterval {
+    owedBreak?.duration ?? settings.timer.duration(of: nextBreakKind)
+  }
+
   public var nextBreakKind: BreakKind {
+    if let owedBreak { return owedBreak.kind }
     let every = settings.timer.longBreakEvery
     return every > 0 && cyclesSinceLongBreak + 1 >= every ? .long : .short
   }

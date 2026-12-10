@@ -88,21 +88,3 @@ nonisolated struct ZenRGBA: Hashable, Sendable {
     channel <= 0.04045 ? channel / 12.92 : pow((channel + 0.055) / 1.055, 2.4)
   }
 }
-
-nonisolated struct ZenColorPair: Hashable, Sendable {
-  let light: ZenRGBA
-  let dark: ZenRGBA
-
-  init(light: ZenRGBA, dark: ZenRGBA) {
-    self.light = light
-    self.dark = dark
-  }
-
-  init(_ both: ZenRGBA) {
-    self.init(light: both, dark: both)
-  }
-
-  func resolve(_ scheme: ColorScheme) -> ZenRGBA {
-    scheme == .dark ? dark : light
-  }
-}

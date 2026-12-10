@@ -45,6 +45,7 @@ struct ScreenInteractionTests {
       defaults.set(false, forKey: key)
     }
     defaults.set(difficulty.rawValue, forKey: SettingKey.difficulty)
+    defaults.set(true, forKey: SettingKey.hasCompletedOnboarding)
     return StateManager(
       defaults: defaults, clock: clock, calendar: .current, activity: ScriptedActivity(),
       effects: RecordingEffects(), locker: locker, hotkeyRegistrar: FakeHotkeyRegistrar(),

@@ -195,7 +195,7 @@ struct FloatingInteractionTests {
     let model = InteractionModel()
     let window = makeWindow(ShellRoot(model: model), size: CGSize(width: CustomSidebar.drawerWidth, height: 650))
     defer { window.close() }
-    click(window, at: CGPoint(x: 100, y: 180))
+    click(window, at: CGPoint(x: 100, y: 236))
     #expect(model.section == .breakSchedule)
     click(window, at: CGPoint(x: 100, y: 26))
     #expect(!model.isCollapsed)

@@ -25,11 +25,6 @@ nonisolated enum ZenFont {
     Font.custom(face.rawValue, size: size, relativeTo: style)
   }
 
-  static let displayLarge = face(.regular, 57, relativeTo: .largeTitle)
-  static let displayMedium = face(.regular, 45, relativeTo: .largeTitle)
-  static let displaySmall = face(.regular, 36, relativeTo: .largeTitle)
-  static let headlineLarge = face(.regular, 32, relativeTo: .largeTitle)
-  static let headlineMedium = face(.regular, 28, relativeTo: .title)
   static let headlineSmall = face(.regular, 24, relativeTo: .title)
   static let titleLarge = face(.regular, 22, relativeTo: .title2)
   static let titleMedium = face(.medium, 16, relativeTo: .headline)
@@ -41,8 +36,6 @@ nonisolated enum ZenFont {
   static let labelMedium = face(.medium, 12, relativeTo: .caption)
   static let labelSmall = face(.medium, 11, relativeTo: .caption2)
 
-  static let headlineEmphasized = face(.medium, 28, relativeTo: .title)
-  static let titleEmphasized = face(.medium, 22, relativeTo: .title2)
   static let statValue = face(.medium, 24, relativeTo: .title).monospacedDigit()
   static let ringTimer = face(.medium, 28, relativeTo: .title).monospacedDigit()
   static let keycap = Font.system(.callout, design: .monospaced, weight: .medium)

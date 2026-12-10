@@ -18,6 +18,8 @@ final class HotkeyCenter: ObservableObject {
   private let registrar: any HotkeyRegistering
   private let defaults: UserDefaults
   private var registered: [HotkeyAction: String]?
+  private var suspensions = 0
+  var isSuspended: Bool { suspensions > 0 }
 
   init(registrar: any HotkeyRegistering, defaults: UserDefaults) {
     self.registrar = registrar
@@ -25,7 +27,20 @@ final class HotkeyCenter: ObservableObject {
     registrar.onPress = { [weak self] action in self?.onAction?(action) }
   }
 
+  func suspend() {
+    suspensions += 1
+    registered = nil
+    registrar.unregisterAll()
+  }
+
+  func resume() {
+    guard isSuspended else { return }
+    suspensions -= 1
+    reload()
+  }
+
   func reload() {
+    guard !isSuspended else { return }
     let combos = Self.combos(in: defaults)
     let retrying = statuses.values.contains(.blocked(.unavailable))
     guard combos != registered || retrying else { return }

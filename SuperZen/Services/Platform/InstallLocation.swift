@@ -8,7 +8,11 @@ nonisolated enum InstallLocation: Equatable {
   private static let translocationMarker = "/AppTranslocation/"
 
   static var current: InstallLocation {
-    classify(bundleURL: Bundle.main.bundleURL, isReadOnlyVolume: isOnReadOnlyVolume)
+    of(bundleURL: Bundle.main.bundleURL)
+  }
+
+  static func of(bundleURL: URL) -> InstallLocation {
+    classify(bundleURL: bundleURL, isReadOnlyVolume: isOnReadOnlyVolume)
   }
 
   static func classify(bundleURL: URL, isReadOnlyVolume: (URL) -> Bool) -> InstallLocation {

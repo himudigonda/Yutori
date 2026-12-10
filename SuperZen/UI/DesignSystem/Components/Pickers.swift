@@ -102,6 +102,11 @@ struct PillButton: View {
 }
 
 nonisolated enum DurationFormat {
+  static func clock(_ remaining: TimeInterval) -> String {
+    let total = Int(max(0, ceil(remaining)))
+    return String(format: "%02d:%02d", total / 60, total % 60)
+  }
+
   static func compact(_ totalSeconds: Double) -> String {
     let total = max(0, Int(exactly: totalSeconds.rounded()) ?? 0)
     let hours = total / 3600
@@ -122,6 +127,7 @@ nonisolated enum DurationFormat {
       guard parts.count == 2, let fraction = Double("0." + parts[1].prefix(6)) else { return whole }
       return whole + fraction
     }
+    guard ![hours, minutes, seconds].contains(where: { $0.contains("-") }) else { return 0 }
     return Int((parse(hours) * 3600 + parse(minutes) * 60 + parse(seconds)).rounded())
   }
 }

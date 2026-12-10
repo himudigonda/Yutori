@@ -26,6 +26,10 @@ enum SingleInstance {
     ).map(\.processID)
   }
 
+  static func replaces(_ older: InstallLocation, with own: InstallLocation) -> Bool {
+    own == .supported && older != .supported
+  }
+
   static func startDate(ofProcess processID: pid_t) -> Date? {
     var info = proc_bsdinfo()
     let size = Int32(MemoryLayout<proc_bsdinfo>.size)
@@ -51,6 +55,10 @@ enum SingleInstance {
         than: instance(processID: ownProcessID),
         in: others.map { instance(processID: $0.processIdentifier) }
       ).map(\.processID)
+      let own = InstallLocation.current
+      for app in others where older.contains(app.processIdentifier) {
+        if let url = app.bundleURL, replaces(.of(bundleURL: url), with: own) { app.terminate() }
+      }
       let deadline = Date().addingTimeInterval(quitGracePeriod)
       while older.contains(where: isAlive), Date() < deadline {
         Thread.sleep(forTimeInterval: 0.1)

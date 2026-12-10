@@ -11,10 +11,12 @@ extension Reducer {
       restartFocusForNewWorkDuration()
     }
     if case .onBreak(let session) = state.phase,
+      session.plannedAtStart == previous.timer.duration(of: session.kind),
       settings.timer.duration(of: session.kind) != previous.timer.duration(of: session.kind)
     {
       var rebuilt = session
       rebuilt.planned = settings.timer.duration(of: session.kind)
+      rebuilt.plannedAtStart = rebuilt.planned
       rebuilt.elapsedBeforeResume = 0
       rebuilt.resumedAt = now
       state.phase = .onBreak(rebuilt)

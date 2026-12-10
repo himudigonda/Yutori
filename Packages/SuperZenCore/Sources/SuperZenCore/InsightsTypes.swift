@@ -47,7 +47,7 @@ public struct InsightsGoals: Equatable, Sendable {
   public var breaks: Int
   public var wellness: Int
 
-  public init(focusMinutes: Int, breaks: Int, wellness: Int) {
+  public init(focusMinutes: Int, breaks: Int, wellness: Int = 8) {
     self.focusMinutes = max(1, focusMinutes)
     self.breaks = max(1, breaks)
     self.wellness = max(1, wellness)
@@ -61,17 +61,20 @@ public struct InsightsConfiguration: Equatable, Sendable {
   public var profile: ScoringProfile
   public var workWindow: TimeWindow?
   public var interruptionThreshold: TimeInterval
+  public var historyStart: Date?
 
   public init(
     goals: InsightsGoals,
     profile: ScoringProfile = .balanced,
     workWindow: TimeWindow? = nil,
-    interruptionThreshold: TimeInterval = 30
+    interruptionThreshold: TimeInterval = 30,
+    historyStart: Date? = nil
   ) {
     self.goals = goals
     self.profile = profile
     self.workWindow = workWindow
     self.interruptionThreshold = interruptionThreshold.isFinite ? max(1, interruptionThreshold) : 30
+    self.historyStart = historyStart
   }
 }
 

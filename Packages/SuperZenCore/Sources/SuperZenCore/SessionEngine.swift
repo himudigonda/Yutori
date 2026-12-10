@@ -5,7 +5,7 @@ public struct SessionEngine: Sendable {
 
   public var calendar: Calendar
 
-  public init(calendar: Calendar = .current) {
+  public init(calendar: Calendar = .autoupdatingCurrent) {
     self.calendar = calendar
   }
 

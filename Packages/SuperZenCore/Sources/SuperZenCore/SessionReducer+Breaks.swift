@@ -14,6 +14,7 @@ extension Reducer {
     if state.hasOpenFocusSession { emit(.telemetry(.focusEnded)) }
     let cyclesBeforeBreak = state.cyclesSinceLongBreak
     countCycle(kind)
+    state.owedBreak = nil
     state.phase = .onBreak(
       BreakSession(
         kind: kind, planned: plannedDuration ?? timer.duration(of: kind), startedAt: now,
@@ -41,6 +42,7 @@ extension Reducer {
     }
     state.continuousActive = 0
     state.postponesUsed = 0
+    state.owedBreak = nil
   }
 
   mutating func returnFromNaturalBreak(lasting duration: TimeInterval) {
@@ -111,7 +113,7 @@ extension Reducer {
     case .wellness(let pulse):
       focusRemaining = pulse.focus.remaining(at: now)
     }
-    startBreak(kind: state.nextBreakKind, focusRemaining: focusRemaining)
+    startBreak(kind: state.nextBreakKind, focusRemaining: focusRemaining, plannedDuration: state.nextBreakDuration)
   }
 
   mutating func skip() {
@@ -124,9 +126,11 @@ extension Reducer {
     case .nudge:
       guard state.settings.skipPolicy.difficulty != .hardcore else { return }
       let kind = state.nextBreakKind
+      let planned = state.nextBreakDuration
       emit(.hideOverlays)
       if kind == .short { countCycle(kind) }
-      let skipped = BreakSession(kind: kind, planned: timer.duration(of: kind), startedAt: now)
+      state.owedBreak = nil
+      let skipped = BreakSession(kind: kind, planned: planned, startedAt: now)
       finishBreak(skipped, completed: false, rested: 0)
     default:
       return
@@ -160,6 +164,9 @@ extension Reducer {
               postponed: true))))
       emit(.telemetry(.focusStarted))
       state.cyclesSinceLongBreak = session.cyclesBeforeBreak
+      if session.kind != state.nextBreakKind || session.plannedAtStart != timer.duration(of: session.kind) {
+        state.owedBreak = OwedBreak(kind: session.kind, duration: session.plannedAtStart)
+      }
       state.phase = .focus(FocusBlock(deadline: deadline, startedAt: now))
       deferRemindersMissedDuringBreak()
     default:

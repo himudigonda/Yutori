@@ -124,7 +124,7 @@ import Testing
   @Test func wellnessMultiplierIsClampedForDisplay() {
     var wellness = WellnessSettings()
     wellness.durationMultiplier = 10
-    #expect(wellness.displayDuration(of: .affirmation) == 4)
+    #expect(wellness.displayDuration(of: .affirmation) == 7)
   }
 
   @Test(arguments: zip(BreakDifficulty.allCases, ["Casual", "Balanced", "Hardcore"]))
@@ -133,7 +133,7 @@ import Testing
     #expect(BreakDifficulty(rawValue: token) == difficulty)
   }
 
-  @Test(arguments: zip(WellnessKind.allCases, [0.75, 0.75, 0.75, 2.0]))
+  @Test(arguments: zip(WellnessKind.allCases, [2.0, 2.0, 2.0, 3.5]))
   func wellnessKindsKeepTokenAndDisplayLength(_ kind: WellnessKind, _ seconds: Double) {
     #expect(WellnessKind(rawValue: kind.rawValue) == kind)
     #expect(kind.displayDuration == seconds)

@@ -9,9 +9,7 @@ extension Reducer {
     switch state.phase {
     case .paused(let pause) where pause.reason == .schedule:
       guard within, schedule.autoResume || !schedule.enabled else { return false }
-      shiftWellness(by: now.timeIntervalSince(pause.since))
-      emit(.telemetry(.focusStarted))
-      beginFocus()
+      startOver(after: pause)
       return true
     case .focus, .nudge, .naturalBreak, .wellness:
       guard !within, !state.scheduleOverride else { return false }
@@ -48,8 +46,27 @@ extension Reducer {
       Pause(reason: reason, since: moment, resume: resume, awaySince: awaySince, until: until))
   }
 
+  mutating func startOver(after pause: Pause) {
+    shiftWellness(by: now.timeIntervalSince(pause.since))
+    if now.timeIntervalSince(pause.since) >= timer.naturalBreakThreshold {
+      state.continuousActive = 0
+      state.owedBreak = nil
+    }
+    emit(.telemetry(.focusStarted))
+    beginFocus()
+  }
+
+  func isOvernight(_ pause: Pause) -> Bool {
+    pause.reason == .user && now.timeIntervalSince(pause.since) >= timer.longBreakDuration
+      && !calendar.isDate(pause.since, inSameDayAs: now)
+  }
+
   mutating func resumeFromPause(_ pause: Pause) {
     state.lastTick = now
+    if case .focus = pause.resume, isOvernight(pause) {
+      startOver(after: pause)
+      return
+    }
     shiftWellness(by: now.timeIntervalSince(pause.since))
     switch pause.resume {
     case .focus(let remaining):
@@ -107,7 +124,7 @@ extension Reducer {
     var until: Date?
     if let duration {
       guard duration.isFinite, duration > 0 else { return }
-      until = now.addingTimeInterval(min(max(duration, Settings.minimumDuration), Settings.maximumDuration))
+      until = now.addingTimeInterval(min(max(duration, Settings.minimumDuration), Settings.maximumPauseDuration))
     }
     switch state.phase {
     case .paused(var current):
@@ -138,9 +155,7 @@ extension Reducer {
     case .schedule:
       state.scheduleOverride = true
       state.lastTick = now
-      shiftWellness(by: now.timeIntervalSince(pause.since))
-      emit(.telemetry(.focusStarted))
-      beginFocus()
+      startOver(after: pause)
     case .system:
       return
     }

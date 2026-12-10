@@ -52,7 +52,6 @@ private func localizedBundle(_ language: String) throws -> Bundle {
 struct StringCatalogTests {
   static let countedKeys = [
     "%lld breaks",
-    "%lld reminders",
     "%lld days",
     "%lld minute",
     "%lld second",
@@ -69,7 +68,6 @@ struct StringCatalogTests {
       SettingsCatalog.balancedSkipLockOptions, SettingsCatalog.commonWellnessFrequencyOptions,
       SettingsCatalog.affirmationFrequencyOptions,
       SettingsCatalog.wellnessDurationMultiplierOptions, SettingsCatalog.idleThresholdOptions,
-      SettingsCatalog.interruptionThresholdOptions,
     ].flatMap { $0.map(\.0) }
     let tokens = (SettingsCatalog.dayProgressBarStyles + SettingsCatalog.dayProgressMetrics)
       .map(\.0)

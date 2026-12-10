@@ -120,6 +120,7 @@ struct SidebarGroup: Identifiable {
 
 enum PreferencesSection: String, CaseIterable, Identifiable, Hashable {
   case general = "General"
+  case insights = "Insights"
   case breakSchedule = "Break Schedule"
   case wellnessReminders = "Wellness Reminders"
   case appearance = "Appearance"
@@ -127,7 +128,6 @@ enum PreferencesSection: String, CaseIterable, Identifiable, Hashable {
   case keyboardShortcuts = "Keyboard Shortcuts"
   case advanced = "Advanced"
   case about = "About"
-  case insights = "Insights"
 
   var id: String { rawValue }
   var title: String { rawValue }
@@ -151,7 +151,7 @@ enum PreferencesSection: String, CaseIterable, Identifiable, Hashable {
   }
 
   static let sidebarGroups: [SidebarGroup] = [
-    SidebarGroup(id: "core", title: nil, sections: [.general]),
+    SidebarGroup(id: "core", title: nil, sections: [.general, .insights]),
     SidebarGroup(
       id: "focus-wellbeing",
       title: String(localized: "Focus & Wellbeing", comment: "Settings sidebar group"),
@@ -162,7 +162,7 @@ enum PreferencesSection: String, CaseIterable, Identifiable, Hashable {
       title: String(localized: "Personalize", comment: "Settings sidebar group"),
       sections: [.appearance, .soundEffects, .keyboardShortcuts, .advanced]
     ),
-    SidebarGroup(id: "superzen", title: "SuperZen", sections: [.about, .insights]),
+    SidebarGroup(id: "superzen", title: "SuperZen", sections: [.about]),
   ]
 
   var icon: String {

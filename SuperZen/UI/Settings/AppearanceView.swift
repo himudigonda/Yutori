@@ -284,7 +284,6 @@ struct PositionCard: View {
   let action: () -> Void
 
   var body: some View {
-    let shape = RoundedRectangle(cornerRadius: ZenRadius.md, style: .continuous)
     Button(action: action) {
       VStack(spacing: ZenSpacing.xs) {
         ZStack(alignment: indicatorAlignment) {

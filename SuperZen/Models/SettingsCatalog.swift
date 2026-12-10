@@ -146,14 +146,6 @@ nonisolated enum SettingsCatalog {
     ("1 minute", 60),
   ]
 
-  static let interruptionThresholdDefault: Double = 30
-  static let interruptionThresholdOptions: [(String, Double)] = [
-    ("20 seconds", 20),
-    ("30 seconds", 30),
-    ("45 seconds", 45),
-    ("1 minute", 60),
-  ]
-
   // MARK: - Schedules & windows
 
   static let defaultWorkdayStartMinute = 540  // 9:00 AM
@@ -169,8 +161,6 @@ nonisolated enum SettingsCatalog {
   static let dailyFocusGoalOptions = [90, 120, 180, 240, 300, 360]
   static let dailyBreakGoalDefault = 6
   static let dailyBreakGoalOptions = [2, 4, 6, 8, 10, 12]
-  static let dailyWellnessGoalDefault = 8
-  static let dailyWellnessGoalOptions = [2, 4, 6, 8, 10, 12]
 
   // MARK: - Data retention
 
@@ -184,9 +174,6 @@ nonisolated enum SettingsCatalog {
 
   static let contrastProfileDefault = "Balanced"
   static let contrastProfiles = ["Soft", "Balanced", "High"]
-
-  static let scoringProfileDefault = "Balanced"
-  static let scoringProfiles = ["Balanced", "Deep Focus", "Recovery"]
 
   static let menuBarDisplayDefault = "Icon and text"
   static let menuBarDisplayOptions = ["Icon and text", "Icon only", "Text only"]
@@ -273,15 +260,6 @@ nonisolated enum SettingsCatalog {
       return String(localized: "Full screen", comment: "Break style option: break covers the whole screen")
     case .banner:
       return String(localized: "Banner", comment: "Break style option: small banner at the top of the screen")
-    }
-  }
-
-  static func scoringProfileDisplayName(_ profile: String) -> String {
-    switch profile {
-    case "Deep Focus":
-      return String(localized: "Deep Focus", comment: "Insight scoring profile name")
-    case "Recovery": return String(localized: "Recovery", comment: "Insight scoring profile name")
-    default: return String(localized: "Balanced", comment: "Insight scoring profile name")
     }
   }
 

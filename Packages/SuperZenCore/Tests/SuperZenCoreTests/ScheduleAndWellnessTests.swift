@@ -90,10 +90,10 @@ import Testing
     harness.clearEffects()
     harness.run(for: 1)
     #expect(harness.phase.wellnessKind == .posture)
-    #expect(harness.visualEffects == [.showWellness(.posture, duration: 0.75), .play(.nudge)])
-    harness.run(for: 1)
+    #expect(harness.visualEffects == [.showWellness(.posture, duration: 2), .play(.nudge)])
+    harness.run(for: 2)
     #expect(harness.telemetry.contains(.wellnessEnded(.posture, completed: true)))
-    #expect(harness.remaining == 7200 - 1201)
+    #expect(harness.remaining == 7200 - 1202)
   }
 
   @Test func simultaneousRemindersFireOneAtATimeInOrder() {
@@ -149,7 +149,7 @@ import Testing
     settings.wellness.durationMultiplier = 2
     var harness = Harness(settings: settings)
     harness.run(for: 1200)
-    #expect(harness.effects.contains(.showWellness(.posture, duration: 1.5)))
+    #expect(harness.effects.contains(.showWellness(.posture, duration: 4)))
   }
 
   @Test func pauseDuringPulseLogsDismissal() {

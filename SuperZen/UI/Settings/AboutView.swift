@@ -5,8 +5,8 @@ struct AboutView: View {
   let stateManager: StateManager
   @State private var copied = false
   private let appVersion =
-    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
-  private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "16"
+    Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
+  private let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
 
   var body: some View {
     VStack(spacing: ZenSpacing.xxl) {
@@ -38,14 +38,24 @@ struct AboutView: View {
 
       Card {
         linkRow(
+          String(localized: "Updates", comment: "About screen row title: newest release link"),
+          label: String(localized: "Latest release", comment: "About screen link label"),
+          address: "https://github.com/himudigonda/SuperZen/releases/latest")
+        CardDivider()
+        linkRow(
+          String(localized: "Report a problem", comment: "About screen row title: issue tracker link"),
+          label: String(localized: "Open an issue", comment: "About screen link label"),
+          address: "https://github.com/himudigonda/SuperZen/issues/new/choose")
+        CardDivider()
+        linkRow(
           String(localized: "Website", comment: "About screen row title: website link"),
           label: String(localized: "Visit", comment: "About screen link label"),
           address: "https://himudigonda.me")
         CardDivider()
         linkRow(
           String(localized: "GitHub", comment: "About screen row title: GitHub link"),
-          label: "@himudigonda",
-          address: "https://github.com/himudigonda")
+          label: String(localized: "Source code", comment: "About screen link label"),
+          address: "https://github.com/himudigonda/SuperZen")
         CardDivider()
         linkRow(
           String(localized: "LinkedIn", comment: "About screen row title: LinkedIn link"),

@@ -8,8 +8,15 @@ struct BreakBannerView: View {
     let shape = RoundedRectangle(cornerRadius: ZenRadius.xl, style: .continuous)
     let copy = stateManager.breakOverlayCopy
     HStack(spacing: ZenSpacing.md) {
-      VStack(alignment: .leading, spacing: ZenSpacing.xs) {
-        Text(formatTime(stateManager.timeRemaining))
+      VStack(alignment: .leading, spacing: ZenSpacing.xxs) {
+        if let kind = stateManager.menuBar.currentBreakKind {
+          Text(kind.title)
+            .font(ZenFont.labelMedium)
+            .foregroundStyle(ZenColor.onSurfaceVariant)
+            .lineLimit(1)
+        }
+
+        Text(DurationFormat.clock(stateManager.timeRemaining))
           .font(ZenFont.ringTimer)
           .foregroundStyle(ZenColor.onSurface)
           .lineLimit(1)
@@ -28,7 +35,7 @@ struct BreakBannerView: View {
 
       if copy.showsLater {
         Button(action: { stateManager.postponeBreak() }) {
-          Text("Later").lineLimit(1).minimumScaleFactor(0.6)
+          Text("Snooze").lineLimit(1).minimumScaleFactor(0.6)
         }
         .buttonStyle(ZenButtonStyle(kind: .tonal, size: .small))
         .disabled(!copy.canPostpone)
@@ -59,10 +66,5 @@ struct BreakBannerView: View {
     let total = stateManager.breakDuration
     guard total > 0 else { return 0 }
     return 1 - stateManager.timeRemaining / total
-  }
-
-  private func formatTime(_ seconds: TimeInterval) -> String {
-    let total = Int(max(0, ceil(seconds)))
-    return String(format: "%02d:%02d", total / 60, total % 60)
   }
 }

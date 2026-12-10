@@ -15,8 +15,9 @@ struct MenuBarPopoverLayoutTests {
     defaults = UserDefaults(suiteName: suiteName)!
   }
 
-  private func makeManager() -> StateManager {
-    StateManager(
+  private func makeManager(onboarded: Bool = true) -> StateManager {
+    defaults.set(onboarded, forKey: SettingKey.hasCompletedOnboarding)
+    return StateManager(
       defaults: defaults, clock: ManualClock(Date(timeIntervalSince1970: 1_793_620_800)), calendar: .current,
       activity: ScriptedActivity(), effects: RecordingEffects(), locker: FakeLocker(),
       hotkeyRegistrar: FakeHotkeyRegistrar(), startsAutomatically: false)
@@ -24,6 +25,15 @@ struct MenuBarPopoverLayoutTests {
 
   private func height(of manager: StateManager) -> CGFloat {
     NSHostingView(rootView: MenuBarPopover(stateManager: manager)).fittingSize.height
+  }
+
+  @Test func thePopoverOffersOnlySetupUntilOnboardingFinishes() {
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let unfinished = makeManager(onboarded: false)
+    #expect(unfinished.needsSetup)
+    let finished = makeManager()
+    #expect(!finished.needsSetup)
+    #expect(height(of: unfinished) < height(of: finished))
   }
 
   @Test func pauseMenuOptionPausesUntilTheRequestedTime() throws {

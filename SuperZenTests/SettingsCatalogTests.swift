@@ -68,17 +68,11 @@ struct SettingsCatalogTests {
       name: "idle", defaultValue: SettingsCatalog.idleThresholdDefault,
       options: SettingsCatalog.idleThresholdOptions, range: 1...600),
     NumericOptions(
-      name: "interruption", defaultValue: SettingsCatalog.interruptionThresholdDefault,
-      options: SettingsCatalog.interruptionThresholdOptions, range: 1...600),
-    NumericOptions(
       name: "focus goal", defaultValue: Double(SettingsCatalog.dailyFocusGoalDefault),
       options: counts(SettingsCatalog.dailyFocusGoalOptions), range: 1...1440),
     NumericOptions(
       name: "break goal", defaultValue: Double(SettingsCatalog.dailyBreakGoalDefault),
       options: counts(SettingsCatalog.dailyBreakGoalOptions), range: 1...100),
-    NumericOptions(
-      name: "wellness goal", defaultValue: Double(SettingsCatalog.dailyWellnessGoalDefault),
-      options: counts(SettingsCatalog.dailyWellnessGoalOptions), range: 1...100),
     NumericOptions(
       name: "retention", defaultValue: Double(SettingsCatalog.dataRetentionDaysDefault),
       options: counts(SettingsCatalog.retentionDaysOptions), range: 1...3650),
@@ -91,9 +85,6 @@ struct SettingsCatalogTests {
     TokenOptions(
       name: "contrast", defaultValue: SettingsCatalog.contrastProfileDefault,
       options: SettingsCatalog.contrastProfiles),
-    TokenOptions(
-      name: "scoring", defaultValue: SettingsCatalog.scoringProfileDefault,
-      options: SettingsCatalog.scoringProfiles),
     TokenOptions(
       name: "menu bar", defaultValue: SettingsCatalog.menuBarDisplayDefault,
       options: SettingsCatalog.menuBarDisplayOptions),
@@ -140,10 +131,6 @@ struct SettingsCatalogTests {
       (
         SettingsCatalog.contrastProfiles, SettingsCatalog.contrastProfileDefault,
         SettingsCatalog.contrastProfileDisplayName
-      ),
-      (
-        SettingsCatalog.scoringProfiles, SettingsCatalog.scoringProfileDefault,
-        SettingsCatalog.scoringProfileDisplayName
       ),
       (
         SettingsCatalog.menuBarDisplayOptions, SettingsCatalog.menuBarDisplayDefault,
@@ -208,8 +195,8 @@ struct AppShellTests {
     let grouped = PreferencesSection.sidebarGroups.flatMap(\.sections)
     #expect(grouped.count == PreferencesSection.allCases.count)
     #expect(Set(grouped) == Set(PreferencesSection.allCases))
-    #expect(grouped.first == .general)
-    #expect(grouped.last == .insights)
+    #expect(grouped == PreferencesSection.allCases)
+    #expect(grouped.prefix(2) == [.general, .insights])
   }
 
   @Test(arguments: PreferencesSection.allCases)

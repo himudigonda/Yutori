@@ -122,6 +122,14 @@ enum TelemetryStore {
     return nil
   }
 
+  static func removeQuarantined(beside url: URL, fileManager: FileManager = .default) throws {
+    let directory = url.deletingLastPathComponent()
+    for name in try fileManager.contentsOfDirectory(atPath: directory.path)
+    where name.hasPrefix(url.lastPathComponent) && name.contains(".corrupt-") {
+      try fileManager.removeItem(at: directory.appendingPathComponent(name))
+    }
+  }
+
   @discardableResult
   static func quarantine(_ url: URL, fileManager: FileManager = .default, now: Date = Date()) -> Bool {
     let suffix = "corrupt-\(Int(now.timeIntervalSince1970))"

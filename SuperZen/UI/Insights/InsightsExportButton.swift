@@ -61,7 +61,7 @@ final class InsightsExportModel: ObservableObject {
       failure = .unreadable
       return
     }
-    TelemetryService.shared.flush()
+    TelemetryService.shared.persistOpenInterval()
     do {
       let snapshot = try InsightsViewModel.fetchSnapshot(in: context, from: .distantPast, to: .distantFuture)
       document = InsightsExportDocument(text: exporter.render(dataset, format: format, from: snapshot))

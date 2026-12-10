@@ -58,7 +58,9 @@ public struct InsightsCalculator: Sendable {
     let interruptionScore = focus > 0 ? 1 / (1 + Double(interruptions) / (focus / 3600)) : nil
 
     let buckets = buckets(for: range, window: window, active: active, now: now)
-    let comparison = total(active, in: comparisonInterval(for: range, at: now))
+    let previous = comparisonInterval(for: range, at: now)
+    let comparison = total(active, in: previous)
+    let comparisonWasPruned = configuration.historyStart.map { previous.start < $0 } ?? false
 
     return Insights(
       range: range,
@@ -93,7 +95,7 @@ public struct InsightsCalculator: Sendable {
         : buckets.filter { $0.focus > 0 }.count,
       buckets: buckets,
       bestBucket: buckets.filter { $0.focus > 0 }.max { $0.focus < $1.focus },
-      trend: comparison > 0 ? (focus - comparison) / comparison : nil,
+      trend: comparison > 0 && !comparisonWasPruned ? (focus - comparison) / comparison : nil,
       forecast: forecast(range, at: now, focus: focus, active: active, configuration: configuration)
     )
   }

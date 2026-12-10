@@ -39,16 +39,16 @@ struct BreakOverlayCopy: Equatable {
 
   var laterAccessibilityLabel: String {
     if canPostpone {
-      return String(localized: "Postpone break", comment: "VoiceOver label for the Later button on the break screen")
+      return String(localized: "Snooze break", comment: "VoiceOver label for the Snooze button on the break screen")
     }
     if postponesExhausted {
       return String(
-        localized: "No postpones left for this break",
-        comment: "VoiceOver label for the disabled Later button once every postpone has been used")
+        localized: "No snoozes left for this break",
+        comment: "VoiceOver label for the disabled Snooze button once every snooze has been used")
     }
     return String(
-      localized: "Postpone available once skipping unlocks",
-      comment: "VoiceOver label for the disabled Later button while the skip lock is still active")
+      localized: "Snooze available once skipping unlocks",
+      comment: "VoiceOver label for the disabled Snooze button while the skip lock is still active")
   }
 
   var statusMessage: String {

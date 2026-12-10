@@ -36,7 +36,7 @@ struct FixedBreakAlertView: View {
 
       VStack(alignment: .leading, spacing: ZenSpacing.xxs) {
         HStack(spacing: ZenSpacing.xs) {
-          Text(formatTime(displaySeconds))
+          Text(DurationFormat.clock(displaySeconds))
             .font(ZenFont.alertTimer)
             .foregroundStyle(isHeldForTyping ? ZenColor.onSurfaceVariant : ZenColor.onSurface)
             .contentTransition(.numericText(countsDown: true))
@@ -149,10 +149,5 @@ struct FixedBreakAlertView: View {
     } else {
       stateManager.skipBreak()
     }
-  }
-
-  private func formatTime(_ seconds: TimeInterval) -> String {
-    let total = Int(max(0, ceil(seconds)))
-    return String(format: "%02d:%02d", total / 60, total % 60)
   }
 }

@@ -75,5 +75,6 @@ struct LayoutAndMotionTokenTests {
     #expect(DurationFormat.seconds(hours: "", minutes: "1.5", seconds: "") == 90)
     #expect(DurationFormat.seconds(hours: "", minutes: "0,5", seconds: "") == 30)
     #expect(DurationFormat.seconds(hours: "0.25", minutes: "", seconds: ".5") == 901)
+    #expect(DurationFormat.seconds(hours: "", minutes: "-5", seconds: "30") == 0)
   }
 }

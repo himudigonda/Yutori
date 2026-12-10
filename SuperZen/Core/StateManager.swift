@@ -15,6 +15,7 @@ final class StateManager: ObservableObject {
   @Published private(set) var dayProgress: DayProgress = .zero
   @Published private(set) var dayProgressEnabled = false
   @Published private(set) var menuBar = MenuBarSnapshot.initial
+  @Published private(set) var needsSetup = false
 
   private(set) var session: SessionState
 
@@ -45,7 +46,7 @@ final class StateManager: ObservableObject {
   init(
     defaults: UserDefaults = .standard,
     clock: any WallClock = SystemClock(),
-    calendar: Calendar = .current,
+    calendar: Calendar = .autoupdatingCurrent,
     activity: (any ActivityMonitoring)? = nil,
     context: (any ContextProviding)? = nil,
     effects: (any SessionEffectPerforming)? = nil,
@@ -69,7 +70,7 @@ final class StateManager: ObservableObject {
     dayProgressWindow = Self.loadDayProgressWindow(from: defaults)
     hotkeys = HotkeyCenter(registrar: hotkeyRegistrar ?? CarbonHotkeyRegistrar(), defaults: defaults)
     hotkeys.onAction = { [weak self] action in
-      guard let self, self.isOnboarded else { return }
+      guard let self, !self.lacksOnboarding else { return }
       self.perform(action)
     }
     publish()
@@ -139,10 +140,10 @@ final class StateManager: ObservableObject {
     hotkeys.reload()
   }
 
-  private var isOnboarded: Bool { defaults.bool(forKey: SettingKey.hasCompletedOnboarding) }
+  private var lacksOnboarding: Bool { !defaults.bool(forKey: SettingKey.hasCompletedOnboarding) }
 
   func heartbeatFired() {
-    guard isOnboarded else {
+    guard !lacksOnboarding else {
       awaitingOnboarding = true
       return
     }
@@ -181,6 +182,7 @@ final class StateManager: ObservableObject {
     if dayProgress != progress { dayProgress = progress }
     let snapshot = MenuBarSnapshot(state: session, at: now)
     if menuBar != snapshot { menuBar = snapshot }
+    if needsSetup != lacksOnboarding { needsSetup = lacksOnboarding }
   }
 
   private static func loadSettings(from defaults: UserDefaults) -> Settings {

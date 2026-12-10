@@ -93,6 +93,20 @@ struct AutomationIntentTests {
     #expect(manager.session == before)
   }
 
+  @Test func aLinkCannotPauseAwayALockedBreak() {
+    let manager = makeManager()
+    manager.startBreak()
+    #expect(!manager.canSkip)
+    #expect(!route("superzen://pause", on: manager))
+    #expect(manager.menuBar.isOnBreak)
+  }
+
+  @Test func aShortcutPauseOfZeroMinutesReportsFailure() {
+    let manager = makeManager()
+    #expect(!CommandRouter.perform(.pause(minutes: 0), on: manager, defaults: defaults))
+    #expect(!manager.menuBar.isPaused)
+  }
+
   @Test func everyCommandIsRefusedBeforeOnboarding() {
     let manager = makeManager(onboarded: false)
     let before = manager.session

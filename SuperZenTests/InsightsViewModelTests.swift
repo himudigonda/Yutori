@@ -170,22 +170,6 @@ struct InsightsViewModelTests {
     #expect(kpi(.breaks, in: viewModel)?.caption == "Goal 120, 0 skipped")
   }
 
-  @Test func goalLineFollowsTheSetting() throws {
-    defaults.set(false, forKey: SettingKey.insightsShowGoalLine)
-    let viewModel = makeViewModel()
-    viewModel.load(context: context)
-    viewModel.select(.week)
-    #expect(viewModel.goalLineMinutes == nil)
-  }
-
-  @Test func disabledForecastIsHidden() throws {
-    defaults.set(false, forKey: SettingKey.insightsForecastEnabled)
-    try store(todaysRecords)
-    let viewModel = makeViewModel()
-    viewModel.load(context: context)
-    #expect(viewModel.forecastText == nil)
-  }
-
   @Test func liveIntervalCountsBeforeItIsSaved() {
     let open = ActivityInterval(sessionID: UUID(), kind: .active, start: now.addingTimeInterval(-600), end: now)
     let viewModel = makeViewModel(live: open)

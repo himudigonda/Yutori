@@ -130,7 +130,7 @@ struct Reducer {
       state.phase = .nudge(deferred)
       return
     }
-    startBreak(kind: state.nextBreakKind, focusRemaining: nil)
+    startBreak(kind: state.nextBreakKind, focusRemaining: nil, plannedDuration: state.nextBreakDuration)
   }
 
   mutating func warnBeforeUnannouncedBreak(_ block: FocusBlock) -> Bool {

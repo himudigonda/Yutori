@@ -113,7 +113,7 @@ final class InsightsViewModel: ObservableObject {
     guard let context else { return }
     let now = clock()
     do {
-      let configuration = currentConfiguration()
+      let configuration = currentConfiguration(at: now)
       let (computed, snapshot) = try computeInsights(in: context, at: now, configuration: configuration)
       let rangeStart = calculator.interval(for: selectedRange.insightsRange, at: now).start
       let usage = try Self.fetchAppUsage(in: context, from: rangeStart)
@@ -199,9 +199,13 @@ final class InsightsViewModel: ObservableObject {
       || exists(WellnessRecordModel.self) || exists(WorkBlockAppUsage.self)
   }
 
-  private func currentConfiguration() -> InsightsConfiguration {
-    let profile = defaults.string(forKey: SettingKey.insightScoringProfile).flatMap(ScoringProfile.init(rawValue:))
-    let threshold = defaults.double(forKey: SettingKey.interruptionThreshold)
+  private func historyStart(at now: Date) -> Date? {
+    guard defaults.bool(forKey: SettingKey.dataRetentionEnabled) else { return nil }
+    let days = max(1, defaults.integer(forKey: SettingKey.dataRetentionDays))
+    return Calendar.current.date(byAdding: .day, value: -days, to: now)
+  }
+
+  private func currentConfiguration(at now: Date) -> InsightsConfiguration {
     let usesDayWindow = defaults.bool(forKey: SettingKey.dayProgressEnabled)
     let workday = TimeWindow(
       startMinute: usesDayWindow
@@ -211,11 +215,9 @@ final class InsightsViewModel: ObservableObject {
     return InsightsConfiguration(
       goals: InsightsGoals(
         focusMinutes: defaults.integer(forKey: SettingKey.dailyFocusGoalMinutes),
-        breaks: defaults.integer(forKey: SettingKey.dailyBreakGoalCount),
-        wellness: defaults.integer(forKey: SettingKey.dailyWellnessGoalCount)),
-      profile: profile ?? .balanced,
+        breaks: defaults.integer(forKey: SettingKey.dailyBreakGoalCount)),
       workWindow: workday,
-      interruptionThreshold: threshold > 0 ? threshold : SettingsCatalog.interruptionThresholdDefault)
+      historyStart: historyStart(at: now))
   }
 
   private func present(
@@ -231,9 +233,7 @@ final class InsightsViewModel: ObservableObject {
     kpis = Self.makeKPIs(for: result, range: selectedRange, configuration: configuration)
     details = Self.makeDetails(for: result, range: selectedRange)
     trend = result.buckets.map { TrendPoint(date: $0.interval.start, minutes: $0.focus / 60) }
-    goalLineMinutes =
-      selectedRange != .today && defaults.bool(forKey: SettingKey.insightsShowGoalLine)
-      ? Double(configuration.goals.focusMinutes) : nil
+    goalLineMinutes = selectedRange == .today ? nil : Double(configuration.goals.focusMinutes)
 
     let day = calculator.timeline(on: now, at: now, data: snapshot)
     timelineDomain = day.domain
@@ -248,9 +248,7 @@ final class InsightsViewModel: ObservableObject {
     }
     heatmapPeakMinutes = (map.peak?.focus ?? 0) / 60
 
-    forecastText =
-      defaults.bool(forKey: SettingKey.insightsForecastEnabled) && result.hasData
-      ? Self.describe(result.forecast) : nil
+    forecastText = result.hasData ? Self.describe(result.forecast) : nil
     wellnessStats = result.wellnessByKind.map {
       WellnessTypeStat(
         id: $0.kind.rawValue,

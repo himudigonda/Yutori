@@ -19,8 +19,6 @@ enum SettingsSections {
         SettingKey.dayProgressEndMinute, SettingKey.dayProgressBarStyle,
         SettingKey.dayProgressMetric, SettingKey.dayProgressFills,
         SettingKey.dailyFocusGoalMinutes, SettingKey.dailyBreakGoalCount,
-        SettingKey.dailyWellnessGoalCount, SettingKey.insightsShowGoalLine,
-        SettingKey.insightScoringProfile, SettingKey.insightsForecastEnabled,
       ]
     case .breakSchedule:
       return [
@@ -39,7 +37,7 @@ enum SettingsSections {
         SettingKey.waterEnabled, SettingKey.waterFrequency,
         SettingKey.affirmationEnabled, SettingKey.affirmationFrequency,
         SettingKey.dimScreenWellness, SettingKey.focusIdleThreshold,
-        SettingKey.interruptionThreshold, SettingKey.wellnessDurationMultiplier,
+        SettingKey.wellnessDurationMultiplier,
         SettingKey.quietHoursEnabled, SettingKey.quietHoursStartMinute,
         SettingKey.quietHoursEndMinute,
       ]

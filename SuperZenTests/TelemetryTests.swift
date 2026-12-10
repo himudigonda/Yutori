@@ -246,6 +246,39 @@ struct TelemetryServiceTests {
     #expect(usage.contains { $0.bundleIdentifier == "test.editor" && $0.activeSeconds > 0 })
   }
 
+  @Test func persistingForAnExportKeepsTheBlocksAppUsageRunning() throws {
+    let tracker = AppUsageTracker()
+    let service = TelemetryService(saveDelay: .milliseconds(5), appUsage: tracker)
+    service.attach(container.mainContext, defaults: isolatedDefaults(), now: start)
+    play([.focusStarted], on: service, from: start)
+    tracker.activate(name: "Editor", bundleIdentifier: "test.editor", at: start)
+    play([.activeTime(90)], on: service, from: start)
+    service.persistOpenInterval()
+    #expect(tracker.isTracking)
+    #expect(try container.mainContext.fetchCount(FetchDescriptor<ActivityRecordModel>()) == 1)
+    #expect(try container.mainContext.fetchCount(FetchDescriptor<WorkBlockAppUsage>()) == 0)
+    service.flush(at: start.addingTimeInterval(180))
+    let usage = try container.mainContext.fetch(FetchDescriptor<WorkBlockAppUsage>())
+    #expect(usage.map(\.activeSeconds) == [180])
+  }
+
+  @Test func clearingHistoryAlsoRemovesStoresSetAsideAsCorrupt() throws {
+    let url = try temporaryStoreURL()
+    let directory = url.deletingLastPathComponent()
+    let setAside = ["telemetry.store.corrupt-1", "telemetry.store-wal.corrupt-1"]
+    for name in setAside + ["notes.corrupt-1"] {
+      try Data("x".utf8).write(to: directory.appendingPathComponent(name))
+    }
+    let container = TelemetryStore.makeContainer(at: url)
+    let service = TelemetryService(saveDelay: .milliseconds(5))
+    service.attach(container.mainContext, defaults: isolatedDefaults(), now: start)
+    try service.clearAllTelemetryData()
+    let left = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+    #expect(setAside.allSatisfy { !left.contains($0) })
+    #expect(left.contains("notes.corrupt-1"))
+    #expect(left.contains("telemetry.store"))
+  }
+
   @Test func appUsageOffRecordsNoRows() throws {
     let defaults = isolatedDefaults()
     let tracker = AppUsageTracker()

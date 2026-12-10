@@ -82,14 +82,3 @@ struct ZenDivider: View {
       .accessibilityHidden(true)
   }
 }
-
-struct ZenVerticalDivider: View {
-  var height: CGFloat = ZenSpacing.md
-
-  var body: some View {
-    Rectangle()
-      .fill(ZenColor.outlineVariant)
-      .frame(width: 1, height: height)
-      .accessibilityHidden(true)
-  }
-}
