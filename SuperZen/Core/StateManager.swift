@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import Foundation
 import SuperZenCore
@@ -27,6 +28,11 @@ final class StateManager: ObservableObject {
   private let context: any ContextProviding
   private let effects: any SessionEffectPerforming
   private let locker: any ScreenLocking
+  private let presence: any PresenceProbing
+  private let store: (any SessionStoring)?
+  private var suspensionWatch = StaleSuspensionWatch()
+  private var lastSave: SessionSnapshot?
+  private static let saveInterval: TimeInterval = 30
   let hotkeys: HotkeyCenter
   private var dayProgressWindow: TimeWindow?
   private static let hotkeyRetryInterval = 30
@@ -36,6 +42,7 @@ final class StateManager: ObservableObject {
   private var awaitingOnboarding = false
   private var defaultsObserver: AnyCancellable?
   private var systemObserver: SystemActivityObserver?
+  private var terminationObserver: AnyCancellable?
 
   var difficulty: BreakDifficulty { session.settings.skipPolicy.difficulty }
   var nudgeLeadTime: TimeInterval { session.settings.timer.nudgeLeadTime }
@@ -53,19 +60,24 @@ final class StateManager: ObservableObject {
     context: (any ContextProviding)? = nil,
     effects: (any SessionEffectPerforming)? = nil,
     locker: (any ScreenLocking)? = nil,
+    presence: (any PresenceProbing)? = nil,
+    store: (any SessionStoring)? = nil,
     hotkeyRegistrar: (any HotkeyRegistering)? = nil,
     startsAutomatically: Bool = true
   ) {
     SettingsMigrations.run(in: defaults)
     SettingKey.registerDefaults(in: defaults)
     let engine = SessionEngine(calendar: calendar)
-    let start = engine.start(settings: Self.loadSettings(from: defaults), at: clock.now)
+    let snapshot = defaults.bool(forKey: SettingKey.hasCompletedOnboarding) ? store?.load() : nil
+    let start = engine.start(settings: Self.loadSettings(from: defaults), restoring: snapshot, at: clock.now)
     self.defaults = defaults
     self.clock = clock
     self.engine = engine
     self.activity = activity ?? SystemActivityMonitor()
     self.context = context ?? (AppRuntime.isHostingUnitTests ? NoContext() : FrontmostContext())
     self.locker = locker ?? SystemScreenLocker()
+    self.presence = presence ?? SystemPresence()
+    self.store = store
     let performer = effects ?? LiveSessionEffects()
     self.effects = performer
     session = start.state
@@ -76,18 +88,48 @@ final class StateManager: ObservableObject {
       self.perform(action)
     }
     publish()
-    start.effects.forEach { performer.perform($0, for: self) }
-    if startsAutomatically { startRuntime() }
+    guard startsAutomatically else {
+      start.effects.forEach { performer.perform($0, for: self) }
+      return
+    }
+    DispatchQueue.main.async { start.effects.forEach { performer.perform($0, for: self) } }
+    startRuntime()
   }
 
   func tick() {
     let contextSample = context.sample(for: session.settings.deferral)
     if contextSample != session.context { send(.context(contextSample)) }
-    send(.tick(activity.sample()))
+    let activitySample = activity.sample()
+    releaseStaleSuspensions(idle: activitySample.secondsSinceInput)
+    send(.tick(activitySample))
     ticksSinceHotkeyRetry += 1
     guard ticksSinceHotkeyRetry >= Self.hotkeyRetryInterval else { return }
     ticksSinceHotkeyRetry = 0
     hotkeys.reload()
+  }
+
+  private func releaseStaleSuspensions(idle: TimeInterval) {
+    guard
+      suspensionWatch.shouldRelease(
+        isSuspended: !session.suspensions.isEmpty, isSessionUsable: presence.isSessionUsable, idle: idle)
+    else { return }
+    session.suspensions.forEach { send(.resume($0)) }
+  }
+
+  func saveSession() {
+    guard let store, !lacksOnboarding else { return }
+    let snapshot = SessionSnapshot(of: session, at: clock.now)
+    store.save(snapshot)
+    lastSave = snapshot
+  }
+
+  private func saveSessionIfNeeded() {
+    if let lastSave, lastSave.phase == session.phase,
+      abs(clock.now.timeIntervalSince(lastSave.savedAt)) < Self.saveInterval
+    {
+      return
+    }
+    saveSession()
   }
 
   func startBreak() { send(.startBreak) }
@@ -141,6 +183,7 @@ final class StateManager: ObservableObject {
     session = transition.state
     publish()
     transition.effects.forEach { effects.perform($0, for: self) }
+    saveSessionIfNeeded()
   }
 
   func reloadSettings() {
@@ -163,6 +206,9 @@ final class StateManager: ObservableObject {
       .receive(on: DispatchQueue.main)
       .sink { [weak self] _ in self?.reloadSettings() }
     systemObserver = SystemActivityObserver { [weak self] event in self?.send(event) }
+    terminationObserver = NotificationCenter.default
+      .publisher(for: NSApplication.willTerminateNotification)
+      .sink { [weak self] _ in self?.saveSession() }
     hotkeys.reload()
   }
 

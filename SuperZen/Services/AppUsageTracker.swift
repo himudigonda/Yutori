@@ -22,7 +22,7 @@ final class AppUsageTracker {
   }
 
   private var blockID: UUID?
-  private var blockStart: Date?
+  private var windowStart: Date?
   private var currentKey: String?
   private var currentStartedAt: Date?
   private var accumulators: [String: Accumulator] = [:]
@@ -63,7 +63,7 @@ final class AppUsageTracker {
   func begin(at start: Date, frontmost: NSRunningApplication?) {
     reset()
     blockID = UUID()
-    blockStart = start
+    windowStart = start
     if let frontmost {
       activate(name: Self.displayName(of: frontmost), bundleIdentifier: frontmost.bundleIdentifier, at: start)
     }
@@ -97,15 +97,31 @@ final class AppUsageTracker {
   func end(at timestamp: Date) -> [AppUsageEntry] {
     defer { reset() }
     settleCurrent(until: timestamp)
-    guard let blockID, let blockStart else { return [] }
+    return entries(endingAt: timestamp)
+  }
+
+  func checkpoint(at timestamp: Date, every interval: TimeInterval) -> [AppUsageEntry] {
+    guard let windowStart, timestamp.timeIntervalSince(windowStart) >= interval else { return [] }
+    settleCurrent(until: timestamp)
+    let saved = entries(endingAt: timestamp)
+    self.windowStart = timestamp
+    for key in accumulators.keys where (accumulators[key]?.activeSeconds ?? 0) > 0 {
+      accumulators[key]?.activeSeconds = 0
+      accumulators[key]?.activationCount = 0
+    }
+    return saved
+  }
+
+  private func entries(endingAt timestamp: Date) -> [AppUsageEntry] {
+    guard let blockID, let windowStart else { return [] }
     return accumulators.values
       .filter { $0.activeSeconds > 0 }
       .sorted { $0.activeSeconds > $1.activeSeconds }
       .map {
         AppUsageEntry(
           blockID: blockID,
-          blockStart: blockStart,
-          blockEnd: timestamp.clamped(notBefore: blockStart),
+          blockStart: windowStart,
+          blockEnd: timestamp.clamped(notBefore: windowStart),
           appName: $0.appName,
           bundleIdentifier: $0.bundleIdentifier,
           activeSeconds: $0.activeSeconds,
@@ -115,7 +131,7 @@ final class AppUsageTracker {
 
   func reset() {
     blockID = nil
-    blockStart = nil
+    windowStart = nil
     currentKey = nil
     currentStartedAt = nil
     accumulators.removeAll()

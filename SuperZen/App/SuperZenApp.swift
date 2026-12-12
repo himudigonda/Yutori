@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 @main
 struct SuperZenApp: App {
   @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-  private let stateManager = StateManager.shared
+  private let stateManager: StateManager
 
   private static let backgroundActivity: NSObjectProtocol = ProcessInfo.processInfo.beginActivity(
     options: [.userInitiatedAllowingIdleSystemSleep],
@@ -25,6 +25,7 @@ struct SuperZenApp: App {
 
   init() {
     SingleInstance.yieldToRunningInstance()
+    stateManager = StateManager.shared
     _ = FrontmostAppHistory.shared
     SettingsMigrations.run(in: .standard)
     SettingKey.registerDefaults()

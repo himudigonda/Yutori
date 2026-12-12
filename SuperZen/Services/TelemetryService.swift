@@ -82,6 +82,7 @@ final class TelemetryService {
     default: break
     }
     store(records)
+    if isOpen, !records.isEmpty { store(usage: appUsage.checkpoint(at: now, every: recorder.checkpoint)) }
     pruneIfNewDay(at: now)
 
     switch event {
@@ -117,8 +118,8 @@ final class TelemetryService {
 
   @discardableResult
   func clearAllTelemetryData() throws -> PruneSummary {
-    let summary = try delete(activity: nil, breaks: nil, wellness: nil, usage: nil)
     if let url = context?.container.configurations.first?.url { try TelemetryStore.removeQuarantined(beside: url) }
+    let summary = try delete(activity: nil, breaks: nil, wellness: nil, usage: nil)
     _ = recorder.flush()
     appUsage.reset()
     if recorder.sessionID != nil && usageTrackingActive { appUsage.begin(at: Date()) }

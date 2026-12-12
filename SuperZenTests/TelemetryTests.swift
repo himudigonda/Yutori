@@ -262,6 +262,45 @@ struct TelemetryServiceTests {
     #expect(usage.map(\.activeSeconds) == [180])
   }
 
+  @Test func aLongBlockSavesItsAppUsageBeforeItEnds() throws {
+    let tracker = AppUsageTracker()
+    let service = TelemetryService(saveDelay: .milliseconds(5), appUsage: tracker)
+    service.attach(container.mainContext, defaults: isolatedDefaults(), now: start)
+    play([.focusStarted], on: service, from: start)
+    tracker.reset()
+    tracker.begin(at: start, frontmost: nil)
+    tracker.activate(name: "Editor", bundleIdentifier: "test.editor", at: start)
+    play(Array(repeating: .activeTime(60), count: 5), on: service, from: start)
+    service.saveNow()
+    #expect(try container.mainContext.fetch(FetchDescriptor<WorkBlockAppUsage>()).map(\.activeSeconds) == [300])
+    play([.activeTime(60), .focusEnded], on: service, from: start.addingTimeInterval(300))
+    let rows = try container.mainContext.fetch(FetchDescriptor<WorkBlockAppUsage>())
+    #expect(rows.reduce(0) { $0 + $1.activeSeconds } == 360)
+    #expect(rows.reduce(0) { $0 + $1.activationCount } == 1)
+    #expect(Set(rows.map(\.blockID)).count == 1)
+    let afterTheCheckpoint = try InsightsViewModel.fetchAppUsage(
+      in: container.mainContext, from: start.addingTimeInterval(300)
+    )
+    #expect(afterTheCheckpoint.reduce(0) { $0 + $1.activeSeconds } == 60)
+  }
+
+  @Test func appUsageFromABlockStraddlingTheRangeStartCountsOnlyItsShare() throws {
+    container.mainContext.insert(
+      WorkBlockAppUsage(
+        blockID: UUID(), blockStart: start, blockEnd: start.addingTimeInterval(1000), appName: "Editor",
+        bundleIdentifier: "test.editor", activeSeconds: 800, activationCount: 2))
+    let cut = start.addingTimeInterval(750)
+    let usage = try InsightsViewModel.fetchAppUsage(in: container.mainContext, from: cut)
+    #expect(usage.map(\.activeSeconds) == [200])
+  }
+
+  @Test func aRetentionLengthNoCalendarCanReachDeletesNothing() {
+    let (service, context) = makeService()
+    play([.focusStarted, .activeTime(60), .focusEnded], on: service, from: start)
+    #expect(service.pruneHistoricalData(retainingDays: .max, now: start.addingTimeInterval(120)).totalDeleted == 0)
+    #expect((try? context.fetchCount(FetchDescriptor<ActivityRecordModel>())) == 1)
+  }
+
   @Test func clearingHistoryAlsoRemovesStoresSetAsideAsCorrupt() throws {
     let url = try temporaryStoreURL()
     let directory = url.deletingLastPathComponent()

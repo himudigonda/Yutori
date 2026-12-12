@@ -177,14 +177,16 @@ final class InsightsViewModel: ObservableObject {
   }
 
   static func fetchAppUsage(in context: ModelContext, from lower: Date) throws -> [AppUsageSample] {
-    try context.fetch(FetchDescriptor<WorkBlockAppUsage>(predicate: #Predicate { $0.blockEnd >= lower })).map {
-      AppUsageSample(
+    try context.fetch(FetchDescriptor<WorkBlockAppUsage>(predicate: #Predicate { $0.blockEnd > lower })).map {
+      let span = $0.blockEnd.timeIntervalSince($0.blockStart)
+      let inRange = $0.blockEnd.timeIntervalSince(max(lower, $0.blockStart))
+      return AppUsageSample(
         blockID: $0.blockID,
         blockStart: $0.blockStart,
         blockEnd: $0.blockEnd,
         appName: $0.appName,
         bundleIdentifier: $0.bundleIdentifier,
-        activeSeconds: $0.activeSeconds,
+        activeSeconds: span > 0 ? $0.activeSeconds * min(1, inRange / span) : $0.activeSeconds,
         activationCount: $0.activationCount)
     }
   }

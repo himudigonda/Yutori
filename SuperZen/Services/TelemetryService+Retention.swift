@@ -27,7 +27,10 @@ extension TelemetryService {
 
   @discardableResult
   func pruneHistoricalData(retainingDays: Int, now: Date = Date()) -> PruneSummary {
-    let cutoff = Calendar.current.date(byAdding: .day, value: -max(1, retainingDays), to: now) ?? now
+    guard let cutoff = Calendar.current.date(byAdding: .day, value: -max(1, retainingDays), to: now), cutoff < now
+    else {
+      return .empty
+    }
     do {
       let summary = try delete(
         activity: #Predicate<ActivityRecordModel> { $0.end < cutoff },
