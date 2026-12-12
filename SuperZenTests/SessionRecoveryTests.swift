@@ -40,10 +40,10 @@ struct SessionRecoveryTests {
     }
   }
 
-  private func launch() -> StateManager {
+  private func launch(effects: RecordingEffects = RecordingEffects(), running: Bool = false) -> StateManager {
     StateManager(
-      defaults: defaults, clock: clock, activity: activity, effects: RecordingEffects(), locker: FakeLocker(),
-      presence: presence, store: store, hotkeyRegistrar: FakeHotkeyRegistrar(), startsAutomatically: false)
+      defaults: defaults, clock: clock, activity: activity, effects: effects, locker: FakeLocker(),
+      presence: presence, store: store, hotkeyRegistrar: FakeHotkeyRegistrar(), startsAutomatically: running)
   }
 
   private func advance(_ manager: StateManager, by seconds: Int) {
@@ -58,6 +58,19 @@ struct SessionRecoveryTests {
     advance(first, by: 600)
     clock.advance(by: 20)
     #expect(launch().timeRemaining == 580)
+  }
+
+  @Test func aSkipLinkThatLaunchesTheAppLeavesNoBreakOnScreen() async throws {
+    defaults.set(BreakDifficulty.casual.rawValue, forKey: SettingKey.difficulty)
+    launch().startBreak()
+    let effects = RecordingEffects()
+    let relaunched = launch(effects: effects, running: true)
+    relaunched.skipBreak()
+    try await Task.sleep(for: .milliseconds(50))
+    let shown = try #require(effects.performed.firstIndex(of: .showBreak(.short)))
+    let hidden = try #require(effects.performed.lastIndex(of: .hideOverlays))
+    #expect(shown < hidden)
+    #expect(effects.performed.filter { $0 == .showBreak(.short) }.count == 1)
   }
 
   @Test func savingIsThrottledButAPhaseChangeIsWrittenAtOnce() {

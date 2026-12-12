@@ -31,6 +31,7 @@ final class StateManager: ObservableObject {
   private let presence: any PresenceProbing
   private let store: (any SessionStoring)?
   private var suspensionWatch = StaleSuspensionWatch()
+  private var pendingStartEffects: [SessionEffect] = []
   private var lastSave: SessionSnapshot?
   private static let saveInterval: TimeInterval = 30
   let hotkeys: HotkeyCenter
@@ -88,12 +89,19 @@ final class StateManager: ObservableObject {
       self.perform(action)
     }
     publish()
+    pendingStartEffects = start.effects
     guard startsAutomatically else {
-      start.effects.forEach { performer.perform($0, for: self) }
+      performStartEffects()
       return
     }
-    DispatchQueue.main.async { start.effects.forEach { performer.perform($0, for: self) } }
+    DispatchQueue.main.async { self.performStartEffects() }
     startRuntime()
+  }
+
+  private func performStartEffects() {
+    let pending = pendingStartEffects
+    pendingStartEffects = []
+    pending.forEach { effects.perform($0, for: self) }
   }
 
   func tick() {
@@ -179,6 +187,7 @@ final class StateManager: ObservableObject {
   }
 
   func send(_ event: SessionEvent) {
+    performStartEffects()
     let transition = engine.reduce(session, event, at: clock.now)
     session = transition.state
     publish()
