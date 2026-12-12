@@ -35,6 +35,36 @@ private func nyDate(_ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute
   newYork().date(from: DateComponents(year: year, month: month, day: day, hour: hour, minute: minute))!
 }
 
+@Suite struct NaturalBreakCreditTests {
+  @Test func steppingAwayIsABreakAndNotAlsoIdleTimeOrAnInterruption() {
+    let left = utcDate(2026, 11, 3, 10)
+    let back = left.addingTimeInterval(600)
+    let data = TelemetrySnapshot(
+      activity: [
+        span(from: left.addingTimeInterval(-900), seconds: 920),
+        span(.idle, from: left.addingTimeInterval(20), seconds: 100),
+        span(.idle, from: back.addingTimeInterval(60), seconds: 40, session: sessionB),
+      ],
+      breaks: [BreakRecord(kind: .short, result: .natural, start: left, end: back, planned: 20)])
+    let now = back.addingTimeInterval(300)
+
+    let today = utcCalculator.compute(.today, at: now, data: data, configuration: config())
+    #expect(today.idle == 40)
+    #expect(today.interruptions == 1)
+    #expect(today.breaksTaken == 1)
+
+    let idle = utcCalculator.timeline(on: now, at: now, data: data).segments.filter { $0.lane == .idle }
+    #expect(idle.map(\.interval.duration) == [40])
+  }
+
+  @Test func anIdleSpanAroundABreakKeepsBothEnds() {
+    let start = utcDate(2026, 11, 3, 10)
+    let pieces = span(.idle, from: start, seconds: 300)
+      .removing(DateInterval(start: start.addingTimeInterval(100), duration: 50))
+    #expect(pieces.map(\.duration) == [100, 150])
+  }
+}
+
 @Suite struct InsightsTotalsTests {
   @Test func focusIsClippedToTheRangeAndSplitAtMidnight() {
     let now = utcDate(2026, 11, 3, 1)

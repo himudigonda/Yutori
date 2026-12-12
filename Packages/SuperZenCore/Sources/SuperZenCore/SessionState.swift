@@ -14,6 +14,7 @@ public struct SessionState: Equatable, Sendable {
   public internal(set) var context = ContextSample.unknown
   public internal(set) var postponesUsed = 0
   public internal(set) var plannedBreaksFired: [String: Date] = [:]
+  public internal(set) var plannedBreaksHeld: [String: Date] = [:]
   public internal(set) var owedBreak: OwedBreak?
 
   init(settings: Settings, phase: Phase) {

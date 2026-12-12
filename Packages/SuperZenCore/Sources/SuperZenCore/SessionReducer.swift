@@ -89,7 +89,7 @@ struct Reducer {
 
   mutating func startNaturalBreakIfIdle(_ block: FocusBlock) -> Bool {
     let idleSince = idleStart(within: block)
-    guard now.timeIntervalSince(idleSince) >= timer.naturalBreakThreshold else { return false }
+    guard now.timeIntervalSince(idleSince) >= idleBreakThreshold else { return false }
     if case .nudge = state.phase { emit(.hideOverlays) }
     emit(.telemetry(.focusEnded))
     state.phase = .naturalBreak(since: idleSince)

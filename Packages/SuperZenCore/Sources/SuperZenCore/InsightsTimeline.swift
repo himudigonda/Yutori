@@ -66,7 +66,8 @@ extension InsightsCalculator {
   public static let hoursPerDay = 24
   public static let maximumHeatmapDays = 366
 
-  public func timeline(on day: Date, at now: Date, data: TelemetrySnapshot) -> DayTimeline {
+  public func timeline(on day: Date, at now: Date, data recorded: TelemetrySnapshot) -> DayTimeline {
+    let data = recorded.creditingNaturalBreaks()
     let dayInterval = calendar.dateInterval(of: .day, for: day) ?? DateInterval(start: day, duration: 86_400)
     let visibleEnd = min(dayInterval.end, max(dayInterval.start, now))
     let window = DateInterval(start: dayInterval.start, end: visibleEnd)

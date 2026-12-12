@@ -18,6 +18,13 @@ extension Reducer {
       || (deferral.duringFullscreen && context.isFullscreenAppFrontmost)
   }
 
+  var idleBreakThreshold: TimeInterval {
+    guard isDeferralEnabled, deferral.duringCalls, state.context.isCallInProgress else {
+      return timer.naturalBreakThreshold
+    }
+    return max(timer.naturalBreakThreshold, deferral.cap)
+  }
+
   mutating func settleNudgeForContext(_ block: FocusBlock) {
     guard case .nudge = state.phase, shouldDeferNow, !isContextCapSpent(block) else { return }
     emit(.hideOverlays)

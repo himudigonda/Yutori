@@ -33,9 +33,10 @@ public struct InsightsCalculator: Sendable {
   public func compute(
     _ range: InsightsRange,
     at now: Date,
-    data: TelemetrySnapshot,
+    data recorded: TelemetrySnapshot,
     configuration: InsightsConfiguration
   ) -> Insights {
+    let data = recorded.creditingNaturalBreaks()
     let window = interval(for: range, at: now)
     let goals = configuration.goals
     let days = Double(range.dayCount)

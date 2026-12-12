@@ -38,12 +38,12 @@ public struct ActivitySample: Equatable, Sendable {
   public var isTyping: Bool { secondsSinceKeyboard < Self.typingWindow }
 }
 
-public struct OwedBreak: Equatable, Sendable {
+public struct OwedBreak: Codable, Equatable, Sendable {
   public var kind: BreakKind
   public var duration: TimeInterval
 }
 
-public struct FocusBlock: Equatable, Sendable {
+public struct FocusBlock: Codable, Equatable, Sendable {
   public var deadline: Date
   public var startedAt: Date?
   public var typingHeld: TimeInterval
@@ -63,7 +63,7 @@ public struct FocusBlock: Equatable, Sendable {
   }
 }
 
-public struct BreakSession: Equatable, Sendable {
+public struct BreakSession: Codable, Equatable, Sendable {
   public var kind: BreakKind
   public var planned: TimeInterval
   public var plannedAtStart: TimeInterval
@@ -112,7 +112,7 @@ public struct BreakSession: Equatable, Sendable {
   }
 }
 
-public struct WellnessPulse: Equatable, Sendable {
+public struct WellnessPulse: Codable, Equatable, Sendable {
   public var kind: WellnessKind
   public var endsAt: Date
   public var focus: FocusBlock
@@ -124,13 +124,13 @@ public struct WellnessPulse: Equatable, Sendable {
   }
 }
 
-public enum ResumePoint: Equatable, Sendable {
+public enum ResumePoint: Codable, Equatable, Sendable {
   case focus(remaining: TimeInterval)
   case naturalBreak(since: Date)
   case onBreak(BreakSession)
 }
 
-public struct Pause: Equatable, Sendable {
+public struct Pause: Codable, Equatable, Sendable {
   public var reason: PauseReason
   public var since: Date
   public var awaySince: Date
@@ -146,7 +146,7 @@ public struct Pause: Equatable, Sendable {
   }
 }
 
-public enum Phase: Equatable, Sendable {
+public enum Phase: Codable, Equatable, Sendable {
   case focus(FocusBlock)
   case nudge(FocusBlock)
   case naturalBreak(since: Date)

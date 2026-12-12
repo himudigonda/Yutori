@@ -8,15 +8,25 @@ extension Reducer {
     let weekday = calendar.component(.weekday, from: now)
     for item in state.settings.plannedBreaks where item.weekdays.contains(weekday) {
       guard let due = dueMoment(of: item), now.isAtOrAfter(due), !firedToday(item) else { continue }
-      guard now.timeIntervalSince(due) <= Self.plannedBreakGrace, !state.phase.isAway, !state.isPaused else {
-        state.plannedBreaksFired[item.id] = now
+      let waitingSince = state.plannedBreaksHeld[item.id].map { $0.clamped(notBefore: due) } ?? due
+      guard now.timeIntervalSince(waitingSince) <= Self.plannedBreakGrace, !state.phase.isAway, !state.isPaused else {
+        settlePlannedBreak(item)
         continue
       }
-      guard !shouldDeferNow, let remaining = focusRemainingForPlannedBreak() else { continue }
-      state.plannedBreaksFired[item.id] = now
+      if shouldDeferNow, now.timeIntervalSince(due) < deferral.cap {
+        state.plannedBreaksHeld[item.id] = now
+        continue
+      }
+      guard let remaining = focusRemainingForPlannedBreak() else { continue }
+      settlePlannedBreak(item)
       startBreak(kind: .long, focusRemaining: remaining, plannedDuration: item.duration)
       return
     }
+  }
+
+  mutating func settlePlannedBreak(_ item: PlannedBreak) {
+    state.plannedBreaksFired[item.id] = now
+    state.plannedBreaksHeld[item.id] = nil
   }
 
   func dueMoment(of item: PlannedBreak) -> Date? {
