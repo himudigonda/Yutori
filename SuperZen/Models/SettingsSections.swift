@@ -6,6 +6,7 @@ enum SettingsSections {
     SettingKey.launchAtLogin,
     SettingKey.wellnessCadenceVersion,
     SettingKey.automaticUpdateChecks,
+    SettingKey.onboardingStep,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -26,7 +27,8 @@ enum SettingsSections {
         SettingKey.workDuration, SettingKey.breakDuration, SettingKey.nudgeLeadTime,
         SettingKey.longBreakDuration, SettingKey.longBreakEvery, SettingKey.difficulty,
         SettingKey.dontShowWhileTyping, SettingKey.typingDeferralCap,
-        SettingKey.forceResetFocusAfterBreak, SettingKey.plannedBreaks, SettingKey.maxPostpones,
+        SettingKey.naturalBreakMinimum, SettingKey.forceResetFocusAfterBreak, SettingKey.plannedBreaks,
+        SettingKey.maxPostpones,
         SettingKey.snoozeDuration,
         SettingKey.deferralApps, SettingKey.deferralCap, SettingKey.deferralDuringCalls,
         SettingKey.deferralDuringFullscreen,
@@ -40,14 +42,14 @@ enum SettingsSections {
         SettingKey.dimScreenWellness, SettingKey.focusIdleThreshold,
         SettingKey.wellnessDurationMultiplier,
         SettingKey.quietHoursEnabled, SettingKey.quietHoursStartMinute,
-        SettingKey.quietHoursEndMinute,
+        SettingKey.quietHoursEndMinute, SettingKey.customAffirmations,
       ]
     case .appearance:
       return [
         SettingKey.breakBackground, SettingKey.blurBackground, SettingKey.customImagePath,
         SettingKey.alertPosition, SettingKey.reminderEnabled, SettingKey.reminderDuration,
         SettingKey.uiAccentPalette, SettingKey.uiContrastProfile, SettingKey.breakTipsEnabled,
-        SettingKey.breakPresentation,
+        SettingKey.breakPresentation, SettingKey.breakMessage,
       ]
     case .soundEffects:
       return [

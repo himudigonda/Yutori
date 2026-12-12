@@ -27,6 +27,7 @@ import Testing
       "balancedSkipLockRatio": 0.35,
       "wellnessDurationMultiplier": 1.5,
       "focusIdleThreshold": 30,
+      "naturalBreakMinimum": 600,
     ]
     let settings = LegacySettingsMigration.migrate { legacy[$0] }
     #expect(settings.timer.workDuration == 1500)
@@ -44,6 +45,7 @@ import Testing
     #expect(settings.skipPolicy.balancedLockRatio == 0.35)
     #expect(settings.wellness.durationMultiplier == 1.5)
     #expect(settings.timer.idleThreshold == 30)
+    #expect(settings.timer.naturalBreakThreshold == 600)
   }
 
   @Test func corruptValuesAreRepairedNotTrusted() {

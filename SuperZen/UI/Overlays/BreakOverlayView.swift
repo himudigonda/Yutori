@@ -5,11 +5,12 @@ import SwiftUI
 struct BreakOverlayView: View {
   @EnvironmentObject var stateManager: StateManager
   var tip: BreakTip?
+  @AppStorage(SettingKey.breakMessage) private var breakMessage = ""
 
   var body: some View {
     VStack(spacing: ZenSpacing.xxl) {
       VStack(spacing: ZenSpacing.sm) {
-        Text("Take a moment to breathe")
+        Text(verbatim: BreakOverlayCopy.headline(custom: breakMessage))
           .font(ZenFont.overlayHero)
           .foregroundStyle(ZenColor.overlayText)
           .multilineTextAlignment(.center)

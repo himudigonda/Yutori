@@ -68,6 +68,8 @@ struct WellnessRemindersView: View {
         }
       }
 
+      PersonalTextSection()
+
       CardSection("Common settings") {
         LabeledToggle(
           String(localized: "Dim screen on reminders", comment: "Wellness settings row title"),
@@ -135,6 +137,7 @@ struct WellnessCard: View {
           Text(subtitle)
             .font(ZenFont.bodySmall)
             .foregroundStyle(ZenColor.onSurfaceVariant)
+            .lineLimit(2, reservesSpace: true)
             .fixedSize(horizontal: false, vertical: true)
         }
         Spacer()

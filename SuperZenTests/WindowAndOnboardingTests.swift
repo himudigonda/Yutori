@@ -56,7 +56,7 @@ struct MainWindowTests {
 @MainActor
 @Suite struct OnboardingFlowTests {
   @Test func stepsTellTheTwentyRuleStoryInOrder() {
-    #expect(OnboardingStep.allCases == [.welcome, .rule, .rhythm, .intensity, .finish])
+    #expect(OnboardingStep.allCases == [.welcome, .rule, .rhythm, .intensity, .day, .finish])
     #expect(OnboardingStep.welcome.isFirst)
     #expect(OnboardingStep.finish.isLast)
     #expect(OnboardingStep.rule.next == .rhythm)
@@ -88,9 +88,10 @@ struct MainWindowTests {
     #expect(Set(cycle.map(\.id)).count == cycle.count)
   }
 
-  @Test func cycleAlwaysHasAFocusBlockAndALongBreak() {
-    let cycle = OnboardingCycleSegment.cycle(work: 1200, rest: 20, longRest: 300, longEvery: 0)
-    #expect(cycle.map(\.kind) == [.focus, .longBreak])
+  @Test func cycleWithoutLongBreaksEndsOnAnOrdinaryBreak() {
+    let cycle = OnboardingCycleSegment.cycle(work: 3000, rest: 600, longRest: 300, longEvery: 0)
+    #expect(cycle.map(\.kind) == [.focus, .eyeBreak])
+    #expect(cycle.last?.duration == 600)
   }
 
   @Test(arguments: [

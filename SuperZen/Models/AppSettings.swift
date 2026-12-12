@@ -33,6 +33,7 @@ enum SettingKey {
   static let affirmationEnabled = LegacyKey.affirmationEnabled.rawValue
   static let affirmationFrequency = LegacyKey.affirmationFrequency.rawValue
   static let focusIdleThreshold = LegacyKey.focusIdleThreshold.rawValue
+  static let naturalBreakMinimum = LegacyKey.naturalBreakMinimum.rawValue
   static let breakBackground = "breakBackground"  // one of SettingsCatalog.breakBackgroundOptions
   static let blurBackground = "blurBackground"
   static let customImagePath = "customImagePath"
@@ -85,6 +86,9 @@ enum SettingKey {
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
   static let automaticUpdateChecks = "automaticUpdateChecks"
+  static let breakMessage = "breakMessage"
+  static let customAffirmations = "customAffirmations"
+  static let onboardingStep = "onboardingStep"
 
   /// Every settings key above, in one place. Used by the test suite to snapshot and
   /// restore the real UserDefaults domain around each test (the test target's TEST_HOST
@@ -94,7 +98,7 @@ enum SettingKey {
     workDuration, breakDuration, difficulty, nudgeLeadTime, dontShowWhileTyping,
     launchAtLogin, menuBarDisplay, timerStyle, postureEnabled, postureFrequency,
     blinkEnabled, blinkFrequency, dimScreenWellness, waterEnabled, waterFrequency,
-    affirmationEnabled, affirmationFrequency, focusIdleThreshold,
+    affirmationEnabled, affirmationFrequency, focusIdleThreshold, naturalBreakMinimum,
     breakBackground, blurBackground, customImagePath, alertPosition,
     reminderEnabled, reminderDuration, soundVolume, soundBreakStart, soundBreakEnd,
     soundNudge, focusScheduleEnabled, focusScheduleStartMinute, focusScheduleEndMinute,
@@ -108,7 +112,7 @@ enum SettingKey {
     shortcutSkipBreak, hasCompletedOnboarding, longBreakDuration, longBreakEvery, typingDeferralCap,
     wellnessCadenceVersion, maxPostpones, snoozeDuration, deferralApps, deferralCap, deferralDuringCalls,
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
-    automaticUpdateChecks,
+    automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -140,6 +144,7 @@ enum SettingKey {
       affirmationEnabled: true,
       affirmationFrequency: SettingsCatalog.longWellnessFrequencyDefault,
       focusIdleThreshold: SettingsCatalog.idleThresholdDefault,
+      naturalBreakMinimum: SettingsCatalog.naturalBreakMinimumDefault,
       breakBackground: SettingsCatalog.breakBackgroundDefault,
       blurBackground: true,
       customImagePath: "",
@@ -175,6 +180,9 @@ enum SettingKey {
       dataRetentionDays: SettingsCatalog.dataRetentionDaysDefault,
       appUsageTrackingEnabled: true,
       automaticUpdateChecks: false,
+      breakMessage: "",
+      customAffirmations: PersonalText.json(from: []),
+      onboardingStep: 0,
       shortcutStartBreak: SettingsCatalog.shortcutStartBreakDefault,
       shortcutTogglePause: SettingsCatalog.shortcutTogglePauseDefault,
       shortcutSkipBreak: SettingsCatalog.shortcutSkipBreakDefault,

@@ -7,6 +7,8 @@ struct SuperZenBreakScheduleView: View {
   @AppStorage(SettingKey.nudgeLeadTime) private var nudgeLeadTime: Double = SettingsCatalog.nudgeLeadTimeDefault
   @AppStorage(SettingKey.difficulty) private var difficultyRaw = BreakDifficulty.balanced.rawValue
   @AppStorage(SettingKey.dontShowWhileTyping) private var dontShowTyping = true
+  @AppStorage(SettingKey.naturalBreakMinimum) private var naturalBreakMinimum: Double = SettingsCatalog
+    .naturalBreakMinimumDefault
   @AppStorage(SettingKey.forceResetFocusAfterBreak) private var forceResetFocusAfterBreak = true
   @AppStorage(SettingKey.longBreakDuration) private var longBreakDuration: Double = SettingsCatalog
     .longBreakDurationDefault
@@ -92,6 +94,7 @@ struct SuperZenBreakScheduleView: View {
             ) { difficultyRaw = difficulty.rawValue }
           }
         }
+        .fixedSize(horizontal: false, vertical: true)
       }
 
       CardSection("Rules") {
@@ -147,6 +150,18 @@ struct SuperZenBreakScheduleView: View {
             localized: "Disable to continue from where the work cycle paused",
             comment: "Break schedule rule row subtitle"),
           isOn: $forceResetFocusAfterBreak)
+        CardDivider()
+        SettingRow(
+          String(localized: "Stepping away counts as a break after", comment: "Break schedule rule row title"),
+          subtitle: String(
+            localized: "Never shorter than your break length", comment: "Break schedule rule row subtitle")
+        ) {
+          DurationPicker(
+            String(localized: "Time away", comment: "Duration picker sheet subject"),
+            value: $naturalBreakMinimum,
+            options: SettingsCatalog.naturalBreakMinimumOptions,
+            minimum: 60)
+        }
       }
 
       DeferralSection()
@@ -214,10 +229,12 @@ struct DifficultyCard: View {
           Text(subtitle)
             .font(ZenFont.bodySmall)
             .foregroundStyle(ZenColor.onSurfaceVariant)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
         }
       }
       .padding(ZenSpacing.sm)
-      .frame(maxWidth: .infinity)
+      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
       .zenSurface(isSelected: isSelected)
     }
     .buttonStyle(.zenCard)

@@ -68,6 +68,9 @@ struct SettingsCatalogTests {
       name: "idle", defaultValue: SettingsCatalog.idleThresholdDefault,
       options: SettingsCatalog.idleThresholdOptions, range: 1...600),
     NumericOptions(
+      name: "natural break", defaultValue: SettingsCatalog.naturalBreakMinimumDefault,
+      options: SettingsCatalog.naturalBreakMinimumOptions, range: 60...3600),
+    NumericOptions(
       name: "focus goal", defaultValue: Double(SettingsCatalog.dailyFocusGoalDefault),
       options: counts(SettingsCatalog.dailyFocusGoalOptions), range: 1...1440),
     NumericOptions(

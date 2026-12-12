@@ -71,14 +71,22 @@ struct PresetPicker: View {
           localized: "Start from a proven rhythm, then fine-tune below.",
           comment: "Break schedule presets subtitle")
     ) {
-      LazyVGrid(
-        columns: [GridItem(.adaptive(minimum: 150), spacing: ZenSpacing.md, alignment: .top)],
-        spacing: ZenSpacing.md
-      ) {
-        ForEach(SettingsPreset.allCases) { preset in
-          PresetTile(preset: preset, isSelected: active == preset) {
-            preset.write(to: .standard)
-          }
+      PresetGrid(active: active)
+    }
+  }
+}
+
+struct PresetGrid: View {
+  let active: SettingsPreset?
+
+  var body: some View {
+    LazyVGrid(
+      columns: Array(repeating: GridItem(.flexible(), spacing: ZenSpacing.sm, alignment: .top), count: 2),
+      spacing: ZenSpacing.sm
+    ) {
+      ForEach(SettingsPreset.allCases) { preset in
+        PresetTile(preset: preset, isSelected: active == preset) {
+          preset.write(to: .standard)
         }
       }
     }

@@ -21,7 +21,7 @@ A native macOS menu bar app that paces your screen time with the **20-20-20 rule
 
 1. Download `SuperZen-x.y.z.dmg` from the [Releases](https://github.com/himudigonda/SuperZen/releases/latest) page. Each release lists the DMG's SHA-256 checksum.
 2. Open the DMG and drag **SuperZen** into **Applications**.
-3. Launch it. SuperZen lives in the menu bar and has no Dock icon. A short onboarding sets your focus block length and break style.
+3. Launch it. SuperZen lives in the menu bar and has no Dock icon. A short setup picks your rhythm, how firm breaks are, your working hours and your reminders. You can open it again from **Advanced**.
 4. If the release is not notarized, macOS will refuse to open it the first time. Open **System Settings, Privacy & Security**, choose **Open Anyway**, then confirm. The release notes say which kind of build you have.
 
 SuperZen does not install updates by itself. **About, Updates** checks for a newer version when you ask, or at launch and once a day if you switch on **Check automatically** (off by default), and links to the download. Quit SuperZen, then replace the copy in Applications.
@@ -67,13 +67,14 @@ Everything is stored locally with SwiftData. There are no accounts and no analyt
 * **20-20-20 by default.** 20 minutes of focus, then a 20 second eye break. Every 4th break is a 5 minute long break to stand up and stretch. All lengths are adjustable, and long breaks can be turned off.
 * **A heads-up first.** A small pill follows your cursor for the last 10 seconds before a break, so nothing jumps at you. An optional reminder card can also appear at the top left, centre or right of the screen with Start, Skip and Snooze.
 * **Respectful of your flow.** If you are typing during the heads-up, the countdown holds on every surface until you pause, for at most 2 minutes.
-* **Stepping away counts.** If you are idle for at least 2 minutes (or the break length, if that is longer), it counts as a natural break and the next focus block starts fresh.
+* **Stepping away counts.** If you are idle for at least 2 minutes (adjustable, and never less than the break length), it counts as a natural break and the next focus block starts fresh. Sitting still on a call does not count until the limit you set for waiting.
 * **Sleep, lock and user switching pause the timer**, so a closed lid never turns into fake focus time or an instant break on wake.
+* **A restart picks up where you were.** If SuperZen closes for less than 5 minutes, the countdown, cycle and any running break continue. A pause with an end time is kept until that time.
 * **A new day starts fresh.** Focus left over from before a long overnight pause or outside your schedule is not carried into the next block.
 
 ### The break screen
 
-A full-screen shield appears on every connected display, above other windows, and rebuilds itself when displays are plugged in or rearranged. Pick a blurred-desktop, gradient or custom-image background. During a break you can add a minute, lock the screen or skip.
+A full-screen shield appears on every connected display, above other windows, and rebuilds itself when displays are plugged in or rearranged. Pick a blurred-desktop, gradient or custom-image background, and your own headline. During a break you can add a minute, lock the screen or skip.
 
 Three break styles decide how firm skipping is:
 
@@ -83,14 +84,18 @@ Three break styles decide how firm skipping is:
 
 ### Wellness reminders
 
-Short, non-activating pulses for posture, blinking, drinking water and an occasional affirmation. They never take keyboard focus or block clicks, and each has its own interval. They are timed reminders, not trackers.
+Short, non-activating pulses for posture, blinking, drinking water and an occasional affirmation. They never take keyboard focus or block clicks, and each has its own interval. You can replace the affirmations with your own. They are timed reminders, not trackers.
 
 ### Scheduling
 
 * **Focus schedule:** choose working hours and weekdays. Outside them SuperZen sleeps.
-* **Planned breaks:** a break at a set time on the days you choose. It starts right at that time, without the heads-up, and is skipped if a call or listed app holds it for more than 5 minutes.
+* **Planned breaks:** a break at a set time on the days you choose. It starts right at that time, without the heads-up. A call or listed app holds it for up to the limit you set, like any other break, and time away of more than 5 minutes skips it.
 * **Quiet hours:** silence wellness reminders during a window, including one that crosses midnight.
 * **Day progress:** an optional menu bar bar or label showing how much of your workday is done.
+
+### Moving to another Mac
+
+**Advanced, Backup** saves your settings to a JSON file and loads them again. It leaves out your history, the custom image path and whether SuperZen opens at login.
 
 ### Insights
 
@@ -106,7 +111,7 @@ Stats are split by local hour and day, so midnight and daylight saving changes a
 
 ### Accessibility and languages
 
-* Every control has a VoiceOver label, and break screens and reminders are announced.
+* Every control has a VoiceOver label, and breaks, the heads-up and wellness reminders are announced.
 * Animations respect **Reduce Motion**, including the cursor nudge, which snaps instead of gliding.
 * **Increase Contrast** raises the app's contrast profile.
 * Times follow your locale, including 24-hour clocks, and weekdays start on your locale's first day.

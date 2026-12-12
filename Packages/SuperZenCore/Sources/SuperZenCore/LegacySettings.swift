@@ -18,6 +18,7 @@ public enum LegacyKey: String, CaseIterable, Sendable {
   case affirmationEnabled
   case affirmationFrequency
   case focusIdleThreshold
+  case naturalBreakMinimum
   case focusScheduleEnabled
   case focusScheduleStartMinute
   case focusScheduleEndMinute
@@ -55,6 +56,7 @@ public enum LegacySettingsMigration {
     reader.double(.nudgeLeadTime).map { settings.timer.nudgeLeadTime = $0 }
     reader.bool(.dontShowWhileTyping).map { settings.timer.deferWhileTyping = $0 }
     reader.double(.focusIdleThreshold).map { settings.timer.idleThreshold = $0 }
+    reader.double(.naturalBreakMinimum).map { settings.timer.naturalBreakMinimum = $0 }
     reader.bool(.forceResetFocusAfterBreak).map { settings.timer.resetFocusAfterBreak = $0 }
     reader.int(.maxPostpones).map { settings.timer.maxPostpones = $0 }
     reader.double(.snoozeDuration).map { settings.timer.snoozeDuration = $0 }

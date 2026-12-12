@@ -3,9 +3,8 @@ import SwiftUI
 
 struct WellnessOverlayView: View {
   let type: AppStatus.WellnessType
+  var affirmation = WellnessOverlayView.affirmation(custom: [])
   @AppStorage(SettingKey.dimScreenWellness) var dimScreenWellness = true
-
-  @State private var affirmationText: String = ""
 
   private static let affirmations: [String] = [
     "You are making real progress. Keep going.",
@@ -25,6 +24,10 @@ struct WellnessOverlayView: View {
     "The work you do in quiet moments defines you.",
   ]
 
+  static func affirmation(custom: [String]) -> String {
+    custom.randomElement() ?? localizedAffirmation(affirmations.randomElement() ?? affirmations[0])
+  }
+
   private static func localizedAffirmation(_ raw: String) -> String {
     String(
       localized: String.LocalizationValue(raw), comment: "Wellness overlay affirmation sentence")
@@ -42,7 +45,7 @@ struct WellnessOverlayView: View {
       .accessibilityHidden(true)
 
       if type == .affirmation {
-        Text(affirmationText)
+        Text(verbatim: affirmation)
           .font(ZenFont.overlayStatement)
           .foregroundStyle(ZenColor.overlayText)
           .multilineTextAlignment(.center)
@@ -71,10 +74,6 @@ struct WellnessOverlayView: View {
         ZenBackgroundView(atmosphereColors: ZenPalette.wellnessAtmosphere(type))
         Rectangle().fill(ZenColor.overlayScrim).ignoresSafeArea()
       }
-    }
-    .onAppear {
-      affirmationText = Self.localizedAffirmation(
-        Self.affirmations.randomElement() ?? Self.affirmations[0])
     }
     .zenThemed()
     .environment(\.colorScheme, .dark)

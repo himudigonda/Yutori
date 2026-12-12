@@ -5,18 +5,43 @@ struct OnboardingView: View {
   @AppStorage(SettingKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
   @AppStorage(SettingKey.difficulty) private var difficultyRaw = BreakDifficulty.balanced.rawValue
   @AppStorage(SettingKey.workDuration) private var workDuration: Double = SettingsCatalog.workDurationDefault
+  @AppStorage(SettingKey.breakDuration) private var breakDuration: Double = SettingsCatalog.breakDurationDefault
+  @AppStorage(SettingKey.longBreakDuration) private var longBreakDuration: Double = SettingsCatalog
+    .longBreakDurationDefault
+  @AppStorage(SettingKey.longBreakEvery) private var longBreakEvery = SettingsCatalog.longBreakEveryDefault
+  @AppStorage(SettingKey.focusScheduleEnabled) private var scheduleEnabled = false
+  @AppStorage(SettingKey.focusScheduleStartMinute) private var scheduleStart = SettingsCatalog.defaultWorkdayStartMinute
+  @AppStorage(SettingKey.focusScheduleEndMinute) private var scheduleEnd = SettingsCatalog.defaultWorkdayEndMinute
+  @AppStorage(SettingKey.focusScheduleWeekdays) private var scheduleWeekdays = SettingsCatalog.defaultWeekdaysCSV
+  @AppStorage(SettingKey.onboardingStep) private var savedStep = 0
   @AppStorage(SettingKey.launchAtLogin) private var launchAtLogin = false
 
   @State private var step: OnboardingStep
   @State private var opensAtLogin: Bool
   @State private var loginNote: String?
   private let loginItem: LaunchManager
+  private let resumes: Bool
+  private let onClose: (() -> Void)?
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-  init(initialStep: OnboardingStep = .welcome, loginItem: LaunchManager = .shared) {
-    _step = State(initialValue: initialStep)
-    _opensAtLogin = State(initialValue: loginItem.unavailableReason == nil)
+  init(
+    initialStep: OnboardingStep? = nil, loginItem: LaunchManager = .shared, onClose: (() -> Void)? = nil
+  ) {
+    _step = State(initialValue: initialStep ?? .welcome)
+    _opensAtLogin = State(
+      initialValue: onClose == nil ? loginItem.unavailableReason == nil : loginItem.isEnabled)
     self.loginItem = loginItem
+    self.onClose = onClose
+    resumes = initialStep == nil && onClose == nil
+  }
+
+  private var activePreset: SettingsPreset? {
+    _ = (rhythm, difficultyRaw)
+    return SettingsPreset.active(in: .standard)
+  }
+
+  private var rhythm: OnboardingRhythm {
+    OnboardingRhythm(work: workDuration, rest: breakDuration, longRest: longBreakDuration, longEvery: longBreakEvery)
   }
 
   private var difficulty: BreakDifficulty {
@@ -25,7 +50,7 @@ struct OnboardingView: View {
 
   var body: some View {
     HStack(spacing: 0) {
-      OnboardingStage(step: step, difficulty: difficulty, workDuration: workDuration)
+      OnboardingStage(step: step, difficulty: difficulty, rhythm: rhythm)
         .frame(width: 400)
         .frame(maxHeight: .infinity)
         .clipped()
@@ -35,14 +60,17 @@ struct OnboardingView: View {
         progress
           .padding(.bottom, ZenSpacing.xxl)
 
-        stepContent
-          .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-          .transition(
-            .asymmetric(
-              insertion: reduceMotion ? .opacity : .opacity.combined(with: .offset(y: ZenSpacing.sm)),
-              removal: .opacity)
-          )
-          .id(step)
+        ViewThatFits(in: .vertical) {
+          stepContent
+          ScrollView { stepContent }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .transition(
+          .asymmetric(
+            insertion: reduceMotion ? .opacity : .opacity.combined(with: .offset(y: ZenSpacing.sm)),
+            removal: .opacity)
+        )
+        .id(step)
 
         footer
           .padding(.top, ZenSpacing.lg)
@@ -53,7 +81,10 @@ struct OnboardingView: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     .background(ZenColor.surface)
-    .frame(minWidth: 880, idealWidth: 920, minHeight: 640, idealHeight: 660)
+    .frame(minWidth: 880, idealWidth: 920, minHeight: 660, idealHeight: 680)
+    .onAppear {
+      if resumes { step = OnboardingStep(rawValue: savedStep) ?? .welcome }
+    }
   }
 
   @ViewBuilder private var stepContent: some View {
@@ -62,6 +93,7 @@ struct OnboardingView: View {
     case .rule: ruleStep
     case .rhythm: rhythmStep
     case .intensity: intensityStep
+    case .day: dayStep
     case .finish: finishStep
     }
   }
@@ -110,7 +142,7 @@ struct OnboardingView: View {
   }
 
   private var rhythmStep: some View {
-    VStack(alignment: .leading, spacing: ZenSpacing.lg) {
+    VStack(alignment: .leading, spacing: ZenSpacing.sm) {
       stepHeading(
         String(localized: "How a cycle feels", comment: "Onboarding step title"),
         String(localized: "Gentle by default, firm when it matters.", comment: "Onboarding step subtitle"))
@@ -127,15 +159,17 @@ struct OnboardingView: View {
           title: String(localized: "A short eye break", comment: "Onboarding feature row title"),
           detail: String(
             localized:
-              "The screen softens for \(DurationFormat.compact(SettingsCatalog.breakDurationDefault)). Look away and let your eyes rest.",
+              "The screen softens for \(DurationFormat.compact(breakDuration)). Look away and let your eyes rest.",
             comment: "Onboarding feature row subtitle with the eye break length"))
-        OnboardingFeature(
-          icon: "figure.walk",
-          title: String(localized: "A longer reset", comment: "Onboarding feature row title"),
-          detail: String(
-            localized:
-              "Every \(SettingsCatalog.ordinal(SettingsCatalog.longBreakEveryDefault)) break lasts \(DurationFormat.compact(SettingsCatalog.longBreakDurationDefault)). Stand up, stretch, refill your water.",
-            comment: "Onboarding feature row subtitle with the long break cadence and length"))
+        if longBreakEvery > 0 {
+          OnboardingFeature(
+            icon: "figure.walk",
+            title: String(localized: "A longer reset", comment: "Onboarding feature row title"),
+            detail: String(
+              localized:
+                "Every \(SettingsCatalog.ordinal(longBreakEvery)) break lasts \(DurationFormat.compact(longBreakDuration)). Stand up, stretch, refill your water.",
+              comment: "Onboarding feature row subtitle with the long break cadence and length"))
+        }
         OnboardingFeature(
           icon: "keyboard",
           title: String(localized: "Respectful of your flow", comment: "Onboarding feature row title"),
@@ -147,7 +181,7 @@ struct OnboardingView: View {
 
       Spacer(minLength: 0)
 
-      FocusLengthPicker(value: $workDuration, options: SettingsCatalog.workDurationOptions)
+      PresetGrid(active: activePreset)
     }
   }
 
@@ -173,22 +207,51 @@ struct OnboardingView: View {
     }
   }
 
+  private var dayStep: some View {
+    VStack(alignment: .leading, spacing: ZenSpacing.lg) {
+      stepHeading(
+        String(localized: "Fit it to your day", comment: "Onboarding step title"),
+        String(localized: "Choose when SuperZen speaks up.", comment: "Onboarding step subtitle"))
+      OnboardingDayStep()
+    }
+  }
+
+  private var startsNow: Bool {
+    var schedule = FocusSchedule()
+    schedule.enabled = scheduleEnabled
+    schedule.window = TimeWindow(startMinute: scheduleStart, endMinute: scheduleEnd)
+    schedule.weekdays = SchedulePolicy.weekdaySet(from: scheduleWeekdays)
+    return SchedulePolicy.isWithinSchedule(schedule, at: Date(), calendar: .autoupdatingCurrent)
+  }
+
+  private var finishMessage: String {
+    guard onClose == nil else {
+      return String(
+        localized: "Your choices are already in use. You can fine-tune everything in Settings.",
+        comment: "Onboarding finish message when the setup guide was reopened from settings")
+    }
+    guard startsNow else {
+      return String(
+        localized: "You are outside your working hours, so SuperZen sleeps until they begin. Find it in the menu bar.",
+        comment: "Onboarding finish message when the schedule has not started")
+    }
+    return String(
+      localized:
+        "Your first focus block (\(DurationFormat.compact(workDuration))) starts now. Find SuperZen in the menu bar, up top.",
+      comment: "Onboarding finish message; the argument is the focus length")
+  }
+
   private var finishStep: some View {
     VStack(alignment: .leading, spacing: ZenSpacing.lg) {
       Text("You're all set")
         .font(ZenFont.onboardingTitle)
         .foregroundStyle(ZenColor.onSurface)
         .accessibilityAddTraits(.isHeader)
-      Text(
-        String(
-          localized:
-            "Your first focus block (\(DurationFormat.compact(workDuration))) starts now. Find SuperZen in the menu bar, up top.",
-          comment: "Onboarding finish message; the argument is the focus length")
-      )
-      .font(ZenFont.bodyMedium)
-      .foregroundStyle(ZenColor.onSurfaceVariant)
-      .lineSpacing(ZenSpacing.xxs)
-      .fixedSize(horizontal: false, vertical: true)
+      Text(finishMessage)
+        .font(ZenFont.bodyMedium)
+        .foregroundStyle(ZenColor.onSurfaceVariant)
+        .lineSpacing(ZenSpacing.xxs)
+        .fixedSize(horizontal: false, vertical: true)
 
       VStack(alignment: .leading, spacing: 0) {
         LabeledToggle(
@@ -208,6 +271,16 @@ struct OnboardingView: View {
           subtitle: String(
             localized: "Press \(SettingsCatalog.shortcutStartBreakDefault) from any app.",
             comment: "Onboarding shortcut hint subtitle with the start break shortcut"))
+        CardDivider()
+        SettingRow(
+          String(localized: "See a reminder", comment: "Onboarding preview row title"),
+          subtitle: String(
+            localized: "Checks that reminders and sounds reach you.", comment: "Onboarding preview row subtitle")
+        ) {
+          PillButton(String(localized: "Preview", comment: "Onboarding preview button")) {
+            OverlayCoordinator.shared.previewWellness(.blink)
+          }
+        }
       }
       .zenSurface(cornerRadius: ZenRadius.md)
     }
@@ -231,11 +304,16 @@ struct OnboardingView: View {
         .buttonStyle(.zenText)
         .accessibilityLabel("Go back")
       }
+      if let onClose, !step.isLast {
+        Button(action: onClose) { Text("Close setup") }
+          .buttonStyle(.zenText)
+          .keyboardShortcut(.cancelAction)
+      }
 
       Spacer()
 
       Button(action: advance) {
-        Text(step.isLast ? "Start focusing" : "Continue")
+        Text(step.isLast ? (onClose == nil ? "Start focusing" : "Done") : "Continue")
       }
       .buttonStyle(.zenFilled)
       .keyboardShortcut(.defaultAction)
@@ -244,6 +322,7 @@ struct OnboardingView: View {
 
   private func move(to destination: OnboardingStep) {
     withZenAnimation(.standard, reduceMotion: reduceMotion) { step = destination }
+    if resumes { savedStep = destination.rawValue }
   }
 
   private func advance() {
@@ -253,6 +332,11 @@ struct OnboardingView: View {
         loginNote = note
         return
       }
+      if let onClose {
+        onClose()
+        return
+      }
+      savedStep = 0
       hasCompletedOnboarding = true
       MainWindow.find()?.close()
       return

@@ -9,11 +9,17 @@ struct ContentView: View {
   private var isDrawerCollapsed = false
   @AppStorage(SettingKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
   @State private var isScrolled = false
+  @State private var isRunningSetup = false
 
   var body: some View {
     Group {
       if hasCompletedOnboarding {
-        mainInterface
+        if isRunningSetup {
+          OnboardingView { isRunningSetup = false }
+            .transition(.opacity)
+        } else {
+          mainInterface
+        }
       } else {
         OnboardingView()
           .transition(.opacity)
@@ -60,7 +66,7 @@ struct ContentView: View {
         case .keyboardShortcuts:
           KeyboardShortcutsView(hotkeys: stateManager.hotkeys)
         case .advanced:
-          AdvancedSettingsView()
+          AdvancedSettingsView { isRunningSetup = true }
         case .about:
           AboutView(stateManager: stateManager)
         case .insights:

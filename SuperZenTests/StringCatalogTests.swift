@@ -58,6 +58,7 @@ struct StringCatalogTests {
     "%lld mins without a break",
     "Deleted %lld records. Insights start fresh from now.",
     "Skip available in %lld seconds",
+    "Loaded %lld settings.",
   ]
 
   static let optionLabels: [String] = {
@@ -68,6 +69,7 @@ struct StringCatalogTests {
       SettingsCatalog.balancedSkipLockOptions, SettingsCatalog.commonWellnessFrequencyOptions,
       SettingsCatalog.affirmationFrequencyOptions,
       SettingsCatalog.wellnessDurationMultiplierOptions, SettingsCatalog.idleThresholdOptions,
+      SettingsCatalog.naturalBreakMinimumOptions,
     ].flatMap { $0.map(\.0) }
     let tokens = (SettingsCatalog.dayProgressBarStyles + SettingsCatalog.dayProgressMetrics)
       .map(\.0)

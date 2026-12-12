@@ -146,6 +146,14 @@ nonisolated enum SettingsCatalog {
     ("1 minute", 60),
   ]
 
+  static let naturalBreakMinimumDefault: Double = TimerSettings().naturalBreakMinimum
+  static let naturalBreakMinimumOptions: [(String, Double)] = [
+    ("1 minute", 60),
+    ("2 minutes", 120),
+    ("5 minutes", 300),
+    ("10 minutes", 600),
+  ]
+
   // MARK: - Schedules & windows
 
   static let defaultWorkdayStartMinute = 540  // 9:00 AM

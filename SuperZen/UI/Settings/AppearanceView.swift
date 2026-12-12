@@ -9,6 +9,7 @@ struct AppearanceView: View {
   @AppStorage(SettingKey.breakBackground) private var bgType: String = SettingsCatalog.breakBackgroundDefault
   @AppStorage(SettingKey.blurBackground) private var blurBackground = true
   @AppStorage(SettingKey.breakTipsEnabled) private var breakTipsEnabled = true
+  @AppStorage(SettingKey.breakMessage) private var breakMessage = ""
   @AppStorage(SettingKey.breakPresentation) private var breakPresentation: String = SettingsCatalog
     .breakPresentationDefault
   @AppStorage(SettingKey.alertPosition) private var alertPosition: String = SettingsCatalog.alertPositionDefault
@@ -128,6 +129,17 @@ struct AppearanceView: View {
         LabeledToggle(
           String(localized: "Show break tips", comment: "Appearance settings row title"),
           isOn: $breakTipsEnabled)
+        CardDivider()
+        SettingRow(
+          String(localized: "Your message", comment: "Appearance settings row title: custom break headline"),
+          subtitle: String(
+            localized: "Shown on the full screen break instead of the standard headline.",
+            comment: "Appearance settings row subtitle for the custom break headline")
+        ) {
+          ZenTextField(
+            String(localized: "Your message", comment: "Appearance settings row title: custom break headline"),
+            text: $breakMessage, prompt: BreakOverlayCopy.headline(custom: ""), width: 280)
+        }
       }
 
       CardSection("Alerts positioning") {
@@ -286,17 +298,12 @@ struct PositionCard: View {
   var body: some View {
     Button(action: action) {
       VStack(spacing: ZenSpacing.xs) {
-        ZStack(alignment: indicatorAlignment) {
-          RoundedRectangle(cornerRadius: ZenRadius.xs / 2)
-            .fill(isSelected ? ZenColor.primary : ZenColor.onSurfaceVariant)
-            .frame(width: 44, height: ZenSpacing.xs)
-            .padding(.top, ZenSpacing.sm)
-            .padding(.leading, pos == "left" ? ZenSpacing.sm : 0)
-            .padding(.trailing, pos == "right" ? ZenSpacing.sm : 0)
-        }
-        .frame(height: 64)
-        .frame(maxWidth: .infinity)
-        .zenSurface(cornerRadius: ZenRadius.md, isSelected: isSelected, kind: .outlined)
+        RoundedRectangle(cornerRadius: ZenRadius.xs / 2)
+          .fill(isSelected ? ZenColor.primary : ZenColor.onSurfaceVariant)
+          .frame(width: 44, height: ZenSpacing.xs)
+          .padding(ZenSpacing.sm)
+          .frame(maxWidth: .infinity, minHeight: 64, maxHeight: 64, alignment: indicatorAlignment)
+          .zenSurface(cornerRadius: ZenRadius.md, isSelected: isSelected, kind: .outlined)
 
         Text(title)
           .font(ZenFont.bodySmall)

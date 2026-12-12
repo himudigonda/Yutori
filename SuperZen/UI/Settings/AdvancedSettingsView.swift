@@ -2,6 +2,7 @@ import SuperZenCore
 import SwiftUI
 
 struct AdvancedSettingsView: View {
+  let onRunSetup: () -> Void
   @AppStorage(SettingKey.balancedSkipLockRatio) private var balancedSkipLockRatio: Double = SettingsCatalog
     .balancedSkipLockRatioDefault
   @AppStorage(SettingKey.difficulty) private var difficultyRaw = BreakDifficulty.balanced.rawValue
@@ -24,6 +25,21 @@ struct AdvancedSettingsView: View {
         }
         .disabled(difficultyRaw != BreakDifficulty.balanced.rawValue)
       }
+
+      CardSection("Setup") {
+        SettingRow(
+          String(localized: "Setup guide", comment: "Advanced settings row title: onboarding"),
+          subtitle: String(
+            localized: "Walk through it again. Changes apply as you make them.",
+            comment: "Advanced settings row subtitle: onboarding")
+        ) {
+          PillButton(String(localized: "Open", comment: "Advanced settings button: open the setup guide")) {
+            onRunSetup()
+          }
+        }
+      }
+
+      SettingsBackupSection()
 
       PrivacySection()
 

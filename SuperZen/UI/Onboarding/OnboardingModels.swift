@@ -6,6 +6,7 @@ enum OnboardingStep: Int, CaseIterable, Identifiable {
   case rule
   case rhythm
   case intensity
+  case day
   case finish
 
   var id: Int { rawValue }
@@ -13,6 +14,17 @@ enum OnboardingStep: Int, CaseIterable, Identifiable {
   var previous: OnboardingStep? { OnboardingStep(rawValue: rawValue - 1) }
   var isFirst: Bool { previous == nil }
   var isLast: Bool { next == nil }
+}
+
+struct OnboardingRhythm: Equatable {
+  var work: TimeInterval
+  var rest: TimeInterval
+  var longRest: TimeInterval
+  var longEvery: Int
+
+  var segments: [OnboardingCycleSegment] {
+    OnboardingCycleSegment.cycle(work: work, rest: rest, longRest: longRest, longEvery: longEvery)
+  }
 }
 
 struct TwentyRuleFact: Identifiable, Equatable {
@@ -60,7 +72,7 @@ struct OnboardingCycleSegment: Identifiable, Equatable {
   ) -> [OnboardingCycleSegment] {
     let blocks = max(1, longEvery)
     return (0..<blocks).flatMap { block -> [OnboardingCycleSegment] in
-      let isLastBlock = block == blocks - 1
+      let isLastBlock = longEvery > 0 && block == blocks - 1
       return [
         OnboardingCycleSegment(id: block * 2, kind: .focus, duration: work),
         OnboardingCycleSegment(

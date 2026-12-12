@@ -41,7 +41,6 @@ private struct ZenTooltipModifier: ViewModifier {
 
   func body(content: Content) -> some View {
     content
-      .accessibilityHint(text)
       .onHover { hovering in
         showTask?.cancel()
         guard hovering, !text.isEmpty else {

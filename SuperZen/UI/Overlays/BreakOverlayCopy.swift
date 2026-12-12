@@ -8,6 +8,12 @@ struct BreakOverlayCopy: Equatable {
   var canPostpone = false
   var postponesExhausted = false
 
+  static func headline(custom: String) -> String {
+    let message = PersonalText.line(custom)
+    guard message.isEmpty else { return message }
+    return String(localized: "Take a moment to breathe", comment: "Break screen headline")
+  }
+
   var showsLater: Bool { difficulty != .hardcore }
 
   var skipTitle: String {

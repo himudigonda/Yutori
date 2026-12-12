@@ -49,7 +49,7 @@ struct MenuBarPopover: View {
       title: "",
       value: String(localized: "Finish setting up", comment: "Menu bar popover title before onboarding is finished"),
       detail: String(
-        localized: "Pick your focus length and break style, then your breaks begin.",
+        localized: "Finish the short setup, then your breaks begin.",
         comment: "Menu bar popover text before onboarding is finished"))
   }
 

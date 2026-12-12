@@ -27,57 +27,6 @@ struct OnboardingFeature: View {
   }
 }
 
-struct FocusLengthPicker: View {
-  @Binding var value: Double
-  let options: [(String, Double)]
-
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-  private var selectedLabel: String? {
-    options.first { isSelected($0.1) }.map { OptionLabel.localized($0.0) }
-  }
-
-  var body: some View {
-    VStack(alignment: .leading, spacing: ZenSpacing.xs) {
-      HStack(alignment: .firstTextBaseline) {
-        Text("Focus block length")
-          .font(ZenFont.labelLarge)
-          .foregroundStyle(ZenColor.onSurface)
-        Spacer()
-        if let selectedLabel {
-          Text(verbatim: selectedLabel)
-            .font(ZenFont.bodyMedium)
-            .foregroundStyle(ZenColor.onSurfaceVariant)
-            .contentTransition(.numericText())
-        }
-      }
-
-      HStack(spacing: ZenSpacing.xs) {
-        ForEach(options, id: \.1) { option in
-          segment(label: OptionLabel.localized(option.0), option: option.1)
-        }
-      }
-    }
-  }
-
-  private func segment(label: String, option: Double) -> some View {
-    let selected = isSelected(option)
-    return ZenFilterChip(
-      title: "\(Int(option / 60))",
-      isSelected: selected,
-      action: {
-        withZenAnimation(.standard, reduceMotion: reduceMotion) { value = option }
-      }
-    )
-    .accessibilityLabel("\(label) focus blocks")
-    .accessibilityAddTraits(selected ? [.isSelected] : [])
-  }
-
-  private func isSelected(_ option: Double) -> Bool {
-    abs(value - option) < 0.5
-  }
-}
-
 struct OnboardingChoiceCard: View {
   let title: String
   let subtitle: String

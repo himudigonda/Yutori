@@ -4,6 +4,25 @@ struct ResetSectionButton: View {
   let section: PreferencesSection
   @State private var confirming = false
 
+  private var extraNote: String? {
+    switch section {
+    case .general:
+      return String(
+        localized: "Open at login is not changed.",
+        comment: "Settings reset confirmation message, extra line for the General page")
+    case .breakSchedule:
+      return String(
+        localized: "Your planned breaks and app list are removed too.",
+        comment: "Settings reset confirmation message, extra line for the Break Schedule page")
+    case .wellnessReminders:
+      return String(
+        localized: "Your affirmations are removed too.",
+        comment: "Settings reset confirmation message, extra line for the Wellness page")
+    default:
+      return nil
+    }
+  }
+
   var body: some View {
     if !section.settingKeys.isEmpty {
       HStack {
@@ -21,12 +40,7 @@ struct ResetSectionButton: View {
           message: String(
             localized: "Every option on this page returns to its default. Other pages are not changed.",
             comment: "Settings reset confirmation message")
-            + (section == .breakSchedule
-              ? " "
-                + String(
-                  localized: "Your planned breaks and app list are removed too.",
-                  comment: "Settings reset confirmation message, extra line for the Break Schedule page")
-              : "")
+            + (extraNote.map { " " + $0 } ?? "")
         ) {
           EmptyView()
         } actions: {

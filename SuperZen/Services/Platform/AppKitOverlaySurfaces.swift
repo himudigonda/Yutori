@@ -33,10 +33,13 @@ struct AppKitOverlaySurfaces: OverlaySurfaceMaking {
         return OverlayGeometry.bannerOrigin(in: frame)
       }
     case .wellness(let kind):
+      let custom = PersonalText.list(
+        fromJSON: UserDefaults.standard.string(forKey: SettingKey.customAffirmations) ?? "")
+      let affirmation = WellnessOverlayView.affirmation(custom: custom)
       return ScreenSpanningSurface(takesFocus: false) { screen in
         let panel = Self.passiveScreenPanel(on: screen)
         panel.contentView = NSHostingView(
-          rootView: WellnessOverlayView(type: kind)
+          rootView: WellnessOverlayView(type: kind, affirmation: affirmation)
             .frame(width: screen.frame.width, height: screen.frame.height))
         return panel
       }

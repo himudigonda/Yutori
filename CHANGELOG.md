@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+### ✨ Changes
+
+* **Setup** picks a preset, your working hours, what breaks wait for and which reminders you want, shows a test reminder, and resumes where you left it. Open it again from Advanced.
+* **Your own words**: replace the affirmations with your own lines, and set the headline on the break screen.
+* **Stepping away** can count as a break after 1, 2, 5, 10 or a custom number of minutes.
+* **Back up settings** to a file and load them on another Mac, from Advanced.
+
+### 🐛 Bug Fixes
+
+* A crash, update or restart no longer loses a timed pause, the focus countdown or the long break count, and quitting no longer ends a running break.
+* If macOS does not report an unlock or wake, breaks resume once you are back at the keyboard.
+* A planned break held by a call or listed app starts when it ends instead of being dropped after 5 minutes.
+* Listening on a call without touching the keyboard no longer counts as a break after 2 minutes.
+* Stepping away no longer shows up in Insights as both idle time and a break, or lowers the quality score.
+* Top apps count only the part of a focus block inside the chosen range.
+* If deleting history fails because of a damaged store, your records are kept, as the message says.
+* A crash keeps the app usage of the focus block that was running, up to the last 5 minutes.
+* A retention length the calendar cannot reach no longer clears your whole history.
+* Global shortcuts work at once when an installed copy takes over from one running from the DMG.
+* An affirmation is the same on every display, and VoiceOver no longer reads tooltip buttons twice.
+* The alert position previews in Appearance show the position they name.
+
 ## [0.1.1] - 2026-12-10
 
 ### ✨ Changes

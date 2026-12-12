@@ -4,7 +4,7 @@ import SwiftUI
 struct OnboardingStage: View {
   let step: OnboardingStep
   let difficulty: BreakDifficulty
-  let workDuration: Double
+  let rhythm: OnboardingRhythm
 
   var body: some View {
     ZStack {
@@ -21,9 +21,10 @@ struct OnboardingStage: View {
     switch step {
     case .welcome: EnsoScene()
     case .rule: RuleScene()
-    case .rhythm: CycleScene(workDuration: workDuration)
+    case .rhythm: CycleScene(rhythm: rhythm)
     case .intensity: BreakPreviewScene(difficulty: difficulty)
-    case .finish: MenuBarScene(workDuration: workDuration, difficulty: difficulty)
+    case .day: EnsoScene()
+    case .finish: MenuBarScene(workDuration: rhythm.work, difficulty: difficulty)
     }
   }
 }
@@ -97,20 +98,14 @@ private struct RuleScene: View {
 }
 
 private struct CycleScene: View {
-  let workDuration: Double
+  let rhythm: OnboardingRhythm
 
-  private var segments: [OnboardingCycleSegment] {
-    OnboardingCycleSegment.cycle(
-      work: workDuration,
-      rest: SettingsCatalog.breakDurationDefault,
-      longRest: SettingsCatalog.longBreakDurationDefault,
-      longEvery: SettingsCatalog.longBreakEveryDefault)
-  }
+  private var segments: [OnboardingCycleSegment] { rhythm.segments }
 
   private var focusHeight: CGFloat {
     let shortest = 1200.0
     let longest = 5400.0
-    let progress = min(1, max(0, (workDuration - shortest) / (longest - shortest)))
+    let progress = min(1, max(0, (rhythm.work - shortest) / (longest - shortest)))
     return 36 + CGFloat(progress) * 52
   }
 
@@ -134,7 +129,7 @@ private struct CycleScene: View {
       }
     }
     .padding(.horizontal, ZenSpacing.xxl)
-    .zenAnimation(.standard, value: workDuration)
+    .zenAnimation(.standard, value: rhythm)
   }
 
   @ViewBuilder private func row(for segment: OnboardingCycleSegment) -> some View {
