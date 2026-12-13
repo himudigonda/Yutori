@@ -46,7 +46,7 @@ enum SettingsSections {
         SettingKey.dimScreenWellness, SettingKey.focusIdleThreshold,
         SettingKey.wellnessDurationMultiplier,
         SettingKey.quietHoursEnabled, SettingKey.quietHoursStartMinute,
-        SettingKey.quietHoursEndMinute, SettingKey.customAffirmations,
+        SettingKey.quietHoursEndMinute, SettingKey.customAffirmations, SettingKey.customReminders,
       ]
     case .appearance:
       return [

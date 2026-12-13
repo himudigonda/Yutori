@@ -49,7 +49,7 @@ struct PlannedBreaksSection: View {
   private func row(_ item: PlannedBreak) -> some View {
     SettingRow(
       ZenTimeFormat.string(minuteOfDay: item.minuteOfDay, locale: locale),
-      subtitle: "\(weekdaySummary(item.weekdays)) · \(DurationFormat.compact(item.duration))"
+      subtitle: "\(WeekdayOrder.summary(item.weekdays, calendar: calendar)) · \(DurationFormat.compact(item.duration))"
     ) {
       Button {
         storedJSON = PlannedBreak.json(from: PlannedBreakList.removing(id: item.id, from: planned))
@@ -95,14 +95,5 @@ struct PlannedBreaksSection: View {
     let item = PlannedBreak(
       id: UUID().uuidString, minuteOfDay: draftMinute, weekdays: draftWeekdays, duration: draftDuration)
     storedJSON = PlannedBreak.json(from: PlannedBreakList.adding(item, to: planned))
-  }
-
-  private func weekdaySummary(_ weekdays: Set<Int>) -> String {
-    let symbols = calendar.shortStandaloneWeekdaySymbols
-    guard symbols.count == 7 else { return "" }
-    return WeekdayOrder.symbols(for: calendar)
-      .filter { weekdays.contains($0.weekday) }
-      .map { symbols[$0.weekday - 1] }
-      .joined(separator: ", ")
   }
 }

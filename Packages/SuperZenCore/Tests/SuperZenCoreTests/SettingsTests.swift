@@ -135,7 +135,7 @@ import Testing
     #expect(BreakDifficulty(rawValue: token) == difficulty)
   }
 
-  @Test(arguments: zip(WellnessKind.allCases, [2.0, 2.0, 2.0, 3.5]))
+  @Test(arguments: zip(WellnessKind.allCases, [2.0, 2.0, 2.0, 3.5, 3.0]))
   func wellnessKindsKeepTokenAndDisplayLength(_ kind: WellnessKind, _ seconds: Double) {
     #expect(WellnessKind(rawValue: kind.rawValue) == kind)
     #expect(kind.displayDuration == seconds)
@@ -144,6 +144,7 @@ import Testing
   @Test func unknownTokensAreRejected() {
     #expect(BreakDifficulty(rawValue: "unknown") == nil)
     #expect(WellnessKind(rawValue: "Posture") == nil)
-    #expect(WellnessKind.allCases.map(\.rawValue) == ["posture", "blink", "water", "affirmation"])
+    #expect(WellnessKind.allCases.map(\.rawValue) == ["posture", "blink", "water", "affirmation", "custom"])
+    #expect(WellnessKind.builtIn == WellnessKind.allCases.filter { $0 != .custom })
   }
 }

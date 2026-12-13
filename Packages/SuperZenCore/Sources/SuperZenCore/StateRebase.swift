@@ -30,9 +30,10 @@ extension Phase {
     case .onBreak(let session):
       return .onBreak(session.shifted(by: offset))
     case .wellness(let pulse):
-      return .wellness(
-        WellnessPulse(
-          kind: pulse.kind, endsAt: pulse.endsAt.addingTimeInterval(offset), focus: pulse.focus.shifted(by: offset)))
+      var copy = pulse
+      copy.endsAt = pulse.endsAt.addingTimeInterval(offset)
+      copy.focus = pulse.focus.shifted(by: offset)
+      return .wellness(copy)
     case .paused(let pause):
       return .paused(pause.shifted(by: offset))
     }
@@ -58,6 +59,7 @@ extension SessionState {
     var copy = self
     copy.phase = phase.shifted(by: offset)
     copy.wellnessDue = wellnessDue.mapValues { $0.addingTimeInterval(offset) }
+    copy.customDue = customDue.mapValues { $0.addingTimeInterval(offset) }
     copy.lastTick = lastTick?.addingTimeInterval(offset)
     copy.lastInputAt = lastInputAt?.addingTimeInterval(offset)
     return copy

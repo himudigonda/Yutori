@@ -16,6 +16,8 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
   public var wellnessDue: [WellnessKind: Date]
   public var plannedBreaksFired: [String: Date]
   public var plannedBreaksHeld: [String: Date]
+  public var customDue: [String: Date]?
+  public var customFired: [String: Date]?
 
   public init(of state: SessionState, at now: Date) {
     version = Self.currentVersion
@@ -30,6 +32,8 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
     wellnessDue = state.wellnessDue
     plannedBreaksFired = state.plannedBreaksFired
     plannedBreaksHeld = state.plannedBreaksHeld
+    customDue = state.customDue
+    customFired = state.customFired
   }
 
   public static func decode(_ data: Data) -> SessionSnapshot? {
@@ -77,6 +81,8 @@ extension Reducer {
         state.wellnessDue[kind] = due.clamped(notAfter: now.addingTimeInterval(state.settings.wellness[kind].interval))
       }
     }
+
+    restoreCustomReminders(snapshot, isContinuous: isContinuous)
 
     if case .paused(let pause) = snapshot.phase, pause.reason == .user, restoreUserPause(pause) { return }
     if isContinuous { restorePhase(snapshot.phase, savedAt: snapshot.savedAt) }

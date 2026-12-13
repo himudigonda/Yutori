@@ -85,6 +85,11 @@ extension Reducer {
     for (kind, due) in state.wellnessDue where due.isAtOrBefore(now) {
       state.wellnessDue[kind] = now.addingTimeInterval(min(state.settings.wellness[kind].interval, midpoint))
     }
+    for reminder in state.settings.customReminders {
+      guard let interval = reminder.interval, let due = state.customDue[reminder.id], due.isAtOrBefore(now)
+      else { continue }
+      state.customDue[reminder.id] = now.addingTimeInterval(min(interval, midpoint))
+    }
   }
 
   mutating func beginFocus(remaining: TimeInterval? = nil) {

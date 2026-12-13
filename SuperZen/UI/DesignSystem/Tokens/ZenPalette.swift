@@ -16,6 +16,7 @@ nonisolated enum ZenPalette {
     case .blink: return ZenTonalPalette(hue: 255, chroma: 0.15)
     case .water: return ZenTonalPalette(hue: 225, chroma: 0.12)
     case .affirmation: return ZenTonalPalette(hue: 90, chroma: 0.14)
+    case .custom: return ZenTonalPalette(hue: 155, chroma: 0.13)
     }
   }
 
@@ -60,6 +61,7 @@ nonisolated enum ZenPalette {
     case .blink: return "eye.fill"
     case .water: return "drop.fill"
     case .affirmation: return "bolt.fill"
+    case .custom: return CustomReminder.symbols[0]
     }
   }
 

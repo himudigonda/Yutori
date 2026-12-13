@@ -30,8 +30,12 @@ extension Reducer {
   }
 
   func dueMoment(of item: PlannedBreak) -> Date? {
+    moment(atMinute: item.minuteOfDay, ofDayContaining: now)
+  }
+
+  func moment(atMinute minute: Int, ofDayContaining day: Date) -> Date? {
     calendar.date(
-      bySettingHour: item.minuteOfDay / 60, minute: item.minuteOfDay % 60, second: 0, of: now,
+      bySettingHour: minute / 60, minute: minute % 60, second: 0, of: day,
       matchingPolicy: .nextTime, repeatedTimePolicy: .first, direction: .forward)
   }
 

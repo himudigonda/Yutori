@@ -10,6 +10,7 @@ enum OverlayContent {
   case breakScreen(StateManager)
   case breakBanner(StateManager)
   case wellness(WellnessKind)
+  case reminder(CustomReminder)
   case nudge(StateManager)
   case alert(StateManager, AlertStyle)
 
@@ -17,7 +18,7 @@ enum OverlayContent {
     switch self {
     case .breakScreen: return .breakScreen
     case .breakBanner: return .breakBanner
-    case .wellness: return .wellness
+    case .wellness, .reminder: return .wellness
     case .nudge: return .nudge
     case .alert: return .alert
     }
@@ -36,6 +37,8 @@ enum OverlayContent {
         comment: "VoiceOver announcement when the pre-break nudge appears")
     case .wellness(let kind):
       return kind.overlayTitle
+    case .reminder(let reminder):
+      return reminder.text
     case .alert:
       return nil
     }
@@ -171,6 +174,13 @@ extension OverlayCoordinator {
   func previewWellness(_ kind: WellnessKind, defaults: UserDefaults = .standard) {
     let settings = LegacySettingsMigration.migrate { defaults.object(forKey: $0) }
     guard present(.wellness(kind), from: .preview, for: settings.wellness.displayDuration(of: kind)) else { return }
+    SoundManager.shared.play(.nudge)
+  }
+
+  func previewReminder(_ reminder: CustomReminder, defaults: UserDefaults = .standard) {
+    let settings = LegacySettingsMigration.migrate { defaults.object(forKey: $0) }
+    guard present(.reminder(reminder), from: .preview, for: settings.wellness.displayDuration(of: reminder))
+    else { return }
     SoundManager.shared.play(.nudge)
   }
 

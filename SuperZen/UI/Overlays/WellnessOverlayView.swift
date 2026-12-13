@@ -3,7 +3,8 @@ import SwiftUI
 
 struct WellnessOverlayView: View {
   let type: AppStatus.WellnessType
-  var affirmation = WellnessOverlayView.affirmation(custom: [])
+  var statement: String?
+  var symbol: String?
   @AppStorage(SettingKey.dimScreenWellness) var dimScreenWellness = true
 
   private static let affirmations: [String] = [
@@ -37,15 +38,15 @@ struct WellnessOverlayView: View {
     VStack(spacing: ZenSpacing.xxl) {
       ZStack {
         Circle().fill(ZenPalette.wellnessContainer(type, scheme: .dark))
-        Image(systemName: ZenPalette.wellnessSymbol(type))
+        Image(systemName: symbol ?? ZenPalette.wellnessSymbol(type))
           .font(ZenFont.overlayEmoji)
           .foregroundStyle(ZenPalette.wellnessOnContainer(type, scheme: .dark))
       }
       .frame(width: ZenOverlayMetrics.symbolBadge, height: ZenOverlayMetrics.symbolBadge)
       .accessibilityHidden(true)
 
-      if type == .affirmation {
-        Text(verbatim: affirmation)
+      if let statement {
+        Text(verbatim: statement)
           .font(ZenFont.overlayStatement)
           .foregroundStyle(ZenColor.overlayText)
           .multilineTextAlignment(.center)

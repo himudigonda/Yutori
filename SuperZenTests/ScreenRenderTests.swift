@@ -117,6 +117,7 @@ struct ScreenRenderTests {
       SettingKey.dayProgressEnabled: true,
       SettingKey.quietHoursEnabled: true,
       SettingKey.longBreakEvery: 2,
+      SettingKey.customReminders: CustomReminder.json(from: ReminderText.suggestions),
       SettingKey.breakBackground: "Custom",
       SettingKey.customImagePath: "/no/such/file.png",
     ]
@@ -194,9 +195,13 @@ struct ScreenRenderTests {
     try await expectDrawn(MenuBarPopover(stateManager: fresh), width: 340, height: 360)
   }
 
-  @Test(arguments: [AppStatus.WellnessType.posture, .blink, .water, .affirmation])
+  @Test(arguments: WellnessKind.allCases)
   func everyWellnessReminderDraws(_ type: AppStatus.WellnessType) async throws {
     try await expectDrawn(WellnessOverlayView(type: type), width: 420, height: 320)
+    try await expectDrawn(
+      WellnessOverlayView(
+        type: type, statement: String(repeating: "Take your medication ", count: 6), symbol: "pills.fill"),
+      width: 1_000, height: 700)
     try await expectDrawn(
       WellnessOverlayView(type: type), width: 420, height: 320,
       defaults: makeDefaults([SettingKey.dimScreenWellness: false]))

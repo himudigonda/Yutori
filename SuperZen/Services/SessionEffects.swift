@@ -27,6 +27,8 @@ final class LiveSessionEffects: SessionEffectPerforming {
       overlays.announceLive(step.announcement)
     case .showWellness(let kind, let duration):
       overlays.present(.wellness(kind), from: .live, for: duration)
+    case .showReminder(let reminder, let duration):
+      overlays.present(.reminder(reminder), from: .live, for: duration)
     case .hideOverlays:
       overlays.dismissLive()
     case .play(let cue):

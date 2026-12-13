@@ -68,6 +68,8 @@ struct WellnessRemindersView: View {
         }
       }
 
+      CustomRemindersSection()
+
       PersonalTextSection()
 
       CardSection("Common settings") {
@@ -90,8 +92,7 @@ struct WellnessRemindersView: View {
         SettingRow(
           String(localized: "Wellness overlay duration", comment: "Wellness settings row title"),
           subtitle: String(
-            localized:
-              "Scale reminder visibility across posture, blink, hydration, and affirmations",
+            localized: "How long every reminder stays on screen",
             comment: "Wellness settings row subtitle for overlay duration")
         ) {
           MenuPicker(

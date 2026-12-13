@@ -17,6 +17,7 @@ public struct SessionEngine: Sendable {
     state.lastTick = now
     var reducer = Reducer(state: state, now: now, calendar: calendar)
     reducer.syncWellnessSchedule(previous: nil)
+    reducer.syncCustomReminders(previous: nil)
     reducer.emit(.telemetry(.focusStarted))
     return reducer.transition
   }

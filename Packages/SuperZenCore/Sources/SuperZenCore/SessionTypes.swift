@@ -126,11 +126,13 @@ public struct WellnessPulse: Codable, Equatable, Sendable {
   public var kind: WellnessKind
   public var endsAt: Date
   public var focus: FocusBlock
+  public var custom: CustomReminder?
 
-  public init(kind: WellnessKind, endsAt: Date, focus: FocusBlock) {
+  public init(kind: WellnessKind, endsAt: Date, focus: FocusBlock, custom: CustomReminder? = nil) {
     self.kind = kind
     self.endsAt = endsAt
     self.focus = focus
+    self.custom = custom
   }
 }
 
@@ -225,6 +227,7 @@ public enum SessionEffect: Equatable, Sendable {
   case showBreak(BreakKind)
   case showGuideStep(GuidedStep)
   case showWellness(WellnessKind, duration: TimeInterval)
+  case showReminder(CustomReminder, duration: TimeInterval)
   case hideOverlays
   case play(SoundCue)
   case telemetry(TelemetryEvent)

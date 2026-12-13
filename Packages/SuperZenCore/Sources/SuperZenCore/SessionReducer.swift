@@ -110,16 +110,16 @@ struct Reducer {
 
   mutating func advance(_ block: FocusBlock, _ activity: ActivitySample) {
     settleNudgeForContext(block)
-    let block = broughtForward(block)
-    if endDeferralIfContextCleared(block, activity) { return }
-    if now.isAtOrAfter(block.deadline) {
-      reachDeadline(block, activity)
+    let upcoming = broughtForward(block)
+    if endDeferralIfContextCleared(upcoming, activity) { return }
+    if now.isAtOrAfter(upcoming.deadline) {
+      reachDeadline(upcoming, activity)
       return
     }
     if case .focus = state.phase {
       if shouldDeferNow { return }
-      if block.remaining(at: now) <= timer.nudgeLeadTime {
-        state.phase = .nudge(block)
+      if upcoming.remaining(at: now) <= timer.nudgeLeadTime {
+        state.phase = .nudge(upcoming)
         emit(.showNudge)
         return
       }

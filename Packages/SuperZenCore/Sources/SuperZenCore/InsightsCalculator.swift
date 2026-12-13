@@ -80,8 +80,9 @@ public struct InsightsCalculator: Sendable {
       wellnessCompleted: wellnessDone,
       wellnessTotal: wellness.count,
       wellnessRate: wellnessRate,
-      wellnessByKind: WellnessKind.allCases.map { kind in
+      wellnessByKind: WellnessKind.allCases.compactMap { kind in
         let scoped = wellness.filter { $0.kind == kind }
+        guard kind != .custom || !scoped.isEmpty else { return nil }
         return WellnessTally(kind: kind, completed: scoped.filter(\.completed).count, total: scoped.count)
       },
       focusGoalProgress: min(1, focus / (goals.focusSeconds * days)),

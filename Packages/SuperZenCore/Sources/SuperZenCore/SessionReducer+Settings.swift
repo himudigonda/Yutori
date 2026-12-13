@@ -25,6 +25,7 @@ extension Reducer {
     markPlannedBreaksAlreadyDue(previous: previous.plannedBreaks)
     if !settings.timer.deferWhileTyping { state.isTyping = false }
     syncWellnessSchedule(previous: previous.wellness)
+    syncCustomReminders(previous: previous.customReminders)
   }
 
   mutating func restartFocusForNewWorkDuration() {

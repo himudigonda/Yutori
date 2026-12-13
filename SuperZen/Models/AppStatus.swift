@@ -61,6 +61,8 @@ extension WellnessKind {
     case .water: return String(localized: "Water", comment: "Wellness reminder type name")
     case .affirmation:
       return String(localized: "Affirmation", comment: "Wellness reminder type name")
+    case .custom:
+      return String(localized: "Your own", comment: "Wellness reminder type name for reminders the user wrote")
     }
   }
 
@@ -75,6 +77,8 @@ extension WellnessKind {
       return String(localized: "Drink Water", comment: "Wellness overlay title: hydration reminder")
     case .affirmation:
       return String(localized: "Affirmation", comment: "Wellness reminder type name")
+    case .custom:
+      return localizedName
     }
   }
 }

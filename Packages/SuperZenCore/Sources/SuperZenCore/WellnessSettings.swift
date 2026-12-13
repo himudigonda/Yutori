@@ -1,12 +1,15 @@
 import Foundation
 
 public enum WellnessKind: String, CaseIterable, Codable, Sendable {
-  case posture, blink, water, affirmation
+  case posture, blink, water, affirmation, custom
+
+  public static let builtIn: [WellnessKind] = [.posture, .blink, .water, .affirmation]
 
   public var displayDuration: TimeInterval {
     switch self {
     case .posture, .blink, .water: return 2
     case .affirmation: return 3.5
+    case .custom: return 3
     }
   }
 }
@@ -39,6 +42,7 @@ public struct WellnessSettings: Codable, Equatable, Sendable {
       case .blink: return blink
       case .water: return water
       case .affirmation: return affirmation
+      case .custom: return Reminder(enabled: false, interval: 3600)
       }
     }
     set {
@@ -47,12 +51,20 @@ public struct WellnessSettings: Codable, Equatable, Sendable {
       case .blink: blink = newValue
       case .water: water = newValue
       case .affirmation: affirmation = newValue
+      case .custom: break
       }
     }
   }
 
   public func displayDuration(of kind: WellnessKind) -> TimeInterval {
-    let multiplier = min(Self.multiplierRange.upperBound, max(Self.multiplierRange.lowerBound, durationMultiplier))
-    return kind.displayDuration * multiplier
+    kind.displayDuration * multiplier
+  }
+
+  public func displayDuration(of reminder: CustomReminder) -> TimeInterval {
+    reminder.readingTime * multiplier
+  }
+
+  private var multiplier: Double {
+    min(Self.multiplierRange.upperBound, max(Self.multiplierRange.lowerBound, durationMultiplier))
   }
 }

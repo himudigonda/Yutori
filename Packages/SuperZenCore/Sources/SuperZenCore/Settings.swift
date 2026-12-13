@@ -14,6 +14,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public var quietHours = QuietHours()
   public var deferral = DeferralSettings()
   public var plannedBreaks: [PlannedBreak] = []
+  public var customReminders: [CustomReminder] = []
   public var guide = GuideSettings()
   public var calendar = CalendarSettings()
 
@@ -37,7 +38,8 @@ public struct Settings: Codable, Equatable, Sendable {
     copy.plannedBreaks = plannedBreaks.map(\.validated)
     copy.skipPolicy.balancedLockRatio = min(
       SkipPolicy.lockRatioRange.upperBound, max(SkipPolicy.lockRatioRange.lowerBound, skipPolicy.balancedLockRatio))
-    for kind in WellnessKind.allCases {
+    copy.customReminders = CustomReminder.sanitized(customReminders)
+    for kind in WellnessKind.builtIn {
       let reminder = wellness[kind]
       copy.wellness[kind].interval = Self.positive(reminder.interval, fallback: WellnessSettings()[kind].interval)
     }

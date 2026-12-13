@@ -91,6 +91,8 @@ Breaks of 2 minutes or more walk you through short steps: a stretch, a rest for 
 
 Short, non-activating pulses for posture, blinking, drinking water and an occasional affirmation. They never take keyboard focus or block clicks, and each has its own interval. You can replace the affirmations with your own. They are timed reminders, not trackers.
 
+**Your reminders** adds up to 20 of your own, in your own words and with a symbol you pick: every so often, or at a set time on the days you choose. A repeating one waits out quiet hours. One at a set time ignores them, and if you are away or on a break it waits up to four hours for you. None appear while SuperZen is paused or not running, so do not rely on it alone for medication. Insights counts that one was shown, never its text.
+
 ### Scheduling
 
 * **Focus schedule:** choose working hours and weekdays. Outside them SuperZen sleeps.

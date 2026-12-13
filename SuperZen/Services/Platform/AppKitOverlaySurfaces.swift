@@ -36,13 +36,10 @@ struct AppKitOverlaySurfaces: OverlaySurfaceMaking {
       let custom = PersonalText.list(
         fromJSON: UserDefaults.standard.string(forKey: SettingKey.customAffirmations) ?? "")
       let affirmation = WellnessOverlayView.affirmation(custom: custom)
-      return ScreenSpanningSurface(takesFocus: false) { screen in
-        let panel = Self.passiveScreenPanel(on: screen)
-        panel.contentView = NSHostingView(
-          rootView: WellnessOverlayView(type: kind, affirmation: affirmation)
-            .frame(width: screen.frame.width, height: screen.frame.height))
-        return panel
-      }
+      return Self.wellnessSurface(WellnessOverlayView(type: kind, statement: kind == .affirmation ? affirmation : nil))
+    case .reminder(let reminder):
+      return Self.wellnessSurface(
+        WellnessOverlayView(type: .custom, statement: reminder.text, symbol: reminder.symbol))
     case .nudge(let manager):
       let panel = Self.nudgePanel()
       panel.contentView = NSHostingView(rootView: NudgeOverlay().environmentObject(manager))
@@ -60,6 +57,15 @@ struct AppKitOverlaySurfaces: OverlaySurfaceMaking {
         let frame = screen?.visibleFrame ?? .zero
         return OverlayGeometry.alertOrigin(placement: placement, in: frame)
       }
+    }
+  }
+
+  private static func wellnessSurface(_ view: WellnessOverlayView) -> any OverlaySurface {
+    ScreenSpanningSurface(takesFocus: false) { screen in
+      let panel = passiveScreenPanel(on: screen)
+      panel.contentView = NSHostingView(
+        rootView: view.frame(width: screen.frame.width, height: screen.frame.height))
+      return panel
     }
   }
 

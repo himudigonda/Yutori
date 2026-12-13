@@ -86,6 +86,7 @@ enum SettingKey {
   static let guidedBreaksEnabled = LegacyKey.guidedBreaksEnabled.rawValue
   static let guidedBreakStyle = LegacyKey.guidedBreakStyle.rawValue
   static let guidedBreaksSeatedOnly = LegacyKey.guidedBreaksSeatedOnly.rawValue
+  static let customReminders = LegacyKey.customReminders.rawValue
   static let soundGuideStep = "soundGuideStep"
   static let calendarEnabled = LegacyKey.calendarEnabled.rawValue
   static let calendarHoldBreaks = LegacyKey.calendarHoldBreaks.rawValue
@@ -125,7 +126,7 @@ enum SettingKey {
     automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
     guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
     calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
-    calendarOfferDismissed,
+    calendarOfferDismissed, customReminders,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -218,6 +219,7 @@ enum SettingKey {
       calendarEveryBusyEvent: CalendarSettings().everyBusyEvent,
       calendarExcluded: CalendarSettings.csv(from: CalendarSettings().excludedCalendars),
       calendarOfferDismissed: false,
+      customReminders: CustomReminder.json(from: []),
     ])
   }
 }

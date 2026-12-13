@@ -22,6 +22,18 @@ nonisolated enum WeekdayOrder {
     }
   }
 
+  static func summary(_ weekdays: Set<Int>, calendar: Calendar) -> String {
+    let symbols = calendar.shortStandaloneWeekdaySymbols
+    guard symbols.count == 7 else { return "" }
+    if weekdays.isSuperset(of: 1...7) {
+      return String(localized: "Every day", comment: "Summary when all seven weekdays are chosen")
+    }
+    return Self.symbols(for: calendar)
+      .filter { weekdays.contains($0.weekday) }
+      .map { symbols[$0.weekday - 1] }
+      .joined(separator: ", ")
+  }
+
   static func toggling(_ weekday: Int, in selection: Set<Int>) -> Set<Int> {
     guard (1...7).contains(weekday) else { return selection }
     var updated = selection
