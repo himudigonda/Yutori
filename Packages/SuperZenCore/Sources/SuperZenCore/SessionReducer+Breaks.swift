@@ -27,7 +27,7 @@ extension Reducer {
 
   mutating func playSound(_ cue: SoundCue) {
     let isOnCall = deferral.isActive && deferral.duringCalls && state.context.isCallInProgress
-    guard !isOnCall, !isHeldByMeeting else { return }
+    guard !isOnCall, !isInMeeting else { return }
     emit(.play(cue))
   }
 

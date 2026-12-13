@@ -92,7 +92,7 @@ public struct SessionState: Equatable, Sendable {
     case .hardcore:
       guard currentBreak != nil else { return false }
       let isOnCall = settings.deferral.isActive && settings.deferral.duringCalls && context.isCallInProgress
-      return isOnCall || meetingHoldingBreaks(at: now) != nil
+      return isOnCall || meetingInProgress(at: now) != nil
     case .balanced: return skipLockRemaining(at: now) <= 0
     }
   }

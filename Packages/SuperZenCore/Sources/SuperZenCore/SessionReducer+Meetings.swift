@@ -5,9 +5,15 @@ extension SessionState {
   static let shortestFocusBeforeMeeting: TimeInterval = 300
   static let idleLimitInMeetingCall: TimeInterval = 4 * 3600
 
-  public func meetingHoldingBreaks(at now: Date) -> Meeting? {
+  public func meetingInProgress(at now: Date) -> Meeting? {
     guard settings.calendar.enabled, settings.calendar.holdDuring else { return nil }
     return context.meetings.first { $0.contains(now) }
+  }
+
+  public func meetingHoldingBreaks(at now: Date) -> Meeting? {
+    guard settings.calendar.enabled, settings.calendar.holdDuring else { return nil }
+    let breakEnd = now.addingTimeInterval(nextBreakDuration)
+    return context.meetings.first { $0.start < breakEnd && now < $0.end }
   }
 
   func meetingBringingBreakForward(_ block: FocusBlock, at now: Date) -> (meeting: Meeting, breakAt: Date)? {
@@ -53,6 +59,7 @@ extension SessionState {
 
 extension Reducer {
   var isHeldByMeeting: Bool { state.meetingHoldingBreaks(at: now) != nil }
+  var isInMeeting: Bool { state.meetingInProgress(at: now) != nil }
 
   func broughtForward(_ block: FocusBlock) -> FocusBlock {
     guard case .focus = state.phase, let moved = state.meetingBringingBreakForward(block, at: now) else { return block }

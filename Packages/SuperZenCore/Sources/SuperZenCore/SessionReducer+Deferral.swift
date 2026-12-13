@@ -20,7 +20,7 @@ extension Reducer {
   }
 
   var idleBreakThreshold: TimeInterval {
-    if isHeldByMeeting, state.context.isCallInProgress {
+    if isInMeeting, state.context.isCallInProgress {
       return max(timer.naturalBreakThreshold, SessionState.idleLimitInMeetingCall)
     }
     guard isDeferralEnabled, deferral.duringCalls, state.context.isCallInProgress else {

@@ -97,7 +97,7 @@ Short, non-activating pulses for posture, blinking, drinking water and an occasi
 
 * **Focus schedule:** choose working hours and weekdays. Outside them SuperZen sleeps.
 * **Planned breaks:** a break at a set time on the days you choose. It starts right at that time, without the heads-up. A call or listed app holds it for up to the limit you set, like any other break, and time away of more than 5 minutes skips it.
-* **Meetings:** with calendar access, a break that would land in a meeting moves to just before it, and any other break waits until the meeting ends. Events with other people or a video link count; all-day, free and declined ones do not. You can leave calendars out or count every busy event.
+* **Meetings:** with calendar access, a break that would land in a meeting moves to just before it, and any other break waits until the meeting ends, or until the next one ends when the gap is too short. Events with other people or a video link count; all-day, free and declined ones do not. You can leave calendars out or count every busy event.
 * **Focus modes:** in System Settings, open a Focus and add SuperZen under Focus Filters to pause breaks or switch to another preset while it is on. Your own settings come back when it ends, a running break finishes first, and Resume works at any time.
 * **Shortcuts:** run a shortcut you made in Apple's Shortcuts app when a break starts and another when it ends, for every break or only long ones. The second one also runs when you skip, snooze or quit mid-break, so whatever the first one changed is put back.
 * **Quiet hours:** silence wellness reminders during a window, including one that crosses midnight.

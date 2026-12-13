@@ -111,6 +111,29 @@ struct MeetingHoldTests {
     #expect(held.effects.filter { $0 == .showNudge }.count == 1)
   }
 
+  @Test func aBreakThatDoesNotFitBetweenTwoMeetingsWaitsForTheSecond() {
+    func firstBreak(gap: Double) -> Double {
+      var held = harness([meeting(from: 10, to: 40), meeting(from: 40 + gap, to: 60)]) {
+        $0.calendar.breakBefore = false
+        $0.timer.longBreakEvery = 1
+        $0.timer.longBreakDuration = 300
+      }
+      return held.runToBreak()
+    }
+    #expect(firstBreak(gap: 3) >= 60)
+    #expect(firstBreak(gap: 8) < 41)
+  }
+
+  @Test func aDelayedHeadsUpDoesNotRunIntoTheMeeting() {
+    var held = harness([meeting(from: 18, to: 48)]) {
+      $0.timer.longBreakEvery = 1
+      $0.timer.longBreakDuration = 300
+      $0.timer.typingDeferralCap = 600
+    }
+    let start = held.runToBreak(activity: .typing)
+    #expect(start >= 48 || start + 5 <= 18)
+  }
+
   @Test func theCountdownShowsWhenTheMeetingEnds() {
     var held = harness([meeting(from: 15, to: 60)]) { $0.calendar.breakBefore = false }
     held.run(for: 16 * 60)
@@ -126,9 +149,10 @@ struct MeetingHoldTests {
   }
 
   @Test func aHeadsUpRunningWhenTheMeetingStartsGoesAway() {
-    var held = harness([meeting(from: 19.95, to: 40)]) { $0.calendar.breakBefore = false }
+    var held = harness([])
     held.run(for: 19 * 60 + 55)
     #expect(held.phase.isNudge)
+    held.send(.context(ContextSample(meetings: [meeting(from: 19.95, to: 40)])))
     held.run(for: 5)
     #expect(held.phase.isFocus)
     #expect(held.effects.contains(.hideOverlays))
