@@ -100,6 +100,26 @@ struct BreakBannerTests {
     #expect(coordinator.isShowing(.breakBanner))
   }
 
+  private func pixelsBelowTheTitle(_ manager: StateManager) throws -> [NSColor?] {
+    let host = NSHostingView(rootView: BreakBannerView().environmentObject(manager))
+    host.frame = CGRect(origin: .zero, size: OverlayGeometry.bannerWindowSize)
+    let image = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
+    host.cacheDisplay(in: host.bounds, to: image)
+    let scale = image.pixelsHigh / Int(host.bounds.height)
+    return (46..<66).flatMap { row in (44..<270).map { image.colorAt(x: $0 * scale, y: row * scale) } }
+  }
+
+  @Test func aGuidedBannerShowsEachStepsInstruction() throws {
+    defaults.set(300.0, forKey: SettingKey.breakDuration)
+    defaults.set(0, forKey: SettingKey.longBreakEvery)
+    let manager = makeManager(difficulty: .casual)
+    manager.startBreak()
+    let first = try pixelsBelowTheTitle(manager)
+    #expect(try pixelsBelowTheTitle(manager) == first)
+    manager.nextGuideStep()
+    #expect(try pixelsBelowTheTitle(manager) != first)
+  }
+
   @Test func bannerAnnouncesTheSameAsTheBreakScreen() {
     let manager = StateManagerStub.make()
     coordinator.present(.breakBanner(manager), from: .live)

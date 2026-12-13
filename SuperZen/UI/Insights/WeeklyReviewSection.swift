@@ -33,10 +33,11 @@ struct WeeklyReviewSection: View {
           }
         }
       }
-    } else if model.canUndo {
+    } else if let title = model.appliedTitle {
       Card {
         SettingRow(
           String(localized: "Applied to your settings", comment: "Weekly review: the suggestion is now in use"),
+          subtitle: title,
           icon: "checkmark"
         ) {
           Button(String(localized: "Undo", comment: "Weekly review button: put the setting back"), action: model.undo)

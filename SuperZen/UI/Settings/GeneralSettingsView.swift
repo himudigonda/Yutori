@@ -32,7 +32,7 @@ struct GeneralSettingsView: View {
   @AppStorage(SettingKey.dataRetentionEnabled) private var dataRetentionEnabled = true
   @AppStorage(SettingKey.dataRetentionDays) private var dataRetentionDays = SettingsCatalog.dataRetentionDaysDefault
 
-  private var keepsTwoWeeks: Bool { !dataRetentionEnabled || dataRetentionDays >= WeeklyReview.historyDays }
+  private var keepsEnoughHistory: Bool { !dataRetentionEnabled || dataRetentionDays >= WeeklyReview.historyDays }
 
   private var scheduleIssues: [SettingsIssue] {
     SettingsValidation.issues(in: .standard).filter { $0.section == .general }
@@ -183,12 +183,12 @@ struct GeneralSettingsView: View {
         CardDivider()
         LabeledToggle(
           String(localized: "Weekly review", comment: "Goals settings row title"),
-          subtitle: keepsTwoWeeks
+          subtitle: keepsEnoughHistory
             ? String(
               localized: "Last week's figures and one suggestion, in Insights and the menu",
               comment: "Goals settings row subtitle for the weekly review")
             : String(
-              localized: "Needs at least 14 days of history. Change it in Advanced.",
+              localized: "Comparing weeks needs at least 21 days of history. Change it in Advanced.",
               comment: "Goals settings row subtitle when history is kept too briefly for the weekly review"),
           isOn: $weeklyReviewEnabled)
       }

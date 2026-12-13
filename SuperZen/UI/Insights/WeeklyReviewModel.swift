@@ -9,11 +9,12 @@ final class WeeklyReviewModel: ObservableObject {
     static let week = "week"
     static let before = "before"
     static let after = "after"
+    static let title = "title"
   }
 
   @Published private(set) var review: WeeklyReview?
   @Published private(set) var isAnswered = false
-  @Published private(set) var canUndo = false
+  @Published private(set) var appliedTitle: String?
   @Published private(set) var isSeen = true
 
   private let defaults: UserDefaults
@@ -30,6 +31,7 @@ final class WeeklyReviewModel: ObservableObject {
     calculator = InsightsCalculator(calendar: calendar)
   }
 
+  var canUndo: Bool { appliedTitle != nil }
   var suggestion: ReviewSuggestion? { isAnswered ? nil : review?.suggestion }
 
   func refreshNotice(in context: ModelContext) {
@@ -60,7 +62,10 @@ final class WeeklyReviewModel: ObservableObject {
     let before = changes.keys.reduce(into: [String: Any]()) { $0[$1] = defaults.object(forKey: $1) }
     for (key, value) in changes { defaults.set(value, forKey: key) }
     defaults.set(
-      [UndoField.week: review.weekID, UndoField.before: before, UndoField.after: changes],
+      [
+        UndoField.week: review.weekID, UndoField.title: suggestion.title, UndoField.before: before,
+        UndoField.after: changes,
+      ],
       forKey: SettingKey.reviewUndo)
     store(SettingKey.reviewAnsweredWeek)
   }
@@ -99,16 +104,15 @@ final class WeeklyReviewModel: ObservableObject {
     let week = review?.weekID
     isAnswered = week != nil && defaults.string(forKey: SettingKey.reviewAnsweredWeek) == week
     isSeen = week == nil || defaults.string(forKey: SettingKey.reviewSeenWeek) == week
-    canUndo = isAnswered && isStillApplied(in: week)
+    appliedTitle = isAnswered ? titleStillApplied(in: week) : nil
   }
 
-  private func isStillApplied(in week: String?) -> Bool {
+  private func titleStillApplied(in week: String?) -> String? {
     guard let record = defaults.dictionary(forKey: SettingKey.reviewUndo), record[UndoField.week] as? String == week,
-      let after = record[UndoField.after] as? [String: Any], !after.isEmpty
-    else { return false }
-    return after.allSatisfy { key, value in
-      (defaults.object(forKey: key) as? NSObject)?.isEqual(value) ?? false
-    }
+      let title = record[UndoField.title] as? String, let after = record[UndoField.after] as? [String: Any],
+      after.allSatisfy({ key, value in (defaults.object(forKey: key) as? NSObject)?.isEqual(value) ?? false })
+    else { return nil }
+    return title
   }
 }
 
@@ -155,10 +159,12 @@ extension ReviewSuggestion {
 
   func reason(for figures: WeekFigures) -> String {
     switch self {
-    case .plannedBreak(_, _, _, let rate):
+    case .plannedBreak(_, let weekdays, let duration, let rate):
+      let days = WeekdayOrder.summary(weekdays, calendar: .current)
       return String(
-        localized: "You skipped \(Self.percent(rate)) of breaks around then. A set time is easier to keep.",
-        comment: "Weekly review suggestion reason, argument is a percentage")
+        localized:
+          "You skipped \(Self.percent(rate)) of breaks around then. Adds a \(DurationFormat.compact(duration)) break: \(days).",
+        comment: "Weekly review suggestion reason: a percentage, a duration such as 5m, then weekdays such as Mon, Tue")
     case .balancedSkipping(let rate):
       return String(
         localized: "You skipped \(Self.percent(rate)) of your breaks. Balanced asks you to wait a moment first.",

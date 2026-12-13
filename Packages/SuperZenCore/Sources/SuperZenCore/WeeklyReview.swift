@@ -54,7 +54,7 @@ public struct ReviewChoices: Equatable, Sendable {
 public struct WeeklyReview: Equatable, Sendable {
   public static let minimumActiveDays = 3
   public static let minimumBreaks = 10
-  public static let historyDays = 14
+  public static let historyDays = 21
 
   public var weekID: String
   public var week: DateInterval

@@ -16,6 +16,6 @@
 		</dict>
 	</array>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>SuperZen reads when your meetings start and end, so breaks never land in the middle of one. Nothing leaves your Mac.</string>
+	<string>SuperZen reads your events to see when you are in a meeting, so breaks never land in the middle of one. Nothing leaves your Mac.</string>
 </dict>
 </plist>

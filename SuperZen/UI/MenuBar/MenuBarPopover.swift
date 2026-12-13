@@ -22,7 +22,10 @@ struct MenuBarPopover: View {
       ZenDivider()
       footer
     }
-    .onAppear { weeklyReview.refreshNotice(in: SuperZenApp.sharedModelContainer.mainContext) }
+    .onAppear { refreshWeeklyReview() }
+    .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+      refreshWeeklyReview()
+    }
     .padding(ZenSpacing.lg)
     .frame(width: 340)
     .background(ZenColor.surfaceContainerLow, ignoresSafeAreaEdges: .all)
@@ -51,6 +54,10 @@ struct MenuBarPopover: View {
       dismiss()
       MainWindow.open(openWindow)
     }
+  }
+
+  private func refreshWeeklyReview() {
+    weeklyReview.refreshNotice(in: SuperZenApp.sharedModelContainer.mainContext)
   }
 
   private var setupPrompt: some View {

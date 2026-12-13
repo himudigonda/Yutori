@@ -89,6 +89,10 @@ public struct DiagnosticsReport: Equatable, Sendable {
   public var settingsJSON: String {
     var sanitized = settings
     sanitized.deferral.apps = []
+    sanitized.calendar.excludedCalendars = []
+    sanitized.customReminders = sanitized.customReminders.map {
+      CustomReminder(id: "", text: "", symbol: $0.symbol, isEnabled: $0.isEnabled, timing: $0.timing)
+    }
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
     guard

@@ -152,7 +152,7 @@ struct BreakOverlayLabelTests {
     manager.tick()
     #expect(manager.canSkip)
     let copy = manager.breakOverlayCopy
-    #expect(copy.statusMessage == "You're on a call. You can skip this break.")
+    #expect(copy.statusMessage == "You're on a call or in a meeting. You can skip this break.")
     #expect(copy.skipTitle == "Skip break")
     #expect(copy.skipAccessibilityLabel == "Skip break")
   }

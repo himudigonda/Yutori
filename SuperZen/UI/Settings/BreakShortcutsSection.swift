@@ -46,6 +46,9 @@ struct BreakShortcutsSection: View {
       }
     }
     .task { await shortcuts.loadNames() }
+    .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+      Task { await shortcuts.loadNames() }
+    }
   }
 
   private func row(_ title: String, selection: Binding<String>) -> some View {

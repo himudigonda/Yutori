@@ -9,9 +9,12 @@ enum SettingsBackup {
   static let currentVersion = 1
   static let maximumBytes = 1_000_000
   private static let appName = "SuperZen"
+  private static let machineKeys = [
+    SettingKey.customImagePath, SettingKey.breakShortcutStart, SettingKey.breakShortcutEnd,
+  ]
 
   static var keys: [String] {
-    let excluded = SettingsSections.exemptKeys.union([SettingKey.customImagePath])
+    let excluded = SettingsSections.exemptKeys.union(machineKeys)
     return SettingKey.allKeys.filter { !excluded.contains($0) }.sorted()
   }
 

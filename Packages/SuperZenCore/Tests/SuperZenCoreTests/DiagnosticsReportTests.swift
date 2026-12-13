@@ -62,6 +62,17 @@ private func report(
     #expect(!value.settingsJSON.contains("us.zoom.xos"))
   }
 
+  @Test func remindersAndCalendarsAreLeftOutOfTheReport() {
+    var settings = Settings()
+    settings.customReminders = [
+      CustomReminder(id: "r-1", text: "Take insulin", symbol: "pills.fill", timing: .every(seconds: 1800))
+    ]
+    settings.calendar.excludedCalendars = ["calendar-id-9"]
+    let text = report(settings: settings).text
+    for secret in ["insulin", "r-1", "calendar-id-9"] { #expect(!text.contains(secret)) }
+    #expect(text.contains("\"seconds\":1800"))
+  }
+
   @Test func settingsAreEncodedWithTheTimerValues() {
     var settings = Settings()
     settings.timer.workDuration = 1500

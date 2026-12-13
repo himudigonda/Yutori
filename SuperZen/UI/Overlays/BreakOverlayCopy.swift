@@ -60,8 +60,8 @@ struct BreakOverlayCopy: Equatable {
   var statusMessage: String {
     if difficulty == .hardcore && canSkip {
       return String(
-        localized: "You're on a call. You can skip this break.",
-        comment: "Break screen status message in hardcore mode while a call lets the break be skipped")
+        localized: "You're on a call or in a meeting. You can skip this break.",
+        comment: "Break screen status message in hardcore mode while a call or meeting lets the break be skipped")
     }
     if difficulty == .hardcore {
       return String(

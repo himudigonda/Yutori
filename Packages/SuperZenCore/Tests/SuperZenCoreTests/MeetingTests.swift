@@ -97,6 +97,13 @@ struct MeetingFilterTests {
 }
 
 struct MeetingHoldTests {
+  @Test func aMeetingThatEndsBeforeTheBreakChangesNothing() {
+    var free = harness([])
+    var busy = harness([meeting(from: 8, to: 12)])
+    #expect(busy.remaining == free.remaining)
+    #expect(busy.runToBreak() == free.runToBreak())
+  }
+
   @Test func aBreakWaitsForTheMeetingEvenPastTheWaitCap() {
     var held = harness([meeting(from: 15, to: 60)]) { $0.calendar.breakBefore = false }
     let start = held.runToBreak()

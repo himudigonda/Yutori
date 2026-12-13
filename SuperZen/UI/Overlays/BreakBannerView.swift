@@ -9,20 +9,21 @@ struct BreakBannerView: View {
     let copy = stateManager.breakOverlayCopy
     HStack(spacing: ZenSpacing.md) {
       VStack(alignment: .leading, spacing: ZenSpacing.xxs) {
-        if let kind = stateManager.menuBar.currentBreakKind {
-          Text(stateManager.guide?.step.title ?? kind.title)
-            .font(ZenFont.labelMedium)
-            .foregroundStyle(ZenColor.onSurfaceVariant)
-            .lineLimit(1)
+        if let step = stateManager.guide?.step {
+          HStack(spacing: ZenSpacing.sm) {
+            label(step.title)
+            Spacer(minLength: 0)
+            clock(ZenFont.titleSmall)
+          }
+          Text(step.text)
+            .font(ZenFont.bodySmall)
+            .foregroundStyle(ZenColor.onSurface)
+            .lineLimit(2, reservesSpace: true)
+            .minimumScaleFactor(0.7)
+        } else {
+          if let kind = stateManager.menuBar.currentBreakKind { label(kind.title) }
+          clock(ZenFont.ringTimer)
         }
-
-        Text(DurationFormat.clock(stateManager.timeRemaining))
-          .font(ZenFont.ringTimer)
-          .foregroundStyle(ZenColor.onSurface)
-          .lineLimit(1)
-          .contentTransition(.numericText(countsDown: true))
-          .accessibilityLabel(
-            "\(SpokenTimeFormatter.spokenTime(stateManager.timeRemaining)) of break remaining")
 
         ZenLinearProgress(
           value: breakProgress, tint: .primary, track: .surfaceContainerHighest,
@@ -60,6 +61,25 @@ struct BreakBannerView: View {
     .accessibilityElement(children: .contain)
     .zenThemed()
     .environment(\.colorScheme, .dark)
+  }
+
+  private func label(_ title: String) -> some View {
+    Text(title)
+      .font(ZenFont.labelMedium)
+      .foregroundStyle(ZenColor.onSurfaceVariant)
+      .lineLimit(1)
+      .minimumScaleFactor(0.8)
+  }
+
+  private func clock(_ font: Font) -> some View {
+    Text(DurationFormat.clock(stateManager.timeRemaining))
+      .font(font)
+      .monospacedDigit()
+      .foregroundStyle(ZenColor.onSurface)
+      .lineLimit(1)
+      .contentTransition(.numericText(countsDown: true))
+      .accessibilityLabel(
+        "\(SpokenTimeFormatter.spokenTime(stateManager.timeRemaining)) of break remaining")
   }
 
   private var breakProgress: Double {

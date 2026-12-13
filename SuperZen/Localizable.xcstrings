@@ -15066,36 +15066,6 @@
         }
       }
     },
-    "You're on a call. You can skip this break.": {
-      "comment": "Break screen: status during a Hardcore break when a call starts",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're on a call. You can skip this break."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estás en una llamada. Puedes omitir este descanso."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous êtes en appel. Vous pouvez ignorer cette pause."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du bist in einem Anruf. Du kannst diese Pause überspringen."
-          }
-        }
-      }
-    },
     "Show break tips": {
       "comment": "Appearance settings row title",
       "extractionState": "manual",
@@ -16626,36 +16596,6 @@
         }
       }
     },
-    "No skips, except a call or emergency exit": {
-      "comment": "Break skip difficulty subtitle: hardcore",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No skips, except a call or emergency exit"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin saltos, salvo llamada o salida de emergencia"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun saut, sauf appel ou sortie d’urgence"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Überspringen, außer Anruf oder Notausstieg"
-          }
-        }
-      }
-    },
     "No skips, except by a 10 second emergency exit.": {
       "comment": "Onboarding difficulty blurb when breaks do not wait for calls",
       "extractionState": "manual",
@@ -16712,36 +16652,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kein Überspringen, außer Notausstieg"
-          }
-        }
-      }
-    },
-    "No skips, except during a call or by a 10 second emergency exit.": {
-      "comment": "Onboarding difficulty blurb",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No skips, except during a call or by a 10 second emergency exit."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin saltos, salvo durante una llamada o con una salida de emergencia de 10 segundos."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun saut, sauf pendant un appel ou par une sortie d’urgence de 10 secondes."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Überspringen, außer während eines Anrufs oder per Notausstieg nach 10 Sekunden."
           }
         }
       }
@@ -22483,36 +22393,6 @@
         }
       }
     },
-    "You skipped %@ of breaks around then. A set time is easier to keep.": {
-      "comment": "Weekly review suggestion reason, argument is a percentage",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You skipped %@ of breaks around then. A set time is easier to keep."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saltaste el %@ de las pausas a esa hora. Una hora fija es más fácil de respetar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous avez sauté %@ des pauses à cette heure-là. Une heure fixe est plus facile à tenir."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Du hast um diese Zeit %@ der Pausen übersprungen. Eine feste Zeit lässt sich leichter einhalten."
-          }
-        }
-      }
-    },
     "You skipped %@ of your breaks. Balanced asks you to wait a moment first.": {
       "comment": "Weekly review suggestion reason, argument is a percentage",
       "extractionState": "manual",
@@ -23071,32 +22951,152 @@
         }
       }
     },
-    "Needs at least 14 days of history. Change it in Advanced.": {
+    "You're on a call or in a meeting. You can skip this break.": {
+      "comment": "Break screen status message in hardcore mode while a call or meeting lets the break be skipped",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're on a call or in a meeting. You can skip this break."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás en una llamada o reunión. Puedes omitir este descanso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous êtes en appel ou en réunion. Vous pouvez ignorer cette pause."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du bist in einem Anruf oder Meeting. Du kannst diese Pause überspringen."
+          }
+        }
+      }
+    },
+    "No skips, except a call, a meeting or emergency exit": {
+      "comment": "Break skip difficulty subtitle: hardcore",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except a call, a meeting or emergency exit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo llamada, reunión o salida de emergencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf appel, réunion ou sortie d'urgence"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer Anruf, Meeting oder Notausstieg"
+          }
+        }
+      }
+    },
+    "No skips, except during a call or meeting, or by a 10 second emergency exit.": {
+      "comment": "Onboarding difficulty blurb",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except during a call or meeting, or by a 10 second emergency exit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo durante una llamada o reunión, o con una salida de emergencia de 10 segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf pendant un appel ou une réunion, ou par une sortie d'urgence de 10 secondes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer während eines Anrufs oder Meetings oder per Notausstieg nach 10 Sekunden."
+          }
+        }
+      }
+    },
+    "Comparing weeks needs at least 21 days of history. Change it in Advanced.": {
       "comment": "Goals settings row subtitle when history is kept too briefly for the weekly review",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Needs at least 14 days of history. Change it in Advanced."
+            "value": "Comparing weeks needs at least 21 days of history. Change it in Advanced."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Necesita al menos 14 días de historial. Cámbialo en Avanzado."
+            "value": "Para comparar semanas hacen falta al menos 21 días de historial. Cámbialo en Avanzado."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nécessite au moins 14 jours d'historique. Modifiez cela dans Avancé."
+            "value": "Comparer les semaines nécessite au moins 21 jours d'historique. Modifiez cela dans Avancé."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Braucht mindestens 14 Tage Verlauf. Ändere das unter Erweitert."
+            "value": "Für den Wochenvergleich sind mindestens 21 Tage Verlauf nötig. Ändere das unter Erweitert."
+          }
+        }
+      }
+    },
+    "You skipped %@ of breaks around then. Adds a %@ break: %@.": {
+      "comment": "Weekly review suggestion reason: a percentage, a duration such as 5m, then weekdays such as Mon, Tue",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You skipped %@ of breaks around then. Adds a %@ break: %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltaste el %@ de las pausas a esa hora. Añade una pausa de %@: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez sauté %@ des pauses à cette heure-là. Ajoute une pause de %@ : %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast um diese Zeit %@ der Pausen übersprungen. Fügt eine Pause von %@ hinzu: %@."
           }
         }
       }

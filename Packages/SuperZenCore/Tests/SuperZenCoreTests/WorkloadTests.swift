@@ -66,6 +66,14 @@ struct WorkloadTests {
     #expect(postponed.state.owedBreak == nil)
   }
 
+  @Test func aBreakOwedAfterAnEarlyReturnIsNotBlamedOnTyping() {
+    var harness = heavy()
+    harness.state.owedBreak = OwedBreak(kind: .short, duration: 10)
+    let menu = MenuBarSnapshot(state: harness.state, at: harness.now)
+    #expect(menu.nextBreakKind == .short)
+    #expect(!menu.isLongForWorkload)
+  }
+
   @Test func onlyALongRestAwayClearsTheCount() {
     var brief = heavy()
     brief.runIdle(for: 150)

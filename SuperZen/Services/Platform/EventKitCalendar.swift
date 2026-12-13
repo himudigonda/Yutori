@@ -22,19 +22,26 @@ nonisolated protocol CalendarReading: Sendable {
 
 actor EventKitCalendar: CalendarReading {
   private let store = EKEventStore()
+  private var wasGranted = EKEventStore.authorizationStatus(for: .event) == .fullAccess
 
   func access() -> CalendarAccess {
     switch EKEventStore.authorizationStatus(for: .event) {
-    case .fullAccess: return .granted
-    case .notDetermined: return .notAsked
-    default: return .denied
+    case .fullAccess:
+      if !wasGranted { store.reset() }
+      wasGranted = true
+      return .granted
+    case .notDetermined:
+      wasGranted = false
+      return .notAsked
+    default:
+      wasGranted = false
+      return .denied
     }
   }
 
   func requestAccess() async -> Bool {
     guard (try? await store.requestFullAccessToEvents()) == true else { return false }
-    store.reset()
-    return true
+    return access() == .granted
   }
 
   func calendars() -> [CalendarChoice] {

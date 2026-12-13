@@ -146,12 +146,12 @@ struct BreakShortcutsTests {
     #expect(runner.calls == ["Start", "End"])
   }
 
-  @Test func theListIsCleanedAndSorted() {
+  @Test func theListIsCleanedAndSorted() throws {
     #expect(
       SystemShortcuts.names(fromList: "Zed\n\n alpha \nZed\nBeta 10\nBeta 2\n") == [
         "alpha", "Beta 2", "Beta 10", "Zed",
       ])
-    #expect(SystemShortcuts.runArguments("--help") == ["run", "--", "--help"])
+    #expect(try SystemShortcuts.runArguments("--help") == ["run", "--", "--help"])
   }
 
   @Test func theToolReportsSuccessFailureAndTimeouts() async throws {
@@ -162,6 +162,28 @@ struct BreakShortcutsTests {
     await #expect(throws: ShortcutFailure(status: 1)) { try await tool("/usr/bin/false").run("x") }
     #expect(try await tool("/bin/echo").names() == ["list"])
     await #expect(throws: (any Error).self) { try await tool("/nonexistent").run("x") }
+  }
+
+  @Test func aNameMacOSCannotPassOnFailsInsteadOfCrashing() async {
+    let shortcuts = SystemShortcuts(tool: URL(fileURLWithPath: "/usr/bin/true"))
+    await #expect(throws: ShortcutNameError.self) { try await shortcuts.run("a\u{0}b") }
+    shortcuts.launch("a\u{0}b")
+  }
+
+  @Test func aToolThatIgnoresTheStopRequestIsForcedToQuit() async throws {
+    let script = FileManager.default.temporaryDirectory.appendingPathComponent("stubborn-\(UUID().uuidString)")
+    try "#!/bin/sh\ntrap '' TERM\nwhile :; do :; done\n".write(to: script, atomically: true, encoding: .utf8)
+    try FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
+    defer { try? FileManager.default.removeItem(at: script) }
+    let began = Date()
+    await #expect(throws: ShortcutFailure.self) { try await SystemShortcuts(tool: script, timeLimit: 0.5).run("x") }
+    #expect(Date().timeIntervalSince(began) < 15)
+  }
+
+  @Test func aBackupNeverChoosesWhichShortcutsRun() throws {
+    let file = #"{"app":"SuperZen","version":1,"settings":{"breakShortcutStart":"Wipe","breakShortcutLongOnly":true}}"#
+    #expect(try SettingsBackup.restore(Data(file.utf8), into: defaults) == 1)
+    #expect(defaults.string(forKey: SettingKey.breakShortcutStart) == "Start")
   }
 
   @Test func aHangingToolIsStoppedAtTheLimitAndOnCancel() async throws {

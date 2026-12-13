@@ -10,18 +10,22 @@ nonisolated struct ShortcutFailure: Error, Equatable {
   let status: Int32
 }
 
+nonisolated struct ShortcutNameError: Error {}
+
 nonisolated struct SystemShortcuts: ShortcutRunning {
   static let timeLimit: TimeInterval = 300
+  static let forceQuitDelay: TimeInterval = 3
 
   var tool = URL(fileURLWithPath: "/usr/bin/shortcuts")
   var timeLimit = SystemShortcuts.timeLimit
 
   func run(_ name: String) async throws {
-    _ = try await execute(Self.runArguments(name), capturesOutput: false)
+    _ = try await execute(try Self.runArguments(name), capturesOutput: false)
   }
 
   func launch(_ name: String) {
-    try? makeProcess(Self.runArguments(name)).run()
+    guard let arguments = try? Self.runArguments(name) else { return }
+    try? makeProcess(arguments).run()
   }
 
   func names() async throws -> [String] {
@@ -29,8 +33,9 @@ nonisolated struct SystemShortcuts: ShortcutRunning {
     return Self.names(fromList: String(bytes: output, encoding: .utf8) ?? "")
   }
 
-  static func runArguments(_ name: String) -> [String] {
-    ["run", "--", name]
+  static func runArguments(_ name: String) throws -> [String] {
+    guard name.rangeOfCharacter(from: .controlCharacters) == nil else { throw ShortcutNameError() }
+    return ["run", "--", name]
   }
 
   static func names(fromList text: String) -> [String] {
@@ -91,6 +96,13 @@ private nonisolated final class RunningCommand: @unchecked Sendable {
     lock.withLock {
       isStopped = true
       if process.isRunning { process.terminate() }
+    }
+    DispatchQueue.global(qos: .utility).asyncAfter(deadline: .now() + SystemShortcuts.forceQuitDelay) { self.kill() }
+  }
+
+  private func kill() {
+    lock.withLock {
+      if process.isRunning { Darwin.kill(process.processIdentifier, SIGKILL) }
     }
   }
 }
