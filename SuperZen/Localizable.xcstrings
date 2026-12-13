@@ -16685,6 +16685,66 @@
         }
       }
     },
+    "No skips, except by a 10 second emergency exit.": {
+      "comment": "Onboarding difficulty blurb when breaks do not wait for calls",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except by a 10 second emergency exit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo con una salida de emergencia de 10 segundos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf par une sortie d’urgence de 10 secondes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer durch einen 10-sekündigen Notausstieg."
+          }
+        }
+      }
+    },
+    "No skips, except by emergency exit": {
+      "comment": "Break skip difficulty subtitle: hardcore when breaks do not wait for calls",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No skips, except by emergency exit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin saltos, salvo salida de emergencia"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun saut, sauf sortie d’urgence"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Überspringen, außer Notausstieg"
+          }
+        }
+      }
+    },
     "No skips, except during a call or by a 10 second emergency exit.": {
       "comment": "Onboarding difficulty blurb",
       "extractionState": "manual",

@@ -132,7 +132,7 @@ final class StateManager: ObservableObject {
   }
 
   private func saveSessionIfNeeded() {
-    if let lastSave, lastSave.phase == session.phase,
+    if let lastSave, lastSave.covers(session.phase),
       abs(clock.now.timeIntervalSince(lastSave.savedAt)) < Self.saveInterval
     {
       return

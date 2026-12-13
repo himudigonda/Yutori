@@ -23,6 +23,12 @@
 * Global shortcuts work at once when an installed copy takes over from one running from the DMG.
 * An affirmation is the same on every display, and VoiceOver no longer reads tooltip buttons twice.
 * The alert position previews in Appearance show the position they name.
+* A skip link that opens the app closes the restored break instead of leaving it on screen.
+* On an overnight schedule the forecast counts only the working hours that fall on the current day.
+* Today in the menu bar keeps up while the menu stays open.
+* Hardcore mentions the call exception only when breaks wait for calls.
+* Relaunching no longer resets the typing cap or counts the time the app was closed as rest.
+* Loading a settings file skips values the app cannot use.
 
 ## [0.1.1] - 2026-12-10
 

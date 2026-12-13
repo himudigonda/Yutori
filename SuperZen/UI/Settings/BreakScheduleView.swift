@@ -16,6 +16,8 @@ struct SuperZenBreakScheduleView: View {
   @AppStorage(SettingKey.typingDeferralCap) private var typingDeferralCap: Double = SettingsCatalog
     .typingDeferralCapDefault
   @AppStorage(SettingKey.snoozeDuration) private var snoozeDuration: Double = SettingsCatalog.defaultSnoozeDuration
+  @AppStorage(SettingKey.deferralDuringCalls) private var waitsDuringCalls = DeferralSettings().duringCalls
+  @AppStorage(SettingKey.deferralCap) private var deferralCap: Double = DeferralSettings().cap
   @AppStorage(SettingKey.maxPostpones) private var maxPostpones = SettingsCatalog.maxPostponesDefault
 
   private var issues: [SettingsIssue] {
@@ -185,8 +187,12 @@ struct SuperZenBreakScheduleView: View {
       return String(
         localized: "Wait, then skip", comment: "Break skip difficulty subtitle: balanced")
     case .hardcore:
-      return String(
-        localized: "No skips, except a call or emergency exit", comment: "Break skip difficulty subtitle: hardcore")
+      return waitsDuringCalls && deferralCap > 0
+        ? String(
+          localized: "No skips, except a call or emergency exit", comment: "Break skip difficulty subtitle: hardcore")
+        : String(
+          localized: "No skips, except by emergency exit",
+          comment: "Break skip difficulty subtitle: hardcore when breaks do not wait for calls")
     }
   }
 

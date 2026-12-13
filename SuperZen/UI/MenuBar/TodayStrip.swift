@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import SuperZenCore
 import SwiftData
@@ -7,13 +8,16 @@ import SwiftUI
 final class TodayStripModel: ObservableObject {
   @Published private(set) var summary: TodaySummary?
 
+  weak var host: NSView?
   private let context: @MainActor () -> ModelContext
   private let defaults: UserDefaults
   private let calendar: Calendar
   private let notificationCenter: NotificationCenter
   private let clock: @MainActor () -> Date
   private let liveActivity: @MainActor () -> ActivityInterval?
+  private let refreshInterval: TimeInterval
   private var subscription: AnyCancellable?
+  private var refreshTimer: AnyCancellable?
   private var loadTask: Task<Void, Never>?
 
   init(
@@ -22,7 +26,8 @@ final class TodayStripModel: ObservableObject {
     calendar: Calendar = .current,
     notificationCenter: NotificationCenter = .default,
     clock: @escaping @MainActor () -> Date = { Date() },
-    liveActivity: @escaping @MainActor () -> ActivityInterval? = { TelemetryService.shared.openActivity }
+    liveActivity: @escaping @MainActor () -> ActivityInterval? = { TelemetryService.shared.openActivity },
+    refreshInterval: TimeInterval = 15
   ) {
     self.context = context
     self.defaults = defaults
@@ -30,6 +35,7 @@ final class TodayStripModel: ObservableObject {
     self.notificationCenter = notificationCenter
     self.clock = clock
     self.liveActivity = liveActivity
+    self.refreshInterval = refreshInterval
   }
 
   var isObserving: Bool { subscription != nil }
@@ -40,14 +46,24 @@ final class TodayStripModel: ObservableObject {
         .sink { [weak self] _ in
           MainActor.assumeIsolated { self?.refresh() }
         }
+      refreshTimer = Timer.publish(every: refreshInterval, on: .main, in: .common).autoconnect()
+        .sink { [weak self] _ in
+          MainActor.assumeIsolated { self?.refreshIfOnScreen() }
+        }
     }
     refresh()
   }
 
   func deactivate() {
     subscription = nil
+    refreshTimer = nil
     loadTask?.cancel()
     loadTask = nil
+  }
+
+  private func refreshIfOnScreen() {
+    guard host?.window?.isVisible == true else { return }
+    refresh()
   }
 
   func refresh() {
@@ -84,9 +100,22 @@ struct TodayStrip: View {
 
   var body: some View {
     TodayStripContent(summary: model.summary)
+      .background(TodayStripHost(model: model))
       .onAppear { model.activate() }
       .onDisappear { model.deactivate() }
   }
+}
+
+private struct TodayStripHost: NSViewRepresentable {
+  let model: TodayStripModel
+
+  func makeNSView(context: Context) -> NSView {
+    let view = NSView()
+    model.host = view
+    return view
+  }
+
+  func updateNSView(_ view: NSView, context: Context) {}
 }
 
 struct TodayStripContent: View {

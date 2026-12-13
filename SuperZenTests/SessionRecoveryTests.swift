@@ -84,6 +84,19 @@ struct SessionRecoveryTests {
     #expect(launch().session.isPaused)
   }
 
+  @Test func holdingABreakForTypingDoesNotSaveEverySecond() {
+    defaults.set(60, forKey: SettingKey.workDuration)
+    defaults.set(300, forKey: SettingKey.typingDeferralCap)
+    let manager = launch()
+    advance(manager, by: 55)
+    #expect(manager.status == .nudge)
+    activity.current = .typing
+    let before = store.saves
+    advance(manager, by: 60)
+    #expect(manager.status == .nudge)
+    #expect(store.saves - before <= 3)
+  }
+
   @Test func nothingIsSavedOrRestoredBeforeSetupIsDone() {
     defaults.set(false, forKey: SettingKey.hasCompletedOnboarding)
     let manager = launch()

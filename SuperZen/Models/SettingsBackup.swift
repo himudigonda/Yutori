@@ -31,7 +31,9 @@ enum SettingsBackup {
     guard version <= currentVersion else { throw Failure.newerVersion }
 
     let accepted = keys.compactMap { key -> (String, Any)? in
-      guard let value = settings[key], hasSameType(value, as: defaults.object(forKey: key)) else { return nil }
+      guard let value = settings[key], hasSameType(value, as: defaults.object(forKey: key)),
+        SettingLimits.allow(value, for: key)
+      else { return nil }
       return (key, value)
     }
     guard !accepted.isEmpty else { throw Failure.notABackup }

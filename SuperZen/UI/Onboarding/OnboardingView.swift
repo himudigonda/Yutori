@@ -13,6 +13,8 @@ struct OnboardingView: View {
   @AppStorage(SettingKey.focusScheduleStartMinute) private var scheduleStart = SettingsCatalog.defaultWorkdayStartMinute
   @AppStorage(SettingKey.focusScheduleEndMinute) private var scheduleEnd = SettingsCatalog.defaultWorkdayEndMinute
   @AppStorage(SettingKey.focusScheduleWeekdays) private var scheduleWeekdays = SettingsCatalog.defaultWeekdaysCSV
+  @AppStorage(SettingKey.deferralDuringCalls) private var waitsDuringCalls = DeferralSettings().duringCalls
+  @AppStorage(SettingKey.deferralCap) private var deferralCap: Double = DeferralSettings().cap
   @AppStorage(SettingKey.onboardingStep) private var savedStep = 0
   @AppStorage(SettingKey.launchAtLogin) private var launchAtLogin = false
 
@@ -376,9 +378,13 @@ struct OnboardingView: View {
       return String(
         localized: "A short wait before you can skip. The recommended balance.", comment: "Onboarding difficulty blurb")
     case .hardcore:
-      return String(
-        localized: "No skips, except during a call or by a 10 second emergency exit.",
-        comment: "Onboarding difficulty blurb")
+      return waitsDuringCalls && deferralCap > 0
+        ? String(
+          localized: "No skips, except during a call or by a 10 second emergency exit.",
+          comment: "Onboarding difficulty blurb")
+        : String(
+          localized: "No skips, except by a 10 second emergency exit.",
+          comment: "Onboarding difficulty blurb when breaks do not wait for calls")
     }
   }
 

@@ -54,6 +54,29 @@ import Testing
     #expect(defaults.string(forKey: SettingKey.difficulty) == BreakDifficulty.balanced.rawValue)
   }
 
+  @Test func valuesTheAppCannotUseAreSkipped() throws {
+    let defaults = makeDefaults("backup-limits")
+    let file = #"""
+      {"app":"SuperZen","version":1,"settings":{"workDuration":-5,"breakDuration":1e12,"masterVolume":40,
+      "dataRetentionDays":0,"dailyFocusGoalMinutes":0,"quietHoursStartMinute":9000,"difficulty":"Brutal",
+      "uiAccentPalette":"Plaid","longBreakEvery":3}}
+      """#
+    #expect(try SettingsBackup.restore(Data(file.utf8), into: defaults) == 1)
+    #expect(defaults.integer(forKey: SettingKey.longBreakEvery) == 3)
+    #expect(defaults.double(forKey: SettingKey.workDuration) == SettingsCatalog.workDurationDefault)
+    #expect(defaults.string(forKey: SettingKey.uiAccentPalette) == SettingsCatalog.accentPaletteDefault)
+  }
+
+  @Test func everyNumberAndChoiceInABackupHasALimitThatAllowsItsDefault() throws {
+    let defaults = makeDefaults("backup-coverage")
+    for key in SettingsBackup.keys {
+      let value = try #require(defaults.object(forKey: key))
+      #expect(SettingLimits.allow(value, for: key), "\(key)")
+      guard let number = value as? NSNumber, CFGetTypeID(number) != CFBooleanGetTypeID() else { continue }
+      #expect(SettingLimits.ranges[key] != nil, "\(key)")
+    }
+  }
+
   @Test func personalTextIsTrimmedCappedAndNeverRepeated() {
     #expect(PersonalText.line("  two\n words ") == "two words")
     #expect(PersonalText.line(String(repeating: "a", count: 500)).count == PersonalText.lineLimit)
