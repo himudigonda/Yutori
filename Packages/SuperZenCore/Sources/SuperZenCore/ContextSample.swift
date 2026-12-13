@@ -4,13 +4,16 @@ public struct ContextSample: Equatable, Sendable {
   public var frontmostBundleID: String?
   public var isCallInProgress: Bool
   public var isFullscreenAppFrontmost: Bool
+  public var meetings: [Meeting]
 
   public init(
-    frontmostBundleID: String? = nil, isCallInProgress: Bool = false, isFullscreenAppFrontmost: Bool = false
+    frontmostBundleID: String? = nil, isCallInProgress: Bool = false, isFullscreenAppFrontmost: Bool = false,
+    meetings: [Meeting] = []
   ) {
     self.frontmostBundleID = frontmostBundleID
     self.isCallInProgress = isCallInProgress
     self.isFullscreenAppFrontmost = isFullscreenAppFrontmost
+    self.meetings = meetings
   }
 
   public static let unknown = ContextSample()

@@ -7,6 +7,7 @@ enum SettingsSections {
     SettingKey.wellnessCadenceVersion,
     SettingKey.automaticUpdateChecks,
     SettingKey.onboardingStep,
+    SettingKey.calendarOfferDismissed,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -33,6 +34,8 @@ enum SettingsSections {
         SettingKey.deferralApps, SettingKey.deferralCap, SettingKey.deferralDuringCalls,
         SettingKey.deferralDuringFullscreen,
         SettingKey.guidedBreaksEnabled, SettingKey.guidedBreakStyle, SettingKey.guidedBreaksSeatedOnly,
+        SettingKey.calendarEnabled, SettingKey.calendarHoldBreaks, SettingKey.calendarBreakBefore,
+        SettingKey.calendarEveryBusyEvent, SettingKey.calendarExcluded,
       ]
     case .wellnessReminders:
       return [

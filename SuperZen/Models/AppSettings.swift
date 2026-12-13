@@ -87,6 +87,12 @@ enum SettingKey {
   static let guidedBreakStyle = LegacyKey.guidedBreakStyle.rawValue
   static let guidedBreaksSeatedOnly = LegacyKey.guidedBreaksSeatedOnly.rawValue
   static let soundGuideStep = "soundGuideStep"
+  static let calendarEnabled = LegacyKey.calendarEnabled.rawValue
+  static let calendarHoldBreaks = LegacyKey.calendarHoldBreaks.rawValue
+  static let calendarBreakBefore = LegacyKey.calendarBreakBefore.rawValue
+  static let calendarEveryBusyEvent = LegacyKey.calendarEveryBusyEvent.rawValue
+  static let calendarExcluded = LegacyKey.calendarExcluded.rawValue
+  static let calendarOfferDismissed = "calendarOfferDismissed"
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
   static let automaticUpdateChecks = "automaticUpdateChecks"
@@ -118,6 +124,8 @@ enum SettingKey {
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
     automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
     guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
+    calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
+    calendarOfferDismissed,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -204,6 +212,12 @@ enum SettingKey {
       guidedBreakStyle: GuideSettings().style.rawValue,
       guidedBreaksSeatedOnly: GuideSettings().seatedOnly,
       soundGuideStep: SettingsCatalog.soundGuideStepDefault,
+      calendarEnabled: CalendarSettings().enabled,
+      calendarHoldBreaks: CalendarSettings().holdDuring,
+      calendarBreakBefore: CalendarSettings().breakBefore,
+      calendarEveryBusyEvent: CalendarSettings().everyBusyEvent,
+      calendarExcluded: CalendarSettings.csv(from: CalendarSettings().excludedCalendars),
+      calendarOfferDismissed: false,
     ])
   }
 }

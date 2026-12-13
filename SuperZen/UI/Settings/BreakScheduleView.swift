@@ -170,6 +170,8 @@ struct SuperZenBreakScheduleView: View {
 
       DeferralSection()
 
+      MeetingsSection()
+
       Text(
         "Changes save as you make them. The break starts when the heads-up countdown reaches zero."
       )

@@ -13,7 +13,7 @@ extension Reducer {
         settlePlannedBreak(item)
         continue
       }
-      if shouldDeferNow, now.timeIntervalSince(due) < deferral.cap {
+      if isHeldByMeeting || (shouldDeferNow && now.timeIntervalSince(due) < deferral.cap) {
         state.plannedBreaksHeld[item.id] = now
         continue
       }

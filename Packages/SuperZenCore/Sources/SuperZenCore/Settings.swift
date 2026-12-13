@@ -15,6 +15,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public var deferral = DeferralSettings()
   public var plannedBreaks: [PlannedBreak] = []
   public var guide = GuideSettings()
+  public var calendar = CalendarSettings()
 
   public init() {}
 
@@ -32,6 +33,7 @@ public struct Settings: Codable, Equatable, Sendable {
     copy.timer.snoozeDuration = Self.positive(timer.snoozeDuration, fallback: defaults.snoozeDuration)
     copy.timer.maxPostpones = max(0, timer.maxPostpones)
     copy.deferral = deferral.validated()
+    copy.calendar = calendar.validated()
     copy.plannedBreaks = plannedBreaks.map(\.validated)
     copy.skipPolicy.balancedLockRatio = min(
       SkipPolicy.lockRatioRange.upperBound, max(SkipPolicy.lockRatioRange.lowerBound, skipPolicy.balancedLockRatio))

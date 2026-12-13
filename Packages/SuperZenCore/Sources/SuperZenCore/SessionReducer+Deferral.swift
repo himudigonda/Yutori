@@ -11,6 +11,7 @@ extension Reducer {
   }
 
   var shouldDeferNow: Bool {
+    if isHeldByMeeting { return true }
     guard isDeferralEnabled else { return false }
     let context = state.context
     return isListedAppFrontmost
@@ -19,6 +20,9 @@ extension Reducer {
   }
 
   var idleBreakThreshold: TimeInterval {
+    if isHeldByMeeting, state.context.isCallInProgress {
+      return max(timer.naturalBreakThreshold, SessionState.idleLimitInMeetingCall)
+    }
     guard isDeferralEnabled, deferral.duringCalls, state.context.isCallInProgress else {
       return timer.naturalBreakThreshold
     }
@@ -32,14 +36,14 @@ extension Reducer {
   }
 
   func isContextCapSpent(_ block: FocusBlock) -> Bool {
-    guard let startedAt = block.contextDeferralStartedAt else { return false }
+    guard !isHeldByMeeting, let startedAt = block.contextDeferralStartedAt else { return false }
     return now.isAtOrAfter(startedAt.clamped(notAfter: now).addingTimeInterval(deferral.cap))
   }
 
   mutating func deferForContext(_ block: FocusBlock) -> Bool {
     guard shouldDeferNow, !isContextCapSpent(block) else { return false }
-    let startedAt = (block.contextDeferralStartedAt ?? now).clamped(notAfter: now)
-    let capEnd = startedAt.addingTimeInterval(deferral.cap)
+    let startedAt = isHeldByMeeting ? now : (block.contextDeferralStartedAt ?? now).clamped(notAfter: now)
+    let capEnd = startedAt.addingTimeInterval(isHeldByMeeting ? deferral.recheck : deferral.cap)
     var deferred = block
     deferred.contextDeferralStartedAt = startedAt
     deferred.deadline = now.addingTimeInterval(deferral.recheck).clamped(notAfter: capEnd)
@@ -48,7 +52,7 @@ extension Reducer {
   }
 
   mutating func endDeferralIfContextCleared(_ block: FocusBlock, _ activity: ActivitySample) -> Bool {
-    guard isDeferralEnabled, case .focus = state.phase, block.contextDeferralStartedAt != nil,
+    guard case .focus = state.phase, block.contextDeferralStartedAt != nil,
       !shouldDeferNow
     else { return false }
     var due = block
@@ -61,6 +65,6 @@ extension Reducer {
 extension SessionState {
   public var isDeferringForContext: Bool {
     guard case .focus(let block) = phase, block.contextDeferralStartedAt != nil else { return false }
-    return settings.deferral.isActive
+    return settings.deferral.isActive || !context.meetings.isEmpty
   }
 }

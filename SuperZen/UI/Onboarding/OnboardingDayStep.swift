@@ -13,6 +13,9 @@ struct OnboardingDayStep: View {
   @AppStorage(SettingKey.waterEnabled) private var waterEnabled = true
   @AppStorage(SettingKey.affirmationEnabled) private var affirmationEnabled = true
 
+  @ObservedObject private var calendar = MeetingCalendar.shared
+  @AppStorage(SettingKey.calendarEnabled) private var plansAroundMeetings = CalendarSettings().enabled
+
   var body: some View {
     VStack(alignment: .leading, spacing: ZenSpacing.md) {
       VStack(alignment: .leading, spacing: 0) {
@@ -40,6 +43,13 @@ struct OnboardingDayStep: View {
         LabeledToggle(
           String(localized: "Wait while an app is fullscreen", comment: "Onboarding fullscreen deferral toggle"),
           isOn: $waitsInFullscreen)
+        CardDivider()
+        if calendar.access == .granted {
+          LabeledToggle(
+            String(localized: "Plan breaks around meetings", comment: "Meetings row title"), isOn: $plansAroundMeetings)
+        } else {
+          CalendarAccessRow(calendar: calendar)
+        }
       }
       .zenSurface(cornerRadius: ZenRadius.md)
 
@@ -59,6 +69,7 @@ struct OnboardingDayStep: View {
         }
       }
     }
+    .task { await calendar.refresh(at: Date()) }
   }
 
   @ViewBuilder private var bodyChips: some View {

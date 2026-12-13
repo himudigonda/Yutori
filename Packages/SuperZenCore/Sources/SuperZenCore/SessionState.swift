@@ -62,9 +62,9 @@ public struct SessionState: Equatable, Sendable {
   public func remaining(at now: Date) -> TimeInterval {
     switch phase {
     case .focus(let block), .nudge(let block):
-      return block.remaining(at: now)
+      return max(0, breakDeadline(of: block, at: now).timeIntervalSince(now))
     case .wellness(let pulse):
-      return pulse.focus.remaining(at: now)
+      return max(0, breakDeadline(of: pulse.focus, at: now).timeIntervalSince(now))
     case .naturalBreak:
       return settings.timer.workDuration
     case .onBreak(let session):
@@ -82,8 +82,9 @@ public struct SessionState: Equatable, Sendable {
     switch settings.skipPolicy.difficulty {
     case .casual: return true
     case .hardcore:
-      return currentBreak != nil && settings.deferral.isActive && settings.deferral.duringCalls
-        && context.isCallInProgress
+      guard currentBreak != nil else { return false }
+      let isOnCall = settings.deferral.isActive && settings.deferral.duringCalls && context.isCallInProgress
+      return isOnCall || meetingHoldingBreaks(at: now) != nil
     case .balanced: return skipLockRemaining(at: now) <= 0
     }
   }

@@ -27,6 +27,7 @@ final class StateManager: ObservableObject {
   private let defaults: UserDefaults
   private let activity: any ActivityMonitoring
   private let context: any ContextProviding
+  private let meetings: any MeetingProviding
   private let effects: any SessionEffectPerforming
   private let locker: any ScreenLocking
   private let presence: any PresenceProbing
@@ -60,6 +61,7 @@ final class StateManager: ObservableObject {
     calendar: Calendar = .autoupdatingCurrent,
     activity: (any ActivityMonitoring)? = nil,
     context: (any ContextProviding)? = nil,
+    meetings: (any MeetingProviding)? = nil,
     effects: (any SessionEffectPerforming)? = nil,
     locker: (any ScreenLocking)? = nil,
     presence: (any PresenceProbing)? = nil,
@@ -77,6 +79,7 @@ final class StateManager: ObservableObject {
     self.engine = engine
     self.activity = activity ?? SystemActivityMonitor()
     self.context = context ?? (AppRuntime.isHostingUnitTests ? NoContext() : FrontmostContext())
+    self.meetings = meetings ?? (AppRuntime.isHostingUnitTests ? NoMeetings() : MeetingCalendar.shared)
     self.locker = locker ?? SystemScreenLocker()
     self.presence = presence ?? SystemPresence()
     self.store = store
@@ -106,7 +109,8 @@ final class StateManager: ObservableObject {
   }
 
   func tick() {
-    let contextSample = context.sample(for: session.settings.deferral)
+    var contextSample = context.sample(for: session.settings.deferral)
+    contextSample.meetings = meetings.meetings(for: session.settings.calendar, at: clock.now)
     if contextSample != session.context { send(.context(contextSample)) }
     let activitySample = activity.sample()
     releaseStaleSuspensions(idle: activitySample.secondsSinceInput)

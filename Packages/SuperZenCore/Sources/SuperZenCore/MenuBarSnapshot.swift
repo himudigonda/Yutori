@@ -57,6 +57,11 @@ public struct MenuBarActions: Equatable, Sendable {
   }
 }
 
+public enum BreakTimingReason: Equatable, Sendable {
+  case beforeMeeting(at: Date)
+  case afterMeeting(at: Date)
+}
+
 public struct MenuBarSnapshot: Equatable, Sendable {
   public var glyph: MenuBarGlyph
   public var remaining: TimeInterval
@@ -67,12 +72,14 @@ public struct MenuBarSnapshot: Equatable, Sendable {
   public var actions: MenuBarActions
   public var deferredByApp: Bool
   public var pausedUntil: Date?
+  public var timingReason: BreakTimingReason?
 
   public init(
     glyph: MenuBarGlyph, remaining: TimeInterval, progress: Double, nextBreakAt: Date?,
     nextBreakKind: BreakKind, currentBreakKind: BreakKind?, actions: MenuBarActions = .none,
     deferredByApp: Bool = false,
-    pausedUntil: Date? = nil
+    pausedUntil: Date? = nil,
+    timingReason: BreakTimingReason? = nil
   ) {
     self.glyph = glyph
     self.remaining = remaining
@@ -83,6 +90,7 @@ public struct MenuBarSnapshot: Equatable, Sendable {
     self.actions = actions
     self.deferredByApp = deferredByApp
     self.pausedUntil = pausedUntil
+    self.timingReason = timingReason
   }
 
   public static let initial = MenuBarSnapshot(
@@ -91,6 +99,7 @@ public struct MenuBarSnapshot: Equatable, Sendable {
 
   public init(state: SessionState, at now: Date) {
     let remaining = state.remaining(at: now)
+    let reason = state.breakTimingReason(at: now)
     self.init(
       glyph: Self.glyph(for: state),
       remaining: remaining,
@@ -99,8 +108,9 @@ public struct MenuBarSnapshot: Equatable, Sendable {
       nextBreakKind: state.nextBreakKind,
       currentBreakKind: state.currentBreak?.kind,
       actions: MenuBarActions(state: state, at: now),
-      deferredByApp: state.isDeferringForContext,
-      pausedUntil: Self.pausedUntil(of: state))
+      deferredByApp: state.isDeferringForContext && reason == nil,
+      pausedUntil: Self.pausedUntil(of: state),
+      timingReason: reason)
   }
 
   public var isPaused: Bool { glyph == .paused || glyph == .scheduleSleep }
@@ -126,9 +136,9 @@ public struct MenuBarSnapshot: Equatable, Sendable {
     let work = state.settings.timer.workDuration
     switch state.phase {
     case .focus(let block), .nudge(let block):
-      return fraction(work - block.remaining(at: now), of: work)
+      return fraction(work - min(block.remaining(at: now), state.remaining(at: now)), of: work)
     case .wellness(let pulse):
-      return fraction(work - pulse.focus.remaining(at: now), of: work)
+      return fraction(work - min(pulse.focus.remaining(at: now), state.remaining(at: now)), of: work)
     case .naturalBreak:
       return 0
     case .onBreak(let session):

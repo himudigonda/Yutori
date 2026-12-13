@@ -1,0 +1,16 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSCalendarsFullAccessUsageDescription": {
+      "comment": "Shown by macOS when SuperZen asks to read the calendar",
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "SuperZen reads when your meetings start and end, so breaks never land in the middle of one. Nothing leaves your Mac." } },
+        "es": { "stringUnit": { "state": "translated", "value": "SuperZen lee cuándo empiezan y terminan tus reuniones para que ninguna pausa caiga en medio. Nada sale de tu Mac." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "SuperZen lit les heures de début et de fin de vos réunions pour qu'aucune pause ne tombe au milieu. Rien ne quitte votre Mac." } },
+        "de": { "stringUnit": { "state": "translated", "value": "SuperZen liest, wann deine Termine beginnen und enden, damit keine Pause mitten hineinfällt. Nichts verlässt deinen Mac." } }
+      }
+    }
+  },
+  "version": "1.0"
+}

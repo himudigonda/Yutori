@@ -110,6 +110,7 @@ struct Reducer {
 
   mutating func advance(_ block: FocusBlock, _ activity: ActivitySample) {
     settleNudgeForContext(block)
+    let block = broughtForward(block)
     if endDeferralIfContextCleared(block, activity) { return }
     if now.isAtOrAfter(block.deadline) {
       reachDeadline(block, activity)

@@ -47,7 +47,7 @@ defaults delete com.himudigonda.SuperZen
 
 ## Permissions and privacy
 
-SuperZen asks for **no special permissions**.
+SuperZen works with **no special permissions**. The one it can use is optional: calendar access, and macOS only asks after you press **Allow**.
 
 * **Global shortcuts** use Carbon hotkeys (`RegisterEventHotKey`), so there is no Accessibility prompt.
 * **Typing and idle detection** read only how many seconds have passed since your last keyboard or mouse input (`CGEventSource`). No keystrokes are read or stored.
@@ -55,6 +55,7 @@ SuperZen asks for **no special permissions**.
 * **App usage in Insights** records the name of the frontmost app from `NSWorkspace` while you focus. You can turn it off in Advanced.
 * **Waiting during calls** asks Core Audio which processes are using a microphone, and Core Media I/O whether a camera is running. No audio or video is read.
 * **Waiting during fullscreen apps** reads the position and size of the frontmost app's windows, never their contents or titles.
+* **Planning around meetings** reads the times, attendees and links of events in the next day through EventKit. It only works out when you are busy; nothing from your calendar is stored or shown.
 
 Everything is stored locally with SwiftData. There are no accounts and no analytics service. The only network request SuperZen makes is the update check, which asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.
 
@@ -94,6 +95,7 @@ Short, non-activating pulses for posture, blinking, drinking water and an occasi
 
 * **Focus schedule:** choose working hours and weekdays. Outside them SuperZen sleeps.
 * **Planned breaks:** a break at a set time on the days you choose. It starts right at that time, without the heads-up. A call or listed app holds it for up to the limit you set, like any other break, and time away of more than 5 minutes skips it.
+* **Meetings:** with calendar access, a break that would land in a meeting moves to just before it, and any other break waits until the meeting ends. Events with other people or a video link count; all-day, free and declined ones do not. You can leave calendars out or count every busy event.
 * **Quiet hours:** silence wellness reminders during a window, including one that crosses midnight.
 * **Day progress:** an optional menu bar bar or label showing how much of your workday is done.
 
