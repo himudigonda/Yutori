@@ -96,6 +96,10 @@ enum SettingKey {
   static let calendarOfferDismissed = "calendarOfferDismissed"
   static let focusFiltersEnabled = "focusFiltersEnabled"
   static let activeFocusFilter = "activeFocusFilter"
+  static let breakShortcutStart = "breakShortcutStart"
+  static let breakShortcutEnd = "breakShortcutEnd"
+  static let breakShortcutLongOnly = "breakShortcutLongOnly"
+  static let breakShortcutPending = "breakShortcutPending"
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
   static let automaticUpdateChecks = "automaticUpdateChecks"
@@ -129,6 +133,7 @@ enum SettingKey {
     guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
     calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
     calendarOfferDismissed, customReminders, focusFiltersEnabled, activeFocusFilter,
+    breakShortcutStart, breakShortcutEnd, breakShortcutLongOnly, breakShortcutPending,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -224,6 +229,10 @@ enum SettingKey {
       customReminders: CustomReminder.json(from: []),
       focusFiltersEnabled: true,
       activeFocusFilter: "",
+      breakShortcutStart: "",
+      breakShortcutEnd: "",
+      breakShortcutLongOnly: false,
+      breakShortcutPending: false,
     ])
   }
 }

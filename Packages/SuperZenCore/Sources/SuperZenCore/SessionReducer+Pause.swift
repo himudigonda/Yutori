@@ -94,6 +94,7 @@ extension Reducer {
       beginFocus()
     case .onBreak(let session) where away >= session.remaining(at: session.resumedAt):
       shiftWellness(by: away)
+      emit(.breakFinished(session.kind))
       finishBreak(session, completed: true, rested: session.elapsedBeforeResume + away)
     default:
       resumeFromPause(pause)

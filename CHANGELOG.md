@@ -8,6 +8,7 @@
 * **Meetings**: with your permission, SuperZen reads your calendar, takes a break just before a meeting and holds the others until it ends.
 * **Your reminders** shows your own words on a wellness overlay, every so often or at a set time on the days you pick.
 * **Focus modes**: a macOS Focus can pause breaks or switch to another preset, and your own settings return when it ends.
+* **Shortcuts**: run one of your own shortcuts when a break starts and another when it ends.
 * **Setup** picks a preset, your working hours, what breaks wait for and which reminders you want, shows a test reminder, and resumes where you left it. Open it again from Advanced.
 * **Your own words**: replace the affirmations with your own lines, and set the headline on the break screen.
 * **Stepping away** can count as a break after 1, 2, 5, 10 or a custom number of minutes.

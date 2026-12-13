@@ -1,4 +1,5 @@
 import AppKit
+import SuperZenCore
 import SwiftData
 import SwiftUI
 
@@ -34,6 +35,7 @@ struct SuperZenApp: App {
     TelemetryService.shared.attach(Self.sharedModelContainer.mainContext)
     if !AppRuntime.isHostingUnitTests {
       UpdateChecker.shared.startAutomaticChecks()
+      BreakShortcuts.shared.start(duringBreak: stateManager.session.currentBreak?.kind)
       Task { await FocusFilterStore.syncWithSystem() }
     }
   }

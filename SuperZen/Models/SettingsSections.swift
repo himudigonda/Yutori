@@ -9,6 +9,7 @@ enum SettingsSections {
     SettingKey.onboardingStep,
     SettingKey.calendarOfferDismissed,
     SettingKey.activeFocusFilter,
+    SettingKey.breakShortcutPending,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -37,6 +38,7 @@ enum SettingsSections {
         SettingKey.guidedBreaksEnabled, SettingKey.guidedBreakStyle, SettingKey.guidedBreaksSeatedOnly,
         SettingKey.calendarEnabled, SettingKey.calendarHoldBreaks, SettingKey.calendarBreakBefore,
         SettingKey.calendarEveryBusyEvent, SettingKey.calendarExcluded,
+        SettingKey.breakShortcutStart, SettingKey.breakShortcutEnd, SettingKey.breakShortcutLongOnly,
       ]
     case .wellnessReminders:
       return [

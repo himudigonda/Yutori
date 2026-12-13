@@ -10,10 +10,14 @@ protocol SessionEffectPerforming: AnyObject {
 final class LiveSessionEffects: SessionEffectPerforming {
   private let overlays: OverlayCoordinator
   private let defaults: UserDefaults
+  private let shortcuts: BreakShortcuts
 
-  init(overlays: OverlayCoordinator? = nil, defaults: UserDefaults = .standard) {
+  init(
+    overlays: OverlayCoordinator? = nil, defaults: UserDefaults = .standard, shortcuts: BreakShortcuts? = nil
+  ) {
     self.overlays = overlays ?? .shared
     self.defaults = defaults
+    self.shortcuts = shortcuts ?? .shared
   }
 
   func perform(_ effect: SessionEffect, for manager: StateManager) {
@@ -31,6 +35,10 @@ final class LiveSessionEffects: SessionEffectPerforming {
       overlays.present(.reminder(reminder), from: .live, for: duration)
     case .hideOverlays:
       overlays.dismissLive()
+    case .breakBegan(let kind):
+      shortcuts.breakBegan(kind)
+    case .breakFinished:
+      shortcuts.breakFinished()
     case .play(let cue):
       SoundManager.shared.play(cue.soundEvent)
     case .telemetry(let event):

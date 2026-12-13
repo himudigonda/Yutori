@@ -49,8 +49,10 @@ struct Harness {
 
   var visualEffects: [SessionEffect] {
     effects.filter {
-      if case .telemetry = $0 { return false }
-      return true
+      switch $0 {
+      case .telemetry, .breakBegan, .breakFinished: return false
+      default: return true
+      }
     }
   }
 

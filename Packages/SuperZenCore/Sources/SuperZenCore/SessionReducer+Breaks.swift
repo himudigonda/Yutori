@@ -20,6 +20,7 @@ extension Reducer {
         kind: kind, planned: plannedDuration ?? timer.duration(of: kind), startedAt: now,
         focusRemainingBeforeBreak: focusRemaining, cyclesBeforeBreak: cyclesBeforeBreak))
     emit(.showBreak(kind))
+    emit(.breakBegan(kind))
     playSound(.breakStart)
   }
 
@@ -61,6 +62,7 @@ extension Reducer {
   mutating func completeBreak(_ session: BreakSession, rested: TimeInterval) {
     emit(.hideOverlays)
     playSound(.breakEnd)
+    emit(.breakFinished(session.kind))
     finishBreak(session, completed: true, rested: rested)
   }
 
@@ -148,6 +150,7 @@ extension Reducer {
 
   private mutating func abandonBreak(_ session: BreakSession) {
     emit(.hideOverlays)
+    emit(.breakFinished(session.kind))
     if session.kind == .long { state.cyclesSinceLongBreak = session.cyclesBeforeBreak }
     finishBreak(session, completed: false, rested: session.elapsed(at: now))
   }
@@ -171,6 +174,7 @@ extension Reducer {
       state.phase = .focus(FocusBlock(deadline: deadline, startedAt: block.startedAt))
     case .onBreak(let session):
       emit(.hideOverlays)
+      emit(.breakFinished(session.kind))
       emit(
         .telemetry(
           .breakEnded(

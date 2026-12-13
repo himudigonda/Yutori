@@ -230,6 +230,8 @@ public enum SessionEffect: Equatable, Sendable {
   case showWellness(WellnessKind, duration: TimeInterval)
   case showReminder(CustomReminder, duration: TimeInterval)
   case hideOverlays
+  case breakBegan(BreakKind)
+  case breakFinished(BreakKind)
   case play(SoundCue)
   case telemetry(TelemetryEvent)
 }
