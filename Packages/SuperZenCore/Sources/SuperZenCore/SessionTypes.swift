@@ -15,6 +15,7 @@ public enum PauseReason: String, Codable, Sendable {
   case user
   case schedule
   case system
+  case focusFilter
 }
 
 public struct ActivitySample: Equatable, Sendable {

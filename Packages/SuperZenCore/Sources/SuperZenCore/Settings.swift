@@ -17,6 +17,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public var customReminders: [CustomReminder] = []
   public var guide = GuideSettings()
   public var calendar = CalendarSettings()
+  public var pausedByFocus = false
 
   public init() {}
 

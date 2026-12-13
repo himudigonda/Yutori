@@ -57,7 +57,8 @@ extension Reducer {
   }
 
   func isOvernight(_ pause: Pause) -> Bool {
-    pause.reason == .user && now.timeIntervalSince(pause.since) >= timer.longBreakDuration
+    (pause.reason == .user || pause.reason == .focusFilter)
+      && now.timeIntervalSince(pause.since) >= timer.longBreakDuration
       && !calendar.isDate(pause.since, inSameDayAs: now)
   }
 
@@ -150,7 +151,8 @@ extension Reducer {
       return
     }
     switch pause.reason {
-    case .user:
+    case .user, .focusFilter:
+      state.focusFilterOverride = state.settings.pausedByFocus
       resumeFromPause(pause)
     case .schedule:
       state.scheduleOverride = true

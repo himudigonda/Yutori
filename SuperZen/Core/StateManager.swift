@@ -276,7 +276,8 @@ final class StateManager: ObservableObject {
   }
 
   private static func loadSettings(from defaults: UserDefaults) -> Settings {
-    LegacySettingsMigration.migrate { defaults.object(forKey: $0) }
+    let settings = LegacySettingsMigration.migrate { defaults.object(forKey: $0) }
+    return FocusFilterStore.stored(in: defaults)?.apply(to: settings) ?? settings
   }
 
   private static func loadDayProgressWindow(from defaults: UserDefaults) -> TimeWindow? {

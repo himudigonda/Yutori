@@ -21312,6 +21312,486 @@
           }
         }
       }
+    },
+    "SuperZen behavior": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen behavior"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comportamiento de SuperZen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comportement de SuperZen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen-Verhalten"
+          }
+        }
+      }
+    },
+    "Pause breaks": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause breaks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausar los descansos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendre les pauses"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen anhalten"
+          }
+        }
+      }
+    },
+    "No change": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No change"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin cambios"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun changement"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Änderung"
+          }
+        }
+      }
+    },
+    "Change SuperZen's breaks": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change SuperZen's breaks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar los descansos de SuperZen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier les pauses de SuperZen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SuperZen-Pausen ändern"
+          }
+        }
+      }
+    },
+    "Pause breaks or switch to another preset while this Focus is on.": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause breaks or switch to another preset while this Focus is on."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa los descansos o cambia de ajuste mientras este modo de concentración esté activo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendez les pauses ou changez de préréglage tant que ce mode de concentration est actif."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen anhalten oder eine andere Vorgabe nutzen, solange dieser Fokus aktiv ist."
+          }
+        }
+      }
+    },
+    "During this Focus": {
+      "comment": "Focus filter in System Settings",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During this Focus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante este modo de concentración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant ce mode de concentration"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Während dieses Fokus"
+          }
+        }
+      }
+    },
+    "Focus modes": {
+      "comment": "General settings section title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focus modes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modos de concentración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modes de concentration"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokusmodi"
+          }
+        }
+      }
+    },
+    "Pause breaks or switch presets while a macOS Focus is on.": {
+      "comment": "General settings section subtitle for Focus filters",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause breaks or switch presets while a macOS Focus is on."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa los descansos o cambia de ajuste mientras haya un modo de concentración de macOS activo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suspendez les pauses ou changez de préréglage pendant un mode de concentration macOS."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausen anhalten oder die Vorgabe wechseln, solange ein macOS-Fokus aktiv ist."
+          }
+        }
+      }
+    },
+    "Follow Focus filters": {
+      "comment": "General settings row title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow Focus filters"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir los filtros de concentración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suivre les filtres de concentration"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fokusfiltern folgen"
+          }
+        }
+      }
+    },
+    "Choose what each Focus does": {
+      "comment": "General settings row title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose what each Focus does"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige qué hace cada modo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir l'effet de chaque mode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festlegen, was jeder Fokus bewirkt"
+          }
+        }
+      }
+    },
+    "Open a Focus, scroll to Focus Filters, then add SuperZen.": {
+      "comment": "General settings row subtitle: steps to add a Focus filter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open a Focus, scroll to Focus Filters, then add SuperZen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre un modo de concentración, baja hasta Filtros de concentración y añade SuperZen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrez un mode de concentration, faites défiler jusqu'aux filtres, puis ajoutez SuperZen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Fokus öffnen, zu den Fokusfiltern scrollen und SuperZen hinzufügen."
+          }
+        }
+      }
+    },
+    "A Focus has paused SuperZen right now": {
+      "comment": "Focus filter status",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Focus has paused SuperZen right now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modo de concentración tiene SuperZen en pausa ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mode de concentration a mis SuperZen en pause"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fokus hat SuperZen gerade angehalten"
+          }
+        }
+      }
+    },
+    "A Focus is using %@ right now": {
+      "comment": "Focus filter status, argument is a preset",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Focus is using %@ right now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modo de concentración está usando %@ ahora"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mode de concentration utilise %@ en ce moment"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fokus nutzt gerade %@"
+          }
+        }
+      }
+    },
+    "A Focus is using %@. These settings return when it ends.": {
+      "comment": "Break schedule presets subtitle while a macOS Focus overrides the preset",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Focus is using %@. These settings return when it ends."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un modo de concentración está usando %@. Estos ajustes vuelven cuando termine."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un mode de concentration utilise %@. Ces réglages reviennent quand il se termine."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Fokus nutzt %@. Diese Einstellungen gelten wieder, wenn er endet."
+          }
+        }
+      }
+    },
+    "Paused by a Focus": {
+      "comment": "Menu bar status",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused by a Focus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pausa por un modo de concentración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pause (mode de concentration)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durch einen Fokus pausiert"
+          }
+        }
+      }
+    },
+    "Back when your Focus ends. Resume to start a session anyway.": {
+      "comment": "Menu bar popover banner while a macOS Focus paused SuperZen",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back when your Focus ends. Resume to start a session anyway."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve cuando termine tu modo de concentración. Reanuda para empezar una sesión de todos modos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De retour à la fin de votre mode de concentration. Reprenez pour démarrer quand même."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht weiter, wenn dein Fokus endet. Mit „Fortsetzen“ trotzdem starten."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

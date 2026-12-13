@@ -10,6 +10,7 @@ public enum MenuBarGlyph: String, CaseIterable, Sendable {
   case wellness
   case paused
   case scheduleSleep
+  case focusFilter
 }
 
 public struct MenuBarActions: Equatable, Sendable {
@@ -113,7 +114,7 @@ public struct MenuBarSnapshot: Equatable, Sendable {
       timingReason: reason)
   }
 
-  public var isPaused: Bool { glyph == .paused || glyph == .scheduleSleep }
+  public var isPaused: Bool { glyph == .paused || glyph == .scheduleSleep || glyph == .focusFilter }
   public var isOnBreak: Bool { currentBreakKind != nil }
 
   static func pausedUntil(of state: SessionState) -> Date? {
@@ -128,7 +129,12 @@ public struct MenuBarSnapshot: Equatable, Sendable {
     case .nudge: return state.isDeferringForTyping ? .typing : .breakSoon
     case .onBreak(let session): return session.kind == .long ? .longBreak : .shortBreak
     case .wellness: return .wellness
-    case .paused(let pause): return pause.reason == .schedule ? .scheduleSleep : .paused
+    case .paused(let pause):
+      switch pause.reason {
+      case .schedule: return .scheduleSleep
+      case .focusFilter: return .focusFilter
+      case .user, .system: return .paused
+      }
     }
   }
 

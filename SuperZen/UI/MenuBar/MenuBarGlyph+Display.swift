@@ -13,6 +13,7 @@ extension MenuBarGlyph {
     case .wellness: return "figure.mind.and.body"
     case .paused: return "pause.circle.fill"
     case .scheduleSleep: return "moon.zzz.fill"
+    case .focusFilter: return "moon.fill"
     }
   }
 
@@ -27,6 +28,7 @@ extension MenuBarGlyph {
     case .wellness: return String(localized: "Wellness moment", comment: "Menu bar status")
     case .paused: return String(localized: "Paused", comment: "Menu bar status")
     case .scheduleSleep: return String(localized: "Outside focus hours", comment: "Menu bar status")
+    case .focusFilter: return String(localized: "Paused by a Focus", comment: "Menu bar status")
     }
   }
 
@@ -34,7 +36,7 @@ extension MenuBarGlyph {
     switch self {
     case .away: return String(localized: "Away", comment: "Menu bar status while the user has stepped away")
     case .typing: return String(localized: "Typing", comment: "Compact menu bar label while typing")
-    case .paused: return String(localized: "Paused", comment: "Compact menu bar label while paused")
+    case .paused, .focusFilter: return String(localized: "Paused", comment: "Compact menu bar label while paused")
     case .scheduleSleep:
       return String(localized: "Sleeping", comment: "Compact menu bar label while sleeping on schedule")
     case .focusing, .breakSoon, .shortBreak, .longBreak, .wellness: return nil
@@ -49,7 +51,7 @@ extension MenuBarGlyph {
       return String(localized: "when you return", comment: "Menu bar popover ring caption while away")
     case .shortBreak, .longBreak:
       return String(localized: "left to rest", comment: "Menu bar popover ring caption")
-    case .paused, .typing:
+    case .paused, .focusFilter, .typing:
       return String(localized: "on hold", comment: "Menu bar popover ring caption")
     case .scheduleSleep:
       return String(localized: "off hours", comment: "Menu bar popover ring caption")

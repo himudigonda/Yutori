@@ -83,7 +83,7 @@ struct MenuBarTests {
   @Test func pausedAndSleepingStatesUseWordsInsteadOfATimer() {
     var menu = MenuBarSnapshot.initial
     menu.remaining = 600
-    for glyph in [MenuBarGlyph.paused, .scheduleSleep, .typing] {
+    for glyph in [MenuBarGlyph.paused, .scheduleSleep, .focusFilter, .typing] {
       menu.glyph = glyph
       let content = MenuBarLabelContent(menu: menu, display: "Icon and text", timerStyle: .clock)
       #expect(content.text == glyph.compactLabel)

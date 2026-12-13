@@ -8,6 +8,7 @@ enum SettingsSections {
     SettingKey.automaticUpdateChecks,
     SettingKey.onboardingStep,
     SettingKey.calendarOfferDismissed,
+    SettingKey.activeFocusFilter,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -17,7 +18,7 @@ enum SettingsSections {
         SettingKey.menuBarDisplay, SettingKey.timerStyle,
         SettingKey.focusScheduleEnabled, SettingKey.focusScheduleStartMinute,
         SettingKey.focusScheduleEndMinute, SettingKey.focusScheduleWeekdays,
-        SettingKey.focusScheduleAutoResume,
+        SettingKey.focusScheduleAutoResume, SettingKey.focusFiltersEnabled,
         SettingKey.dayProgressEnabled, SettingKey.dayProgressStartMinute,
         SettingKey.dayProgressEndMinute, SettingKey.dayProgressBarStyle,
         SettingKey.dayProgressMetric, SettingKey.dayProgressFills,

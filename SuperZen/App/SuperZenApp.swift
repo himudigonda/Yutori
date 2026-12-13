@@ -32,7 +32,10 @@ struct SuperZenApp: App {
     ZenFontRegistry.register()
     _ = Self.backgroundActivity
     TelemetryService.shared.attach(Self.sharedModelContainer.mainContext)
-    if !AppRuntime.isHostingUnitTests { UpdateChecker.shared.startAutomaticChecks() }
+    if !AppRuntime.isHostingUnitTests {
+      UpdateChecker.shared.startAutomaticChecks()
+      Task { await FocusFilterStore.syncWithSystem() }
+    }
   }
 
   static let sharedModelContainer = TelemetryStore.makeAppContainer()

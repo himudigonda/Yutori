@@ -83,7 +83,7 @@ struct MenuBarLabelContent: Equatable {
     case .wellness:
       return String(
         localized: "SuperZen, wellness reminder", comment: "VoiceOver summary: wellness reminder active")
-    case .paused:
+    case .paused, .focusFilter:
       return String(localized: "SuperZen, paused", comment: "VoiceOver summary: paused")
     case .scheduleSleep:
       return String(

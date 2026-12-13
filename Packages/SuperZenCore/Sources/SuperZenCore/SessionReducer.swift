@@ -52,6 +52,7 @@ struct Reducer {
     state.lastInputAt = now.addingTimeInterval(-activity.secondsSinceInput)
 
     if enforceSchedule() { return }
+    if enforceFocusFilter() { return }
     firePlannedBreaks()
 
     switch state.phase {

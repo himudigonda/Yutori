@@ -110,6 +110,8 @@ struct GeneralSettingsView: View {
         }
       }
 
+      FocusFilterSection()
+
       CardSection("Day Progress") {
         LabeledToggle(
           String(localized: "Show day progress", comment: "General settings row title"),

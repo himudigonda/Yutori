@@ -94,6 +94,8 @@ enum SettingKey {
   static let calendarEveryBusyEvent = LegacyKey.calendarEveryBusyEvent.rawValue
   static let calendarExcluded = LegacyKey.calendarExcluded.rawValue
   static let calendarOfferDismissed = "calendarOfferDismissed"
+  static let focusFiltersEnabled = "focusFiltersEnabled"
+  static let activeFocusFilter = "activeFocusFilter"
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
   static let automaticUpdateChecks = "automaticUpdateChecks"
@@ -126,7 +128,7 @@ enum SettingKey {
     automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
     guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
     calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
-    calendarOfferDismissed, customReminders,
+    calendarOfferDismissed, customReminders, focusFiltersEnabled, activeFocusFilter,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -220,6 +222,8 @@ enum SettingKey {
       calendarExcluded: CalendarSettings.csv(from: CalendarSettings().excludedCalendars),
       calendarOfferDismissed: false,
       customReminders: CustomReminder.json(from: []),
+      focusFiltersEnabled: true,
+      activeFocusFilter: "",
     ])
   }
 }

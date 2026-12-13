@@ -122,13 +122,20 @@ struct MenuBarPopover: View {
         localized: "Paused until \(time)",
         comment: "Menu bar popover banner while paused on a timer")
     }
-    return menu.glyph == .scheduleSleep
-      ? String(
+    switch menu.glyph {
+    case .scheduleSleep:
+      return String(
         localized: "Outside your focus hours. Resume to start a session anyway.",
         comment: "Menu bar popover banner while sleeping on schedule")
-      : String(
+    case .focusFilter:
+      return String(
+        localized: "Back when your Focus ends. Resume to start a session anyway.",
+        comment: "Menu bar popover banner while a macOS Focus paused SuperZen")
+    default:
+      return String(
         localized: "Breaks and reminders are on hold until you resume.",
         comment: "Menu bar popover banner while paused")
+    }
   }
 
   private var actions: some View {

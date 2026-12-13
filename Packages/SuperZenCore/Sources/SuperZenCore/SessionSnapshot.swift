@@ -18,6 +18,7 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
   public var plannedBreaksHeld: [String: Date]
   public var customDue: [String: Date]?
   public var customFired: [String: Date]?
+  public var focusFilterOverride: Bool?
 
   public init(of state: SessionState, at now: Date) {
     version = Self.currentVersion
@@ -34,6 +35,7 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
     plannedBreaksHeld = state.plannedBreaksHeld
     customDue = state.customDue
     customFired = state.customFired
+    focusFilterOverride = state.focusFilterOverride
   }
 
   public static func decode(_ data: Data) -> SessionSnapshot? {
@@ -76,6 +78,7 @@ extension Reducer {
       state.postponesUsed = max(0, snapshot.postponesUsed)
       state.continuousActive = max(0, snapshot.continuousActive)
       state.scheduleOverride = snapshot.scheduleOverride
+      state.focusFilterOverride = snapshot.focusFilterOverride ?? false
       state.owedBreak = snapshot.owedBreak
       for (kind, due) in snapshot.wellnessDue where state.wellnessDue[kind] != nil {
         state.wellnessDue[kind] = due.clamped(notAfter: now.addingTimeInterval(state.settings.wellness[kind].interval))
@@ -109,7 +112,9 @@ extension Reducer {
     case .wellness(let pulse):
       resumeFocus(until: pulse.focus.deadline, startedAt: pulse.focus.startedAt)
     case .paused(let pause):
-      guard pause.reason == .system, case .focus(let remaining) = pause.resume else { return }
+      guard pause.reason == .system || pause.reason == .focusFilter, case .focus(let remaining) = pause.resume else {
+        return
+      }
       resumeFocus(until: now.addingTimeInterval(remaining), startedAt: now)
     case .onBreak(let session):
       guard now < session.deadline, session.remaining(at: now) <= Settings.maximumDuration else { return }

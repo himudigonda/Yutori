@@ -55,6 +55,14 @@ struct PresetPicker: View {
   @AppStorage(SettingKey.longBreakEvery) private var longBreakEvery = SettingsCatalog.longBreakEveryDefault
   @AppStorage(SettingKey.difficulty) private var difficultyRaw = BreakDifficulty.balanced.rawValue
 
+  @AppStorage(SettingKey.focusFiltersEnabled) private var followsFocus = true
+  @AppStorage(SettingKey.activeFocusFilter) private var focusFilterRaw = ""
+
+  private var presetFromFocus: SettingsPreset? {
+    guard followsFocus, case .preset(let preset) = FocusFilter(rawValue: focusFilterRaw) else { return nil }
+    return preset
+  }
+
   private var active: SettingsPreset? {
     _ = (workDuration, breakDuration, longBreakDuration, longBreakEvery, difficultyRaw)
     return SettingsPreset.active(in: .standard)
@@ -63,16 +71,25 @@ struct PresetPicker: View {
   var body: some View {
     PageSection(
       String(localized: "Presets", comment: "Break schedule section title"),
-      subtitle: active == nil
-        ? String(
-          localized: "You're on a custom schedule. Pick a preset to replace it.",
-          comment: "Break schedule presets subtitle when no preset matches")
-        : String(
-          localized: "Start from a proven rhythm, then fine-tune below.",
-          comment: "Break schedule presets subtitle")
+      subtitle: subtitle
     ) {
       PresetGrid(active: active)
     }
+  }
+
+  private var subtitle: String {
+    if let presetFromFocus {
+      return String(
+        localized: "A Focus is using \(presetFromFocus.title). These settings return when it ends.",
+        comment: "Break schedule presets subtitle while a macOS Focus overrides the preset")
+    }
+    return active == nil
+      ? String(
+        localized: "You're on a custom schedule. Pick a preset to replace it.",
+        comment: "Break schedule presets subtitle when no preset matches")
+      : String(
+        localized: "Start from a proven rhythm, then fine-tune below.",
+        comment: "Break schedule presets subtitle")
   }
 }
 

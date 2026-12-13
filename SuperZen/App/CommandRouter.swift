@@ -25,7 +25,9 @@ enum CommandRouter {
       guard actions.canPause, (minutes ?? 1) > 0 else { return false }
       manager.pause(for: minutes.map { TimeInterval($0) * 60 })
     case .resume:
-      guard case .paused(let pause) = manager.session.phase, pause.reason == .user else { return false }
+      guard case .paused(let pause) = manager.session.phase, [.user, .focusFilter].contains(pause.reason) else {
+        return false
+      }
       manager.togglePause()
     case .postpone:
       guard actions.canPostpone else { return false }
