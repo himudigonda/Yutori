@@ -29,6 +29,7 @@ enum SettingsSections {
       return [
         SettingKey.workDuration, SettingKey.breakDuration, SettingKey.nudgeLeadTime,
         SettingKey.longBreakDuration, SettingKey.longBreakEvery, SettingKey.difficulty,
+        SettingKey.workloadLongBreaks, SettingKey.workloadLimit,
         SettingKey.dontShowWhileTyping, SettingKey.typingDeferralCap,
         SettingKey.naturalBreakMinimum, SettingKey.forceResetFocusAfterBreak, SettingKey.plannedBreaks,
         SettingKey.maxPostpones,

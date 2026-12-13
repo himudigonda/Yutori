@@ -46,6 +46,8 @@ public enum LegacyKey: String, CaseIterable, Sendable {
   case calendarBreakBefore
   case calendarEveryBusyEvent
   case calendarExcluded
+  case workloadLongBreaks
+  case workloadLimit
 }
 
 public enum LegacySettingsMigration {
@@ -82,6 +84,8 @@ public enum LegacySettingsMigration {
     reader.bool(.calendarHoldBreaks).map { settings.calendar.holdDuring = $0 }
     reader.bool(.calendarBreakBefore).map { settings.calendar.breakBefore = $0 }
     reader.bool(.calendarEveryBusyEvent).map { settings.calendar.everyBusyEvent = $0 }
+    reader.bool(.workloadLongBreaks).map { settings.workload.enabled = $0 }
+    reader.int(.workloadLimit).map { settings.workload.limit = $0 }
     reader.string(.calendarExcluded).map {
       settings.calendar.excludedCalendars = CalendarSettings.identifiers(fromCSV: $0)
     }

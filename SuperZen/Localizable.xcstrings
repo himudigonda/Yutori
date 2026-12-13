@@ -22152,6 +22152,156 @@
           }
         }
       }
+    },
+    "Sooner after heavy typing": {
+      "comment": "Long breaks row title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sooner after heavy typing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes si escribes mucho"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus tôt si vous tapez beaucoup"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Früher nach viel Tippen"
+          }
+        }
+      }
+    },
+    "Counts key presses and clicks, never which keys": {
+      "comment": "Long breaks row subtitle",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts key presses and clicks, never which keys"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuenta pulsaciones y clics, nunca qué teclas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compte les frappes et les clics, jamais les touches elles-mêmes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zählt Tastendrücke und Klicks, nie welche Tasten"
+          }
+        }
+      }
+    },
+    "Heavy means": {
+      "comment": "Long breaks row title for the typing limit",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heavy means"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mucho significa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beaucoup signifie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viel bedeutet"
+          }
+        }
+      }
+    },
+    "Keys and clicks since your last long break": {
+      "comment": "Long breaks row subtitle",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keys and clicks since your last long break"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclas y clics desde tu última pausa larga"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frappes et clics depuis votre dernière longue pause"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasten und Klicks seit deiner letzten langen Pause"
+          }
+        }
+      }
+    },
+    "%@, after a lot of typing and clicking": {
+      "comment": "Menu bar popover: why the next break is long, argument is like Long break, 5m",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, after a lot of typing and clicking"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, tras mucho teclear y hacer clic"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, après beaucoup de frappes et de clics"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, nach viel Tippen und Klicken"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

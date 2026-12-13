@@ -81,6 +81,8 @@ struct SuperZenBreakScheduleView: View {
             minimum: SettingsCatalog.longBreakMinimum(longerThan: breakDuration))
         }
         .disabled(longBreakEvery <= 0)
+        CardDivider()
+        WorkloadRows().disabled(longBreakEvery <= 0)
       }
 
       GuidedBreaksSection()

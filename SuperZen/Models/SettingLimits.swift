@@ -28,6 +28,7 @@ enum SettingLimits {
       SettingKey.naturalBreakMinimum: optionalDuration,
       SettingKey.deferralCap: optionalDuration,
       SettingKey.longBreakEvery: span(SettingsCatalog.longBreakEveryOptions),
+      SettingKey.workloadLimit: span(WorkloadSettings.limits),
       SettingKey.maxPostpones: span(SettingsCatalog.maxPostponesOptions),
       SettingKey.dailyFocusGoalMinutes: 1...Double(TimeWindow.minutesPerDay),
       SettingKey.dailyBreakGoalCount: 1...100,

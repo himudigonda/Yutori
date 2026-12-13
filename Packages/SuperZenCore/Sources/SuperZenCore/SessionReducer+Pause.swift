@@ -52,6 +52,7 @@ extension Reducer {
       state.continuousActive = 0
       state.owedBreak = nil
     }
+    if now.timeIntervalSince(pause.since) >= timer.longBreakDuration { clearInputs() }
     emit(.telemetry(.focusStarted))
     beginFocus()
   }

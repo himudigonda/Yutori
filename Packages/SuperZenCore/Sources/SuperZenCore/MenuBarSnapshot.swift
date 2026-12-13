@@ -74,13 +74,15 @@ public struct MenuBarSnapshot: Equatable, Sendable {
   public var deferredByApp: Bool
   public var pausedUntil: Date?
   public var timingReason: BreakTimingReason?
+  public var isLongForWorkload: Bool
 
   public init(
     glyph: MenuBarGlyph, remaining: TimeInterval, progress: Double, nextBreakAt: Date?,
     nextBreakKind: BreakKind, currentBreakKind: BreakKind?, actions: MenuBarActions = .none,
     deferredByApp: Bool = false,
     pausedUntil: Date? = nil,
-    timingReason: BreakTimingReason? = nil
+    timingReason: BreakTimingReason? = nil,
+    isLongForWorkload: Bool = false
   ) {
     self.glyph = glyph
     self.remaining = remaining
@@ -92,6 +94,7 @@ public struct MenuBarSnapshot: Equatable, Sendable {
     self.deferredByApp = deferredByApp
     self.pausedUntil = pausedUntil
     self.timingReason = timingReason
+    self.isLongForWorkload = isLongForWorkload
   }
 
   public static let initial = MenuBarSnapshot(
@@ -111,7 +114,8 @@ public struct MenuBarSnapshot: Equatable, Sendable {
       actions: MenuBarActions(state: state, at: now),
       deferredByApp: state.isDeferringForContext && reason == nil,
       pausedUntil: Self.pausedUntil(of: state),
-      timingReason: reason)
+      timingReason: reason,
+      isLongForWorkload: state.isLongBreakForWorkload)
   }
 
   public var isPaused: Bool { glyph == .paused || glyph == .scheduleSleep || glyph == .focusFilter }

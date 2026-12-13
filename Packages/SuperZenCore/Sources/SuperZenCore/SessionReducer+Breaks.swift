@@ -15,10 +15,11 @@ extension Reducer {
     let cyclesBeforeBreak = state.cyclesSinceLongBreak
     countCycle(kind)
     state.owedBreak = nil
-    state.phase = .onBreak(
-      BreakSession(
-        kind: kind, planned: plannedDuration ?? timer.duration(of: kind), startedAt: now,
-        focusRemainingBeforeBreak: focusRemaining, cyclesBeforeBreak: cyclesBeforeBreak))
+    var session = BreakSession(
+      kind: kind, planned: plannedDuration ?? timer.duration(of: kind), startedAt: now,
+      focusRemainingBeforeBreak: focusRemaining, cyclesBeforeBreak: cyclesBeforeBreak)
+    if kind == .long { session.inputsBeforeBreak = clearInputs() }
+    state.phase = .onBreak(session)
     emit(.showBreak(kind))
     emit(.breakBegan(kind))
     playSound(.breakStart)
@@ -37,6 +38,7 @@ extension Reducer {
   mutating func creditNaturalBreak(lasting duration: TimeInterval) {
     if duration >= timer.longBreakDuration {
       state.cyclesSinceLongBreak = 0
+      clearInputs()
       recordNaturalBreak(.long, lasting: duration)
     } else if duration >= timer.naturalBreakThreshold {
       state.cyclesSinceLongBreak += 1
@@ -151,7 +153,10 @@ extension Reducer {
   private mutating func abandonBreak(_ session: BreakSession) {
     emit(.hideOverlays)
     emit(.breakFinished(session.kind))
-    if session.kind == .long { state.cyclesSinceLongBreak = session.cyclesBeforeBreak }
+    if session.kind == .long {
+      state.cyclesSinceLongBreak = session.cyclesBeforeBreak
+      restoreInputs(from: session)
+    }
     finishBreak(session, completed: false, rested: session.elapsed(at: now))
   }
 
@@ -183,6 +188,7 @@ extension Reducer {
               postponed: true))))
       emit(.telemetry(.focusStarted))
       state.cyclesSinceLongBreak = session.cyclesBeforeBreak
+      restoreInputs(from: session)
       if session.kind != state.nextBreakKind || session.plannedAtStart != timer.duration(of: session.kind) {
         state.owedBreak = OwedBreak(kind: session.kind, duration: session.plannedAtStart)
       }

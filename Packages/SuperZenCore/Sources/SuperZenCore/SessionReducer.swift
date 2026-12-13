@@ -84,6 +84,7 @@ struct Reducer {
   }
 
   mutating func account(_ delta: TimeInterval, _ activity: ActivitySample) {
+    countInputs(activity.newInputs)
     guard delta > 0 else { return }
     if activity.secondsSinceInput < timer.idleThreshold {
       state.continuousActive += delta

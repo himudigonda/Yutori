@@ -9,6 +9,7 @@
 * **Your reminders** shows your own words on a wellness overlay, every so often or at a set time on the days you pick.
 * **Focus modes**: a macOS Focus can pause breaks or switch to another preset, and your own settings return when it ends.
 * **Shortcuts**: run one of your own shortcuts when a break starts and another when it ends.
+* **Long breaks after heavy typing**: when you have typed and clicked a lot, the next break is a long one. Only a count is kept, never which keys.
 * **Setup** picks a preset, your working hours, what breaks wait for and which reminders you want, shows a test reminder, and resumes where you left it. Open it again from Advanced.
 * **Your own words**: replace the affirmations with your own lines, and set the headline on the break screen.
 * **Stepping away** can count as a break after 1, 2, 5, 10 or a custom number of minutes.

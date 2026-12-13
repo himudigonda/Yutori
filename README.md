@@ -50,7 +50,7 @@ defaults delete com.himudigonda.SuperZen
 SuperZen works with **no special permissions**. The one it can use is optional: calendar access, and macOS only asks after you press **Allow**.
 
 * **Global shortcuts** use Carbon hotkeys (`RegisterEventHotKey`), so there is no Accessibility prompt.
-* **Typing and idle detection** read only how many seconds have passed since your last keyboard or mouse input (`CGEventSource`). No keystrokes are read or stored.
+* **Typing and idle detection** read only how many seconds have passed since your last keyboard or mouse input and how many key presses and clicks there were (`CGEventSource`). Which keys you press is never read, and the count is only kept until your next long break.
 * **The cursor nudge** follows the pointer with standard `NSEvent` mouse-move monitors.
 * **App usage in Insights** records the name of the frontmost app from `NSWorkspace` while you focus. You can turn it off in Advanced.
 * **Waiting during calls** asks Core Audio which processes are using a microphone, and Core Media I/O whether a camera is running. No audio or video is read.
@@ -65,7 +65,7 @@ Everything is stored locally with SwiftData. There are no accounts and no analyt
 
 ### The break cycle
 
-* **20-20-20 by default.** 20 minutes of focus, then a 20 second eye break. Every 4th break is a 5 minute long break to stand up and stretch. All lengths are adjustable, and long breaks can be turned off.
+* **20-20-20 by default.** 20 minutes of focus, then a 20 second eye break. Every 4th break is a 5 minute long break to stand up and stretch. All lengths are adjustable, and long breaks can be turned off. After a lot of typing and clicking, 8,000 presses unless you change it, the long break comes next instead of on its usual turn.
 * **A heads-up first.** A small pill follows your cursor for the last 10 seconds before a break, so nothing jumps at you. An optional reminder card can also appear at the top left, centre or right of the screen with Start, Skip and Snooze.
 * **Respectful of your flow.** If you are typing during the heads-up, the countdown holds on every surface until you pause, for at most 2 minutes.
 * **Stepping away counts.** If you are idle for at least 2 minutes (adjustable, and never less than the break length), it counts as a natural break and the next focus block starts fresh. Sitting still on a call does not count until the limit you set for waiting.

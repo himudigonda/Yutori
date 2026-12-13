@@ -18,6 +18,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public var guide = GuideSettings()
   public var calendar = CalendarSettings()
   public var pausedByFocus = false
+  public var workload = WorkloadSettings()
 
   public init() {}
 
@@ -36,6 +37,7 @@ public struct Settings: Codable, Equatable, Sendable {
     copy.timer.maxPostpones = max(0, timer.maxPostpones)
     copy.deferral = deferral.validated()
     copy.calendar = calendar.validated()
+    copy.workload = workload.validated()
     copy.plannedBreaks = plannedBreaks.map(\.validated)
     copy.skipPolicy.balancedLockRatio = min(
       SkipPolicy.lockRatioRange.upperBound, max(SkipPolicy.lockRatioRange.lowerBound, skipPolicy.balancedLockRatio))

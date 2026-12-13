@@ -10,6 +10,7 @@ public struct SessionState: Equatable, Sendable {
   public internal(set) var lastTick: Date?
   public internal(set) var lastInputAt: Date?
   public internal(set) var continuousActive: TimeInterval = 0
+  public internal(set) var inputsSinceLongBreak = 0
   public internal(set) var suspensions: Set<SuspendCause> = []
   public internal(set) var scheduleOverride = false
   public internal(set) var focusFilterOverride = false
@@ -31,8 +32,12 @@ public struct SessionState: Equatable, Sendable {
 
   public var nextBreakKind: BreakKind {
     if let owedBreak { return owedBreak.kind }
+    return isLongBreakDueByCycle || hasHeavyWorkload ? .long : .short
+  }
+
+  var isLongBreakDueByCycle: Bool {
     let every = settings.timer.longBreakEvery
-    return every > 0 && cyclesSinceLongBreak + 1 >= every ? .long : .short
+    return every > 0 && cyclesSinceLongBreak + 1 >= every
   }
 
   public var isScheduleSleeping: Bool {

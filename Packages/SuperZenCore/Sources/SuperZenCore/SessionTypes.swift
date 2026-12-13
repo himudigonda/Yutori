@@ -23,10 +23,12 @@ public struct ActivitySample: Equatable, Sendable {
 
   public var secondsSinceInput: TimeInterval
   public var secondsSinceKeyboard: TimeInterval
+  public var newInputs: Int
 
-  public init(secondsSinceInput: TimeInterval, secondsSinceKeyboard: TimeInterval) {
+  public init(secondsSinceInput: TimeInterval, secondsSinceKeyboard: TimeInterval, newInputs: Int = 0) {
     self.secondsSinceInput = max(0, secondsSinceInput)
     self.secondsSinceKeyboard = max(0, secondsSinceKeyboard)
+    self.newInputs = max(0, newInputs)
   }
 
   public static let present = ActivitySample(secondsSinceInput: 0, secondsSinceKeyboard: .infinity)
@@ -75,6 +77,7 @@ public struct BreakSession: Codable, Equatable, Sendable {
   public var timeClosed: TimeInterval?
   public var guideSeed: Int?
   public var guideSkipped: TimeInterval?
+  public var inputsBeforeBreak: Int?
 
   public init(
     kind: BreakKind,

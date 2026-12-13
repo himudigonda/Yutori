@@ -76,7 +76,7 @@ struct MenuBarPopover: View {
         title: String(localized: "Next break", comment: "Menu bar popover label"),
         value: nextBreak.formatted(date: .omitted, time: .shortened),
         detail: timingDetail
-          ?? "\(menu.nextBreakKind.title), \(DurationFormat.compact(stateManager.session.nextBreakDuration))")
+          ?? Self.breakDetail(for: menu, lasting: stateManager.session.nextBreakDuration))
     } else if let kind = menu.currentBreakKind {
       InfoLine(
         title: String(localized: "Back to work at", comment: "Menu bar popover label during a break"),
@@ -89,6 +89,14 @@ struct MenuBarPopover: View {
         value: String(localized: "On hold", comment: "Menu bar popover: no break scheduled"),
         detail: pausedDetail)
     }
+  }
+
+  static func breakDetail(for menu: MenuBarSnapshot, lasting duration: TimeInterval) -> String {
+    let summary = "\(menu.nextBreakKind.title), \(DurationFormat.compact(duration))"
+    guard menu.isLongForWorkload else { return summary }
+    return String(
+      localized: "\(summary), after a lot of typing and clicking",
+      comment: "Menu bar popover: why the next break is long, argument is like Long break, 5m")
   }
 
   private var timingDetail: String? {

@@ -19,6 +19,7 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
   public var customDue: [String: Date]?
   public var customFired: [String: Date]?
   public var focusFilterOverride: Bool?
+  public var inputsSinceLongBreak: Int?
 
   public init(of state: SessionState, at now: Date) {
     version = Self.currentVersion
@@ -36,6 +37,7 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
     customDue = state.customDue
     customFired = state.customFired
     focusFilterOverride = state.focusFilterOverride
+    inputsSinceLongBreak = state.inputsSinceLongBreak
   }
 
   public static func decode(_ data: Data) -> SessionSnapshot? {
@@ -79,6 +81,7 @@ extension Reducer {
       state.continuousActive = max(0, snapshot.continuousActive)
       state.scheduleOverride = snapshot.scheduleOverride
       state.focusFilterOverride = snapshot.focusFilterOverride ?? false
+      state.inputsSinceLongBreak = max(0, snapshot.inputsSinceLongBreak ?? 0)
       state.owedBreak = snapshot.owedBreak
       for (kind, due) in snapshot.wellnessDue where state.wellnessDue[kind] != nil {
         state.wellnessDue[kind] = due.clamped(notAfter: now.addingTimeInterval(state.settings.wellness[kind].interval))
