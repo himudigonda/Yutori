@@ -1,4 +1,5 @@
 import Foundation
+import SuperZenCore
 import Testing
 
 @testable import SuperZen
@@ -109,6 +110,13 @@ struct StringCatalogTests {
     let catalog = try CatalogFile()
     let missing = Self.optionLabels.filter { catalog.strings[$0] == nil }
     #expect(missing.isEmpty, "Untranslated option labels: \(missing)")
+  }
+
+  @Test func everyGuidedStepIsInTheCatalog() throws {
+    let catalog = try CatalogFile()
+    let missing = GuidedStep.allCases.flatMap { [$0.englishTitle, $0.englishText] }
+      .filter { catalog.strings[$0] == nil }
+    #expect(missing.isEmpty, "Untranslated steps: \(missing)")
   }
 
   @Test func optionLabelsResolveFromTheBuiltCatalog() throws {

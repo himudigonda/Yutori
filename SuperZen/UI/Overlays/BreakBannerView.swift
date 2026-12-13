@@ -10,7 +10,7 @@ struct BreakBannerView: View {
     HStack(spacing: ZenSpacing.md) {
       VStack(alignment: .leading, spacing: ZenSpacing.xxs) {
         if let kind = stateManager.menuBar.currentBreakKind {
-          Text(kind.title)
+          Text(stateManager.guide?.step.title ?? kind.title)
             .font(ZenFont.labelMedium)
             .foregroundStyle(ZenColor.onSurfaceVariant)
             .lineLimit(1)

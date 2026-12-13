@@ -19,6 +19,7 @@ extension Reducer {
       rebuilt.plannedAtStart = rebuilt.planned
       rebuilt.elapsedBeforeResume = 0
       rebuilt.resumedAt = now
+      rebuilt.guideSkipped = nil
       state.phase = .onBreak(rebuilt)
     }
     markPlannedBreaksAlreadyDue(previous: previous.plannedBreaks)

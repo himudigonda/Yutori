@@ -44,7 +44,11 @@ struct BreakOverlayView: View {
         .zenAnimation(.standard, value: breakProgress)
         .accessibilityHidden(true)
 
-        if let tip { BreakTipView(tip: tip) }
+        if let guide = stateManager.guide {
+          GuidedStepView(moment: guide) { stateManager.nextGuideStep() }
+        } else if let tip {
+          BreakTipView(tip: tip)
+        }
       }
 
       VStack(spacing: ZenSpacing.lg) {

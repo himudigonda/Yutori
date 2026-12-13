@@ -4,6 +4,8 @@ nonisolated enum ZenOverlayMetrics {
   static let contentMaxWidth: CGFloat = 840
   static let progressWidth: CGFloat = 460
   static let progressHeight: CGFloat = 6
+  static let guideWidth: CGFloat = 620
+  static let guideBadge: CGFloat = 88
   static let actionMinWidth: CGFloat = 196
   static let actionHeight: CGFloat = 56
   static let symbolBadge: CGFloat = 176

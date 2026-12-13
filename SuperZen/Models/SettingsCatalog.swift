@@ -233,6 +233,7 @@ nonisolated enum SettingsCatalog {
   static let soundBreakStartDefault = "Hero"
   static let soundBreakEndDefault = "Glass"
   static let soundNudgeDefault = "Pop"
+  static let soundGuideStepDefault = "Tink"
 
   // MARK: - Keyboard shortcuts
 

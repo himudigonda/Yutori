@@ -30,6 +30,7 @@ struct Reducer {
     case .emergencyExit: emergencyExit()
     case .snooze(let duration): snooze(duration ?? timer.snoozeDuration)
     case .extendBreak(let seconds): extendBreak(by: seconds)
+    case .nextGuideStep: nextGuideStep()
     case .togglePause: togglePause()
     case .pause(let duration): pauseRequested(for: duration)
     case .postpone(let duration): postpone(duration ?? timer.snoozeDuration)
@@ -73,7 +74,11 @@ struct Reducer {
       state.phase = .focus(pulse.focus)
       advance(pulse.focus, activity)
     case .onBreak(let session):
-      if now.isAtOrAfter(session.deadline) { completeBreak(session, rested: session.elapsed(at: now)) }
+      if now.isAtOrAfter(session.deadline) {
+        completeBreak(session, rested: session.elapsed(at: now))
+      } else {
+        followGuide(from: state.guidedMoment(at: now.addingTimeInterval(-delta)))
+      }
     }
   }
 

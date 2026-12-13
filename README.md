@@ -82,6 +82,10 @@ Three break styles decide how firm skipping is:
 * **Balanced:** skip after a short wait (half the break by default, never more than a fixed cap).
 * **Hardcore:** no skipping or snoozing. The two ways out are a skip during a call, and an emergency exit that waits 10 seconds and records the break as skipped.
 
+### Guided breaks
+
+Breaks of 2 minutes or more walk you through short steps: a stretch, a rest for your eyes, a breathing exercise with a pacer. Pick one kind or a mix, keep to steps you can do sitting down, or move on with **Next step**. The steps fill the break exactly, and a lock or restart continues where you were. Switch it off in Break Schedule to see a plain countdown.
+
 ### Wellness reminders
 
 Short, non-activating pulses for posture, blinking, drinking water and an occasional affirmation. They never take keyboard focus or block clicks, and each has its own interval. You can replace the affirmations with your own. They are timed reminders, not trackers.

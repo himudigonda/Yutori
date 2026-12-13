@@ -172,6 +172,16 @@ struct ScreenRenderTests {
     try await expectDrawn(MenuBarPopover(stateManager: manager), width: 340, height: 520)
   }
 
+  @Test(arguments: GuideStyle.allCases)
+  func guidedBreakSurfacesDraw(_ style: GuideStyle) async throws {
+    let manager = makeManager([SettingKey.longBreakEvery: 1, SettingKey.guidedBreakStyle: style.rawValue])
+    manager.startBreak()
+    #expect(manager.guide != nil)
+    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 1_440, height: 900)
+    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 800, height: 600)
+    try await expectDrawn(BreakBannerView().environmentObject(manager), width: 520, height: 120)
+  }
+
   @Test func heldAndIdleSurfacesDraw() async throws {
     let manager = makeManager()
     try await expectDrawn(

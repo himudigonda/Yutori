@@ -5,6 +5,7 @@ struct SoundEffectsView: View {
   @AppStorage(SettingKey.soundBreakStart) private var breakStart: String = SettingsCatalog.soundBreakStartDefault
   @AppStorage(SettingKey.soundBreakEnd) private var breakEnd: String = SettingsCatalog.soundBreakEndDefault
   @AppStorage(SettingKey.soundNudge) private var soundNudge: String = SettingsCatalog.soundNudgeDefault
+  @AppStorage(SettingKey.soundGuideStep) private var guideStep: String = SettingsCatalog.soundGuideStepDefault
 
   var body: some View {
     SettingsPage {
@@ -35,6 +36,10 @@ struct SoundEffectsView: View {
         SoundEventRow(
           title: String(localized: "Wellness nudge", comment: "Sound event row title"),
           selection: $soundNudge, volume: volume)
+        CardDivider()
+        SoundEventRow(
+          title: String(localized: "Guided break moves on", comment: "Sound event row title"),
+          selection: $guideStep, volume: volume)
       }
 
     }

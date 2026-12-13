@@ -17,6 +17,7 @@ final class StateManager: ObservableObject {
   @Published private(set) var dayProgressEnabled = false
   @Published private(set) var menuBar = MenuBarSnapshot.initial
   @Published private(set) var needsSetup = false
+  @Published private(set) var guide: GuidedMoment?
   @Published private(set) var emergencyExit = EmergencyExitCountdown()
 
   private(set) var session: SessionState
@@ -168,6 +169,7 @@ final class StateManager: ObservableObject {
   }
   func togglePause() { send(.togglePause) }
   func extendBreak(by seconds: TimeInterval) { send(.extendBreak(seconds)) }
+  func nextGuideStep() { send(.nextGuideStep) }
   func snoozeNudge(by seconds: TimeInterval? = nil) { send(.snooze(seconds)) }
 
   func lockScreen() {
@@ -262,6 +264,8 @@ final class StateManager: ObservableObject {
     let progress =
       dayProgressWindow.map { DayProgress.compute(window: $0, at: now, calendar: engine.calendar) } ?? .zero
     if dayProgress != progress { dayProgress = progress }
+    let moment = session.guidedMoment(at: now)
+    if guide != moment { guide = moment }
     let snapshot = MenuBarSnapshot(state: session, at: now)
     if menuBar != snapshot { menuBar = snapshot }
     if needsSetup != lacksOnboarding { needsSetup = lacksOnboarding }

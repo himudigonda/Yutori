@@ -22,7 +22,7 @@ class SoundManager {
   ]
 
   enum SoundEvent {
-    case breakStart, breakEnd, nudge
+    case breakStart, breakEnd, nudge, guideStep
   }
 
   func play(_ event: SoundEvent) {
@@ -44,6 +44,8 @@ class SoundManager {
         defaults.string(forKey: SettingKey.soundNudge)
         ?? SettingsCatalog
         .soundNudgeDefault
+    case .guideStep:
+      soundName = defaults.string(forKey: SettingKey.soundGuideStep) ?? SettingsCatalog.soundGuideStepDefault
     }
     playName(soundName)
   }

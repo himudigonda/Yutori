@@ -32,6 +32,7 @@ enum SettingsSections {
         SettingKey.snoozeDuration,
         SettingKey.deferralApps, SettingKey.deferralCap, SettingKey.deferralDuringCalls,
         SettingKey.deferralDuringFullscreen,
+        SettingKey.guidedBreaksEnabled, SettingKey.guidedBreakStyle, SettingKey.guidedBreaksSeatedOnly,
       ]
     case .wellnessReminders:
       return [
@@ -54,7 +55,7 @@ enum SettingsSections {
     case .soundEffects:
       return [
         SettingKey.soundVolume, SettingKey.soundBreakStart, SettingKey.soundBreakEnd,
-        SettingKey.soundNudge,
+        SettingKey.soundNudge, SettingKey.soundGuideStep,
       ]
     case .keyboardShortcuts:
       return [SettingKey.shortcutStartBreak, SettingKey.shortcutTogglePause, SettingKey.shortcutSkipBreak]

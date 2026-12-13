@@ -83,6 +83,10 @@ enum SettingKey {
   static let deferralDuringCalls = LegacyKey.deferralDuringCalls.rawValue
   static let deferralDuringFullscreen = LegacyKey.deferralDuringFullscreen.rawValue
   static let plannedBreaks = LegacyKey.plannedBreaks.rawValue
+  static let guidedBreaksEnabled = LegacyKey.guidedBreaksEnabled.rawValue
+  static let guidedBreakStyle = LegacyKey.guidedBreakStyle.rawValue
+  static let guidedBreaksSeatedOnly = LegacyKey.guidedBreaksSeatedOnly.rawValue
+  static let soundGuideStep = "soundGuideStep"
   static let breakTipsEnabled = "breakTipsEnabled"
   static let breakPresentation = "breakPresentation"
   static let automaticUpdateChecks = "automaticUpdateChecks"
@@ -113,6 +117,7 @@ enum SettingKey {
     wellnessCadenceVersion, maxPostpones, snoozeDuration, deferralApps, deferralCap, deferralDuringCalls,
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
     automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
+    guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -195,6 +200,10 @@ enum SettingKey {
       deferralDuringCalls: DeferralSettings().duringCalls,
       deferralDuringFullscreen: DeferralSettings().duringFullscreen,
       plannedBreaks: PlannedBreak.json(from: []),
+      guidedBreaksEnabled: GuideSettings().enabled,
+      guidedBreakStyle: GuideSettings().style.rawValue,
+      guidedBreaksSeatedOnly: GuideSettings().seatedOnly,
+      soundGuideStep: SettingsCatalog.soundGuideStepDefault,
     ])
   }
 }

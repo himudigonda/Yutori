@@ -14,6 +14,7 @@ public struct Settings: Codable, Equatable, Sendable {
   public var quietHours = QuietHours()
   public var deferral = DeferralSettings()
   public var plannedBreaks: [PlannedBreak] = []
+  public var guide = GuideSettings()
 
   public init() {}
 

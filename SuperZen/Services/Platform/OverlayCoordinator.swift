@@ -25,10 +25,11 @@ enum OverlayContent {
 
   var announcement: String? {
     switch self {
-    case .breakScreen, .breakBanner:
-      return String(
+    case .breakScreen(let manager), .breakBanner(let manager):
+      let started = String(
         localized: "Break started. Look away from the screen.",
         comment: "VoiceOver announcement when a break screen appears")
+      return manager.guide.map { "\(started) \($0.step.announcement)" } ?? started
     case .nudge:
       return String(
         localized: "Break starting soon.",
@@ -97,6 +98,10 @@ final class OverlayCoordinator {
       schedule(max(0.1, duration)) { [weak self] in self?.expire(presentation) }
     }
     return true
+  }
+
+  func announceLive(_ text: String) {
+    announce(text)
   }
 
   func dismiss(_ kind: OverlayKind) {

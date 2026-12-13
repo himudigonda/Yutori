@@ -58,6 +58,8 @@ enum SettingLimits {
     SettingKey.soundBreakStart: SoundManager.availableSounds,
     SettingKey.soundBreakEnd: SoundManager.availableSounds,
     SettingKey.soundNudge: SoundManager.availableSounds,
+    SettingKey.soundGuideStep: SoundManager.availableSounds,
+    SettingKey.guidedBreakStyle: GuideStyle.allCases.map(\.rawValue),
   ]
 
   private static func span(_ options: [Int]) -> ClosedRange<Double> {

@@ -83,6 +83,8 @@ struct SuperZenBreakScheduleView: View {
         .disabled(longBreakEvery <= 0)
       }
 
+      GuidedBreaksSection()
+
       PlannedBreaksSection()
 
       PageSection("Break skip difficulty") {

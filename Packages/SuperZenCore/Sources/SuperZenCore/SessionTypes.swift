@@ -72,6 +72,8 @@ public struct BreakSession: Codable, Equatable, Sendable {
   public var focusRemainingBeforeBreak: TimeInterval?
   public var cyclesBeforeBreak: Int
   public var timeClosed: TimeInterval?
+  public var guideSeed: Int?
+  public var guideSkipped: TimeInterval?
 
   public init(
     kind: BreakKind,
@@ -87,6 +89,7 @@ public struct BreakSession: Codable, Equatable, Sendable {
     self.resumedAt = startedAt
     self.focusRemainingBeforeBreak = focusRemainingBeforeBreak
     self.cyclesBeforeBreak = cyclesBeforeBreak
+    self.guideSeed = GuidedRoutine.seed(for: startedAt)
   }
 
   public var deadline: Date { resumedAt.addingTimeInterval(planned - elapsedBeforeResume - (timeClosed ?? 0)) }
@@ -177,6 +180,7 @@ public enum SessionEvent: Equatable, Sendable {
   case emergencyExit
   case snooze(TimeInterval?)
   case extendBreak(TimeInterval)
+  case nextGuideStep
   case togglePause
   case pause(for: TimeInterval?)
   case postpone(TimeInterval?)
@@ -187,6 +191,7 @@ public enum SoundCue: String, Sendable {
   case breakStart
   case breakEnd
   case nudge
+  case guideStep
 }
 
 public struct BreakOutcome: Equatable, Sendable {
@@ -218,6 +223,7 @@ public enum TelemetryEvent: Equatable, Sendable {
 public enum SessionEffect: Equatable, Sendable {
   case showNudge
   case showBreak(BreakKind)
+  case showGuideStep(GuidedStep)
   case showWellness(WellnessKind, duration: TimeInterval)
   case hideOverlays
   case play(SoundCue)

@@ -23,6 +23,8 @@ final class LiveSessionEffects: SessionEffectPerforming {
       presentAlertIfEnabled(for: manager)
     case .showBreak:
       presentBreak(for: manager)
+    case .showGuideStep(let step):
+      overlays.announceLive(step.announcement)
     case .showWellness(let kind, let duration):
       overlays.present(.wellness(kind), from: .live, for: duration)
     case .hideOverlays:
@@ -59,6 +61,7 @@ extension SoundCue {
     case .breakStart: return .breakStart
     case .breakEnd: return .breakEnd
     case .nudge: return .nudge
+    case .guideStep: return .guideStep
     }
   }
 }

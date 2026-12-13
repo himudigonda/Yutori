@@ -4,6 +4,7 @@
 
 ### ✨ Changes
 
+* **Guided breaks**: breaks of 2 minutes or more walk you through stretches, eye rest and paced breathing, with a seated-only option.
 * **Setup** picks a preset, your working hours, what breaks wait for and which reminders you want, shows a test reminder, and resumes where you left it. Open it again from Advanced.
 * **Your own words**: replace the affirmations with your own lines, and set the headline on the break screen.
 * **Stepping away** can count as a break after 1, 2, 5, 10 or a custom number of minutes.
