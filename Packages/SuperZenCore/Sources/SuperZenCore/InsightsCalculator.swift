@@ -207,36 +207,51 @@ public struct InsightsCalculator: Sendable {
 
     let remaining = goal - focus
     if remaining <= Self.goalTolerance { return .goalMet }
-    let shift = workShift(at: now, window: configuration.workWindow)
-    if now < shift.start { return .beforeWorkday(needed: remaining) }
-    if now.isAtOrAfter(shift.end) { return .workdayOver(shortBy: remaining) }
+    let work = workToday(at: now, window: configuration.workWindow)
+    let elapsed = work.worked.reduce(0) { $0 + $1.duration }
+    let left = work.left.reduce(0) { $0 + $1.duration }
+    if left <= 0 { return .workdayOver(shortBy: remaining) }
+    if elapsed <= 0 { return .beforeWorkday(needed: remaining) }
 
-    let elapsed = now.timeIntervalSince(shift.start)
-    let focusInShift = total(active, in: DateInterval(start: shift.start, end: now))
-    guard elapsed >= Self.minimumPaceSample, focusInShift > 0 else { return .gatheringPace(needed: remaining) }
+    let focusAtWork = work.worked.reduce(0) { $0 + total(active, in: $1) }
+    guard elapsed >= Self.minimumPaceSample, focusAtWork > 0 else { return .gatheringPace(needed: remaining) }
 
-    let pace = focusInShift / elapsed
-    let eta = now.addingTimeInterval(remaining / pace)
-    if eta.isAtOrBefore(shift.end) { return .onTrack(eta: eta) }
-    return .shortfall(projected: focus + pace * shift.end.timeIntervalSince(now), goal: goal)
+    let pace = focusAtWork / elapsed
+    if let eta = moment(after: remaining / pace, in: work.left) { return .onTrack(eta: eta) }
+    return .shortfall(projected: focus + pace * left, goal: goal)
   }
 
-  func workShift(at now: Date, window: TimeWindow?) -> DateInterval {
+  func workToday(at now: Date, window: TimeWindow?) -> (worked: [DateInterval], left: [DateInterval]) {
     let today = calendar.startOfDay(for: now)
     let wholeDay = calendar.dateInterval(of: .day, for: now) ?? DateInterval(start: today, duration: 86_400)
-    guard let window, window.startMinute != window.endMinute else { return wholeDay }
-    let yesterday = calendar.date(byAdding: .day, value: -1, to: today)
-    let candidates = [yesterday, today].compactMap { $0 }.compactMap {
-      DayProgress.shift(of: window, on: $0, calendar: calendar)
+    var segments = [wholeDay]
+    if let window, window.startMinute != window.endMinute {
+      let yesterday = calendar.date(byAdding: .day, value: -1, to: today)
+      let shifts = [yesterday, today].compactMap { $0 }.compactMap {
+        DayProgress.shift(of: window, on: $0, calendar: calendar)?.intersection(with: wholeDay)
+      }
+      if !shifts.isEmpty { segments = shifts.filter { $0.duration > 0 } }
     }
-    if let current = candidates.first(where: { now.isAtOrAfter($0.start) && now < $0.end }) { return current }
-    return DayProgress.shift(of: window, on: today, calendar: calendar) ?? wholeDay
+    return (
+      segments.filter { $0.start < now }.map { DateInterval(start: $0.start, end: min($0.end, now)) },
+      segments.filter { now < $0.end }.map { DateInterval(start: max($0.start, now), end: $0.end) }
+    )
+  }
+
+  func moment(after seconds: TimeInterval, in segments: [DateInterval]) -> Date? {
+    var pending = seconds
+    for segment in segments {
+      if pending <= segment.duration { return segment.start.addingTimeInterval(pending) }
+      pending -= segment.duration
+    }
+    return nil
   }
 
   func todayFraction(at now: Date, window: TimeWindow?) -> Double {
-    let shift = workShift(at: now, window: window)
-    guard shift.duration > 0 else { return 0 }
-    return max(0, min(1, now.timeIntervalSince(shift.start) / shift.duration))
+    let work = workToday(at: now, window: window)
+    let elapsed = work.worked.reduce(0) { $0 + $1.duration }
+    let length = elapsed + work.left.reduce(0) { $0 + $1.duration }
+    return length > 0 ? elapsed / length : 0
   }
 
   private func ratio(_ part: Double, _ whole: Double) -> Double? {

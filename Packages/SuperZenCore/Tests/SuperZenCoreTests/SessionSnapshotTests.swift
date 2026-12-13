@@ -95,6 +95,33 @@ private func relaunch(_ harness: Harness, after gap: TimeInterval, settings: Set
     #expect(late.breakOutcomes.isEmpty)
   }
 
+  @Test func timeTheAppWasClosedIsNotCountedAsRest() throws {
+    var settings = quietSettings()
+    settings.timer.shortBreakDuration = 60
+    var harness = Harness(settings: settings)
+    harness.send(.startBreak)
+    harness.run(for: 10)
+    var restored = try relaunch(harness, after: 20)
+    #expect(restored.remaining == 30)
+    restored = try relaunch(restored, after: 5)
+    #expect(restored.remaining == 25)
+    restored.run(for: 25)
+    #expect(restored.phase.isFocus)
+    #expect(restored.breakOutcomes.map(\.rested) == [35])
+    #expect(restored.breakOutcomes.map(\.planned) == [60])
+  }
+
+  @Test func relaunchingWhileTypingDoesNotGrantANewTypingCap() throws {
+    var harness = Harness(settings: quietSettings())
+    harness.run(for: 1195)
+    #expect(harness.phase.isNudge)
+    harness.run(for: 100, activity: .typing)
+    #expect(harness.phase.isNudge)
+    var restored = try relaunch(harness, after: 5)
+    restored.run(for: 35, activity: .typing)
+    #expect(restored.phase.breakKind == .short)
+  }
+
   @Test func aPlannedBreakAlreadyTakenTodayDoesNotFireAgain() throws {
     var settings = quietSettings()
     settings.plannedBreaks = [PlannedBreak(id: "lunch", minuteOfDay: 12 * 60 + 1, weekdays: [2], duration: 30)]

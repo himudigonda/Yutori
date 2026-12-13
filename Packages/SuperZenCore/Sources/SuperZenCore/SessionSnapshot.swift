@@ -39,6 +39,11 @@ public struct SessionSnapshot: Codable, Equatable, Sendable {
     return snapshot
   }
 
+  public func covers(_ current: Phase) -> Bool {
+    guard case .nudge(let saved) = phase, case .nudge(let block) = current else { return phase == current }
+    return saved.startedAt == block.startedAt
+  }
+
   public func encoded() throws -> Data {
     try JSONEncoder().encode(self)
   }
@@ -74,7 +79,7 @@ extension Reducer {
     }
 
     if case .paused(let pause) = snapshot.phase, pause.reason == .user, restoreUserPause(pause) { return }
-    if isContinuous { restorePhase(snapshot.phase) }
+    if isContinuous { restorePhase(snapshot.phase, savedAt: snapshot.savedAt) }
     guard state.hasOpenFocusSession else { return }
     emit(.telemetry(.focusStarted))
   }
@@ -91,10 +96,10 @@ extension Reducer {
     return true
   }
 
-  private mutating func restorePhase(_ phase: Phase) {
+  private mutating func restorePhase(_ phase: Phase, savedAt: Date) {
     switch phase {
     case .focus(let block), .nudge(let block):
-      resumeFocus(until: block.deadline, startedAt: block.startedAt)
+      resumeFocus(until: block.deadline, startedAt: block.startedAt, typingHeld: block.typingHeld)
     case .wellness(let pulse):
       resumeFocus(until: pulse.focus.deadline, startedAt: pulse.focus.startedAt)
     case .paused(let pause):
@@ -102,15 +107,17 @@ extension Reducer {
       resumeFocus(until: now.addingTimeInterval(remaining), startedAt: now)
     case .onBreak(let session):
       guard now < session.deadline, session.remaining(at: now) <= Settings.maximumDuration else { return }
-      state.phase = .onBreak(session)
+      state.phase = .onBreak(session.leavingOut(from: savedAt, to: now))
       emit(.showBreak(session.kind))
     case .naturalBreak:
       return
     }
   }
 
-  private mutating func resumeFocus(until deadline: Date, startedAt: Date?) {
+  private mutating func resumeFocus(until deadline: Date, startedAt: Date?, typingHeld: TimeInterval = 0) {
     let latest = now.addingTimeInterval(Settings.maximumDuration)
-    state.phase = .focus(FocusBlock(deadline: deadline.clamped(notAfter: latest), startedAt: startedAt))
+    state.phase = .focus(
+      FocusBlock(
+        deadline: deadline.clamped(notAfter: latest), startedAt: startedAt, typingHeld: max(0, typingHeld)))
   }
 }

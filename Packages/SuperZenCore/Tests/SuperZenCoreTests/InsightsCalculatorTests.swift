@@ -342,4 +342,38 @@ private func nyDate(_ year: Int, _ month: Int, _ day: Int, _ hour: Int, _ minute
     #expect(calendar.component(.hour, from: calendar.startOfDay(for: noon(6, 9))) == 1)
     #expect(calculator.streak(active: active, goal: 3600, at: noon(7, 9).addingTimeInterval(3600)) == 3)
   }
+
+  private func nightShift(_ range: InsightsRange = .today, at now: Date, focus: [ActivityInterval]) -> Forecast {
+    utcCalculator.compute(
+      range, at: now, data: TelemetrySnapshot(activity: focus),
+      configuration: config(focusMinutes: 240, window: TimeWindow(startMinute: 1320, endMinute: 360))
+    ).forecast
+  }
+
+  @Test func aNightShiftCountsOnlyTheWorkingHoursThatFallOnThisDay() {
+    let sinceMidnight = span(from: utcDate(2026, 11, 2, 0), seconds: 3 * 3600)
+    let beforeMidnight = span(from: utcDate(2026, 11, 1, 22), seconds: 600)
+    #expect(
+      nightShift(at: utcDate(2026, 11, 2, 3), focus: [beforeMidnight, sinceMidnight])
+        == .onTrack(eta: utcDate(2026, 11, 2, 4)))
+  }
+
+  @Test func aNightShiftGoalCanBeFinishedInTheEvening() {
+    let morning = span(from: utcDate(2026, 11, 2, 0), seconds: 3 * 3600)
+    #expect(nightShift(at: utcDate(2026, 11, 2, 12), focus: [morning]) == .onTrack(eta: utcDate(2026, 11, 3, 0)))
+    let short = span(from: utcDate(2026, 11, 2, 0), seconds: 2 * 3600)
+    guard case .shortfall(let projected, _) = nightShift(at: utcDate(2026, 11, 2, 23), focus: [short]) else {
+      Issue.record("expected a shortfall")
+      return
+    }
+    #expect(abs(projected - (7200 + 7200.0 / 7)) < 0.001)
+  }
+
+  @Test func aNightShiftPaceFollowsTheSameHours() {
+    guard case .pace(let delta) = nightShift(.week, at: utcDate(2026, 11, 2, 12), focus: []) else {
+      Issue.record("expected a pace")
+      return
+    }
+    #expect(abs(delta + (6 + 0.75) / 7) < 0.001)
+  }
 }

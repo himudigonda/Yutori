@@ -71,6 +71,7 @@ public struct BreakSession: Codable, Equatable, Sendable {
   public var resumedAt: Date
   public var focusRemainingBeforeBreak: TimeInterval?
   public var cyclesBeforeBreak: Int
+  public var timeClosed: TimeInterval?
 
   public init(
     kind: BreakKind,
@@ -88,7 +89,7 @@ public struct BreakSession: Codable, Equatable, Sendable {
     self.cyclesBeforeBreak = cyclesBeforeBreak
   }
 
-  public var deadline: Date { resumedAt.addingTimeInterval(planned - elapsedBeforeResume) }
+  public var deadline: Date { resumedAt.addingTimeInterval(planned - elapsedBeforeResume - (timeClosed ?? 0)) }
 
   public func elapsed(at now: Date) -> TimeInterval {
     max(0, elapsedBeforeResume + now.timeIntervalSince(resumedAt))
@@ -102,6 +103,12 @@ public struct BreakSession: Codable, Equatable, Sendable {
     var copy = self
     copy.elapsedBeforeResume = min(planned, elapsed(at: now))
     copy.resumedAt = now
+    return copy
+  }
+
+  func leavingOut(from closedAt: Date, to reopenedAt: Date) -> BreakSession {
+    var copy = frozen(at: closedAt).resumed(at: reopenedAt)
+    copy.timeClosed = (timeClosed ?? 0) + reopenedAt.timeIntervalSince(closedAt)
     return copy
   }
 
