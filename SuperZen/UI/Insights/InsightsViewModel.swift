@@ -201,7 +201,7 @@ final class InsightsViewModel: ObservableObject {
       || exists(WellnessRecordModel.self) || exists(WorkBlockAppUsage.self)
   }
 
-  private func historyStart(at now: Date) -> Date? {
+  static func historyStart(at now: Date, in defaults: UserDefaults) -> Date? {
     guard defaults.bool(forKey: SettingKey.dataRetentionEnabled) else { return nil }
     let days = max(1, defaults.integer(forKey: SettingKey.dataRetentionDays))
     return Calendar.current.date(byAdding: .day, value: -days, to: now)
@@ -219,7 +219,7 @@ final class InsightsViewModel: ObservableObject {
         focusMinutes: defaults.integer(forKey: SettingKey.dailyFocusGoalMinutes),
         breaks: defaults.integer(forKey: SettingKey.dailyBreakGoalCount)),
       workWindow: workday,
-      historyStart: historyStart(at: now))
+      historyStart: Self.historyStart(at: now, in: defaults))
   }
 
   private func present(

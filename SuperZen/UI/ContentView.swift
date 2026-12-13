@@ -2,8 +2,10 @@ import AppKit
 import SwiftUI
 
 struct ContentView: View {
+  static let selectionKey = "superzen.preferences.selection"
+
   let stateManager: StateManager
-  @AppStorage("superzen.preferences.selection")
+  @AppStorage(ContentView.selectionKey)
   private var selectionRawValue: String = PreferencesSection.general.rawValue
   @AppStorage("superzen.preferences.drawerCollapsed")
   private var isDrawerCollapsed = false

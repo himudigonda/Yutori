@@ -9,6 +9,8 @@ struct InsightsView: View {
   @Environment(\.modelContext) private var modelContext
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @StateObject private var viewModel = InsightsViewModel()
+  @StateObject private var review = WeeklyReviewModel()
+  @State private var reviewLeads = false
   @State private var confirmingClear = false
   @State private var rangeEdge: Edge = .trailing
 
@@ -40,7 +42,10 @@ struct InsightsView: View {
       }
     }
     .zenAnimation(.standard, value: viewModel.clearOutcome)
+    .onChange(of: viewModel.lastUpdated) { review.refresh(in: modelContext) }
     .task {
+      review.refresh(in: modelContext)
+      reviewLeads = review.review != nil && !review.isAnswered
       viewModel.load(context: modelContext)
       while !Task.isCancelled {
         do {
@@ -94,6 +99,8 @@ struct InsightsView: View {
       }
     }
 
+    if reviewLeads { WeeklyReviewSection(model: review) }
+
     VStack(alignment: .leading, spacing: ZenSpacing.xl) {
       kpiRow
       if let forecast = viewModel.forecastText {
@@ -102,7 +109,7 @@ struct InsightsView: View {
           message: forecast,
           icon: "calendar.badge.clock")
       }
-      SkipPatternCard(hour: viewModel.skipPatternHour)
+      if !suggestsPlannedBreak { SkipPatternCard(hour: viewModel.skipPatternHour) }
       CardSection(
         String(localized: "Focus trend", comment: "Insights section title"),
         subtitle: viewModel.selectedRange.trendTitle
@@ -148,6 +155,13 @@ struct InsightsView: View {
       appsContent
     }
     .fixedSize(horizontal: false, vertical: true)
+
+    if !reviewLeads { WeeklyReviewSection(model: review) }
+  }
+
+  private var suggestsPlannedBreak: Bool {
+    guard reviewLeads, case .plannedBreak = review.suggestion else { return false }
+    return true
   }
 
   private var kpiRow: some View {

@@ -10,6 +10,7 @@ enum SettingsSections {
     SettingKey.calendarOfferDismissed,
     SettingKey.activeFocusFilter,
     SettingKey.breakShortcutPending,
+    SettingKey.reviewSeenWeek, SettingKey.reviewAnsweredWeek, SettingKey.reviewUndo,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -24,6 +25,7 @@ enum SettingsSections {
         SettingKey.dayProgressEndMinute, SettingKey.dayProgressBarStyle,
         SettingKey.dayProgressMetric, SettingKey.dayProgressFills,
         SettingKey.dailyFocusGoalMinutes, SettingKey.dailyBreakGoalCount,
+        SettingKey.weeklyReviewEnabled,
       ]
     case .breakSchedule:
       return [

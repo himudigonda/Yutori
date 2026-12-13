@@ -116,6 +116,7 @@ A local dashboard built on Swift Charts:
 * A timeline of today's focus, idle time and breaks, and a 7 day heatmap of focus by hour.
 * A forecast of when you will reach today's goal, based on your workday hours.
 * Which apps you used during each focus block.
+* **Your last week**, once a week: your figures next to the week before, with at most one suggested change, such as a planned break at the hour you keep skipping. You can apply it, undo it or say not now. It needs three days of use and ten breaks in the week, and two weeks of kept history. Turn it off in **General, Goals & Analytics**.
 
 Stats are split by local hour and day, so midnight and daylight saving changes are counted correctly. Deleting history asks first and reports what was removed.
 

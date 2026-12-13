@@ -1,8 +1,10 @@
 import SuperZenCore
+import SwiftData
 import SwiftUI
 
 struct MenuBarPopover: View {
   @ObservedObject var stateManager: StateManager
+  @StateObject private var weeklyReview = WeeklyReviewModel()
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dismiss) private var dismiss
 
@@ -20,6 +22,7 @@ struct MenuBarPopover: View {
       ZenDivider()
       footer
     }
+    .onAppear { weeklyReview.refreshNotice(in: SuperZenApp.sharedModelContainer.mainContext) }
     .padding(ZenSpacing.lg)
     .frame(width: 340)
     .background(ZenColor.surfaceContainerLow, ignoresSafeAreaEdges: .all)
@@ -43,6 +46,11 @@ struct MenuBarPopover: View {
     actions
     TodayStrip()
     CalendarOffer()
+    WeeklyReviewNotice(model: weeklyReview) {
+      UserDefaults.standard.set(PreferencesSection.insights.rawValue, forKey: ContentView.selectionKey)
+      dismiss()
+      MainWindow.open(openWindow)
+    }
   }
 
   private var setupPrompt: some View {

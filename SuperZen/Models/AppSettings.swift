@@ -98,6 +98,10 @@ enum SettingKey {
   static let activeFocusFilter = "activeFocusFilter"
   static let workloadLongBreaks = LegacyKey.workloadLongBreaks.rawValue
   static let workloadLimit = LegacyKey.workloadLimit.rawValue
+  static let weeklyReviewEnabled = "weeklyReviewEnabled"
+  static let reviewSeenWeek = "reviewSeenWeek"
+  static let reviewAnsweredWeek = "reviewAnsweredWeek"
+  static let reviewUndo = "reviewUndo"
   static let breakShortcutStart = "breakShortcutStart"
   static let breakShortcutEnd = "breakShortcutEnd"
   static let breakShortcutLongOnly = "breakShortcutLongOnly"
@@ -136,7 +140,7 @@ enum SettingKey {
     calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
     calendarOfferDismissed, customReminders, focusFiltersEnabled, activeFocusFilter,
     breakShortcutStart, breakShortcutEnd, breakShortcutLongOnly, breakShortcutPending,
-    workloadLongBreaks, workloadLimit,
+    workloadLongBreaks, workloadLimit, weeklyReviewEnabled, reviewSeenWeek, reviewAnsweredWeek, reviewUndo,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -236,6 +240,10 @@ enum SettingKey {
       breakShortcutEnd: "",
       breakShortcutLongOnly: false,
       breakShortcutPending: false,
+      weeklyReviewEnabled: true,
+      reviewSeenWeek: "",
+      reviewAnsweredWeek: "",
+      reviewUndo: [String: String](),
       workloadLongBreaks: WorkloadSettings().enabled,
       workloadLimit: WorkloadSettings().limit,
     ])
