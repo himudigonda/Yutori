@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
+### ✨ New
+
+* **Guided breaks**: move back and forth between steps, turn exercises off, reorder them, add your own, and watch a small animation for each.
+* **Insights**: one plain sentence and three figures first, the rest under Details, an explained quality score and a break heatmap.
+* **Daily wrap-up**: an optional notification with the day's focus and breaks.
+* **Updates**: signed and notarized releases can be installed from inside the app.
+
+### ⚡ Performance
+
+* Fewer menu bar and view redraws, fewer microphone and camera checks, and no stats refresh while the window is hidden.
+
+### 🐛 Fixes
+
+* The guided step count no longer grows as you skip ahead.
+* A break moved earlier for a meeting keeps the focus time you had left.
+* A natural break paused by a Focus is recorded at the time it happened.
+
+
 ### ✨ Changes
 
 * **Guided breaks**: breaks of 2 minutes or more walk you through stretches, eye rest and paced breathing, with a seated-only option.

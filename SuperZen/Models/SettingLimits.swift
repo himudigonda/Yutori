@@ -42,6 +42,7 @@ enum SettingLimits {
       SettingKey.dayProgressEndMinute: minuteOfDay,
       SettingKey.quietHoursStartMinute: minuteOfDay,
       SettingKey.quietHoursEndMinute: minuteOfDay,
+      SettingKey.dailyWrapUpMinute: minuteOfDay,
     ]
   }()
 

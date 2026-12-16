@@ -24,7 +24,7 @@ A native macOS menu bar app that paces your screen time with the **20-20-20 rule
 3. Launch it. SuperZen lives in the menu bar and has no Dock icon. A short setup picks your rhythm, how firm breaks are, your working hours and your reminders. You can open it again from **Advanced**.
 4. If the release is not notarized, macOS will refuse to open it the first time. Open **System Settings, Privacy & Security**, choose **Open Anyway**, then confirm. The release notes say which kind of build you have.
 
-SuperZen does not install updates by itself. **About, Updates** checks for a newer version when you ask, or at launch and once a day if you switch on **Check automatically** (off by default), and links to the download. Quit SuperZen, then replace the copy in Applications.
+**About, Updates** checks for a newer version when you ask, or at launch and once a day if you switch on **Check automatically** (off by default), and links to the download. When both your copy and the new release are signed with the same Developer ID and notarized, it can install the update after you click; otherwise it opens the release page, where you quit SuperZen and replace the copy in Applications.
 
 ## Uninstall
 
@@ -57,7 +57,7 @@ SuperZen works with **no special permissions**. The one it can use is optional: 
 * **Waiting during fullscreen apps** reads the position and size of the frontmost app's windows, never their contents or titles.
 * **Planning around meetings** reads the events of the next day through EventKit: their times and attendees, and their link, location and notes to spot a video call. It only works out when you are busy. Event details are never stored or shown; the menu can show when your next meeting starts, and Settings lists your calendars so you can leave some out.
 
-Everything is stored locally with SwiftData. There are no accounts and no analytics service. The only network request SuperZen makes is the update check, which asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.
+Everything is stored locally with SwiftData. There are no accounts and no analytics service. The only network requests SuperZen makes are the update check and, when you choose to install, the download. The check asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.
 
 ---
 
@@ -150,17 +150,17 @@ docs/RELEASING.md        How to cut a release
 
 ## Build from source
 
-You need Xcode 26 or later. [`just`](https://github.com/casey/just) is optional but handy.
+You need Xcode 26 or later. [Broski](https://github.com/himudigonda/Broski) runs the tasks in `broskifile`; the `justfile` is kept as a fallback.
 
 ```bash
 git clone https://github.com/himudigonda/SuperZen.git
 cd SuperZen
 
-just build          # debug build
-just test           # unit and integration tests through xcodebuild
-just test-ui        # launch tests; macOS asks to allow UI automation
-just lint           # swiftlint --strict
-just test-scripts   # shellcheck and the release script tests
+broski run build          # debug build
+broski run test           # unit and integration tests through xcodebuild
+broski run test-ui        # launch tests; macOS asks to allow UI automation
+broski run lint           # swiftlint --strict
+broski run test-scripts   # shellcheck and the release script tests
 ```
 
 Or open `SuperZen.xcodeproj` and press Run.
@@ -171,11 +171,11 @@ The core package runs on its own, on macOS or Linux:
 swift test --package-path Packages/SuperZenCore
 ```
 
-Optional tools: `brew install just swiftlint swift-format shellcheck create-dmg`.
+Optional tools: `brew install swiftlint swift-format shellcheck create-dmg`.
 
 ## Releasing
 
-`just bump X.Y.Z`, add a `## [X.Y.Z]` section to `CHANGELOG.md`, merge, then `just ship X.Y.Z` on an up to date `main`. That checks the tree, runs lint and tests, builds the DMG and pushes the tag. The Release workflow then builds, optionally signs and notarizes, and publishes the DMG with its checksum. Full details, including the signing secrets, are in [docs/RELEASING.md](docs/RELEASING.md).
+`broski run bump X.Y.Z`, add a `## [X.Y.Z]` section to `CHANGELOG.md`, merge, then `broski run ship X.Y.Z` on an up to date `main`. That checks the tree, runs lint and tests, builds the DMG and pushes the tag. The Release workflow then builds, optionally signs and notarizes, and publishes the DMG with its checksum. Full details, including the signing secrets, are in [docs/RELEASING.md](docs/RELEASING.md).
 
 ---
 

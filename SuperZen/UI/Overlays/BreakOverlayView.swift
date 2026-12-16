@@ -3,7 +3,7 @@ import SuperZenCore
 import SwiftUI
 
 struct BreakOverlayView: View {
-  @EnvironmentObject var stateManager: StateManager
+  @Environment(StateManager.self) var stateManager
   var tip: BreakTip?
   @AppStorage(SettingKey.breakMessage) private var breakMessage = ""
 

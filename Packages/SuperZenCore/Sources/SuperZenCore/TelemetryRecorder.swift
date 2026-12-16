@@ -80,7 +80,8 @@ public struct TelemetryRecorder: Sendable {
 
   private static func breakRecord(_ outcome: BreakOutcome, result: BreakResult, endingAt now: Date) -> BreakRecord {
     let rested = outcome.rested.isFinite ? max(0, outcome.rested) : 0
+    let end = outcome.endedAt ?? now
     return BreakRecord(
-      kind: outcome.kind, result: result, start: now.addingTimeInterval(-rested), end: now, planned: outcome.planned)
+      kind: outcome.kind, result: result, start: end.addingTimeInterval(-rested), end: end, planned: outcome.planned)
   }
 }

@@ -2,7 +2,7 @@ import SuperZenCore
 import SwiftUI
 
 struct MenuBarLabel: View {
-  @ObservedObject var stateManager: StateManager
+  let stateManager: StateManager
   @Environment(\.openWindow) private var openWindow
   @AppStorage(SettingKey.menuBarDisplay) private var display = SettingsCatalog.menuBarDisplayDefault
   @AppStorage(SettingKey.timerStyle) private var timerStyleRaw = SettingsCatalog.timerStyleDefault
@@ -30,7 +30,7 @@ struct MenuBarLabel: View {
       }
     }
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(MenuBarLabelContent.spokenSummary(for: content.menu))
+    .accessibilityLabel(content.spokenSummary)
     .onReceive(NotificationCenter.default.publisher(for: MainWindow.reopenRequested)) { _ in
       MainWindow.open(openWindow)
     }
@@ -48,6 +48,17 @@ struct MenuBarLabelContent: Equatable {
 
   var showsIcon: Bool { display != "Text only" }
   var showsText: Bool { display != "Icon only" }
+  var showsSeconds: Bool { Self.showsSeconds(display: display, timerStyle: timerStyle) }
+
+  static func showsSeconds(display: String, timerStyle: TimerStyle) -> Bool {
+    display != "Icon only" && timerStyle == .clock
+  }
+
+  var spokenSummary: String {
+    var spoken = menu
+    if !showsSeconds { spoken.remaining = (menu.remaining / 60).rounded(.up) * 60 }
+    return Self.spokenSummary(for: spoken)
+  }
 
   var text: String {
     if menu.deferredByApp {

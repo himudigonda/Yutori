@@ -115,7 +115,7 @@ struct ScreenInteractionTests {
     manager.startBreak()
     let before = manager.timeRemaining
     let window = show(
-      BreakOverlayView().environmentObject(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
+      BreakOverlayView().environment(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
     defer { window.close() }
     click(window, x: 232, y: 532)
     #expect(manager.timeRemaining == before + 60)
@@ -129,7 +129,7 @@ struct ScreenInteractionTests {
     let manager = makeManager()
     manager.startBreak()
     let window = show(
-      BreakOverlayView().environmentObject(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
+      BreakOverlayView().environment(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
     defer { window.close() }
     click(window, x: 656, y: 532)
     #expect(manager.status == .active)
@@ -141,7 +141,7 @@ struct ScreenInteractionTests {
     manager.startBreak()
     #expect(!manager.canSkip)
     let window = show(
-      BreakOverlayView().environmentObject(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
+      BreakOverlayView().environment(manager).zenThemed(), size: CGSize(width: 1100, height: 700))
     defer { window.close() }
     click(window, x: 444, y: 532)
     #expect(manager.status == .onBreak)
@@ -155,7 +155,7 @@ struct ScreenInteractionTests {
     }
     #expect(manager.status == .nudge)
     let window = show(
-      FixedBreakAlertView().environmentObject(manager),
+      FixedBreakAlertView().environment(manager),
       size: OverlayGeometry.alertWindowSize)
     defer { window.close() }
     click(
@@ -171,7 +171,7 @@ struct ScreenInteractionTests {
       manager.tick()
     }
     let window = show(
-      FixedBreakAlertView().environmentObject(manager),
+      FixedBreakAlertView().environment(manager),
       size: OverlayGeometry.alertWindowSize)
     defer { window.close() }
     click(
@@ -188,7 +188,7 @@ struct ScreenInteractionTests {
       manager.tick()
     }
     let window = show(
-      FixedBreakAlertView().environmentObject(manager),
+      FixedBreakAlertView().environment(manager),
       size: OverlayGeometry.alertWindowSize)
     defer { window.close() }
     click(

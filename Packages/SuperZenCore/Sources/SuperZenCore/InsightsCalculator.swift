@@ -63,6 +63,12 @@ public struct InsightsCalculator: Sendable {
     let comparison = total(active, in: previous)
     let comparisonWasPruned = configuration.historyStart.map { previous.start < $0 } ?? false
 
+    var components: [QualityFactorKind: Double] = [:]
+    components[.focus] = focusRate
+    components[.breaks] = breakRate
+    components[.wellness] = wellnessRate
+    components[.interruptions] = interruptionScore
+
     return Insights(
       range: range,
       interval: window,
@@ -88,8 +94,8 @@ public struct InsightsCalculator: Sendable {
       focusGoalProgress: min(1, focus / (goals.focusSeconds * days)),
       breakGoalProgress: min(1, Double(taken) / (Double(goals.breaks) * days)),
       wellnessGoalProgress: min(1, Double(wellnessDone) / (Double(goals.wellness) * days)),
-      qualityScore: qualityScore(
-        [focusRate, breakRate, wellnessRate, interruptionScore], weights: configuration.profile.weights),
+      qualityScore: qualityScore(components, weights: configuration.profile.weights),
+      qualityFactors: qualityFactors(components, weights: configuration.profile.weights),
       hasData: focus + idle > 0 || !windowBreaks.isEmpty || !wellness.isEmpty,
       streakDays: streak(active: active, goal: goals.focusSeconds, at: now),
       activeDays: range == .today
@@ -179,16 +185,6 @@ public struct InsightsCalculator: Sendable {
       cursor = unit.end
     }
     return result
-  }
-
-  func qualityScore(_ components: [Double?], weights: QualityWeights) -> Int {
-    let weightList = [weights.focus, weights.breaks, weights.wellness, weights.interruptions]
-    let totalWeight = weightList.reduce(0, +)
-    guard totalWeight > 0 else { return 50 }
-    let weighted = zip(components, weightList).reduce(0.0) { sum, pair in
-      sum + (pair.0 ?? Self.neutralComponent) * pair.1
-    }
-    return Int.saturating((max(0, min(1, weighted / totalWeight)) * 100).rounded())
   }
 
   func forecast(

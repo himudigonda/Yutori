@@ -246,6 +246,26 @@ struct BreakBeforeMeetingTests {
     #expect(early.breakOutcomes.map(\.completed) == [true])
   }
 
+  @Test func theFocusLeftBeforeAPulledForwardBreakResumesAfterItWhenResetIsOff() {
+    var early = harness([meeting(from: 18, to: 48)]) { $0.timer.resetFocusAfterBreak = false }
+    let start = early.runToBreak()
+    #expect(abs(start - (18 - 80.0 / 60)) < 0.05)
+    early.run(for: 25)
+    #expect(early.phase.isFocus)
+    #expect(abs(early.remaining - 195) <= 2)
+  }
+
+  @Test func snoozingAPulledForwardBreakKeepsTheFocusLeftBeforeIt() {
+    var early = harness([meeting(from: 18, to: 48)]) { $0.timer.resetFocusAfterBreak = false }
+    for _ in 0..<1200 where early.phase.isFocus { early.run(for: 1) }
+    early.send(.snooze(30))
+    guard case .focus(let block) = early.phase else {
+      Issue.record("expected focus after the snooze")
+      return
+    }
+    #expect(block.deadlineBeforeMeeting != nil)
+  }
+
   @Test(arguments: [(22.0, 50.0), (5.0, 15.0)])
   func aBreakThatFitsAroundTheMeetingStaysPut(_ start: Double, _ end: Double) {
     var clear = harness([meeting(from: start, to: end)])

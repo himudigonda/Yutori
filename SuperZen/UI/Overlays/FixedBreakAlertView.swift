@@ -2,7 +2,7 @@ import SuperZenCore
 import SwiftUI
 
 struct FixedBreakAlertView: View {
-  @EnvironmentObject var stateManager: StateManager
+  @Environment(StateManager.self) var stateManager
   var isPreview: Bool = false
   private var snoozeDuration: TimeInterval { stateManager.session.settings.timer.snoozeDuration }
 

@@ -121,6 +121,21 @@ public struct MenuBarSnapshot: Equatable, Sendable {
   public var isPaused: Bool { glyph == .paused || glyph == .scheduleSleep || glyph == .focusFilter }
   public var isOnBreak: Bool { currentBreakKind != nil }
 
+  public func drawsSame(as other: MenuBarSnapshot, showingSeconds: Bool) -> Bool {
+    drawn(showingSeconds: showingSeconds) == other.drawn(showingSeconds: showingSeconds)
+  }
+
+  private func drawn(showingSeconds: Bool) -> MenuBarSnapshot {
+    var copy = self
+    let seconds = max(0, remaining.rounded(.up))
+    copy.remaining = showingSeconds ? seconds : (seconds / 60).rounded(.up)
+    copy.progress = (progress * 200).rounded(.down)
+    copy.nextBreakAt = nextBreakAt.map {
+      Date(timeIntervalSinceReferenceDate: ($0.timeIntervalSinceReferenceDate / 60).rounded(.down))
+    }
+    return copy
+  }
+
   static func pausedUntil(of state: SessionState) -> Date? {
     if case .paused(let pause) = state.phase, pause.reason == .user { return pause.until }
     return nil

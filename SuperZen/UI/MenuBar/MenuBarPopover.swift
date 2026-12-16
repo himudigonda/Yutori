@@ -3,12 +3,16 @@ import SwiftData
 import SwiftUI
 
 struct MenuBarPopover: View {
-  @ObservedObject var stateManager: StateManager
+  let stateManager: StateManager
   @StateObject private var weeklyReview = WeeklyReviewModel()
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dismiss) private var dismiss
 
-  private var menu: MenuBarSnapshot { stateManager.menuBar }
+  private var menu: MenuBarSnapshot {
+    var live = stateManager.menuBar
+    live.remaining = stateManager.timeRemaining
+    return live
+  }
   private var timer: TimerSettings { stateManager.session.settings.timer }
 
   var body: some View {

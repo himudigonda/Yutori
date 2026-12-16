@@ -41,7 +41,8 @@ import Testing
     harness.send(.togglePause)
     #expect(harness.phase.isFocus)
     #expect(harness.remaining == 1200)
-    let outcome = BreakOutcome(kind: .short, completed: true, rested: 200, planned: 20)
+    let outcome = BreakOutcome(
+      kind: .short, completed: true, rested: 200, planned: 20, endedAt: mondayNoon.addingTimeInterval(200))
     #expect(harness.telemetry == [.naturalBreak(outcome), .focusStarted])
   }
 }

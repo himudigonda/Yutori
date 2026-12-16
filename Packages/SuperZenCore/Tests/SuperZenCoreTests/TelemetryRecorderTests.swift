@@ -102,6 +102,18 @@ private func intervals(_ records: [TelemetryRecord]) -> [ActivityInterval] {
     #expect(record.rested == 600)
   }
 
+  @Test func naturalBreakEndsAtItsEndedAtMomentNotTheRecordingTime() {
+    var subject = recorder()
+    let pausedAt = mondayNoon.addingTimeInterval(200)
+    let records = subject.record(
+      .naturalBreak(BreakOutcome(kind: .short, completed: true, rested: 200, planned: 20, endedAt: pausedAt)),
+      at: mondayNoon.addingTimeInterval(3600))
+    #expect(
+      records.last
+        == .breakTaken(
+          BreakRecord(kind: .short, result: .natural, start: mondayNoon, end: pausedAt, planned: 20)))
+  }
+
   @Test func wellnessDoesNotInterruptTheOpenInterval() {
     var subject = recorder()
     _ = subject.record(.activeTime(5), at: mondayNoon.addingTimeInterval(5))

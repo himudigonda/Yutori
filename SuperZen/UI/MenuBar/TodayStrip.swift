@@ -75,7 +75,7 @@ final class TodayStripModel: ObservableObject {
     }
   }
 
-  private func compute() -> TodaySummary? {
+  func compute() -> TodaySummary? {
     let now = clock()
     let start = calendar.startOfDay(for: now)
     guard var snapshot = try? InsightsViewModel.fetchSnapshot(in: context(), from: start, to: now) else {

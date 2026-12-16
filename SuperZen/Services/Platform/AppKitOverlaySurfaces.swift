@@ -21,13 +21,13 @@ struct AppKitOverlaySurfaces: OverlaySurfaceMaking {
           backing: .buffered, defer: false)
         Self.style(window, level: Self.breakLevel)
         window.contentView = NSHostingView(
-          rootView: BreakOverlayView(tip: tip).environmentObject(manager)
+          rootView: BreakOverlayView(tip: tip).environment(manager)
             .frame(width: screen.frame.width, height: screen.frame.height))
         return window
       }
     case .breakBanner(let manager):
       let panel = Self.floatingPanel(size: OverlayGeometry.bannerWindowSize, level: .floating)
-      panel.contentView = NSHostingView(rootView: BreakBannerView().environmentObject(manager))
+      panel.contentView = NSHostingView(rootView: BreakBannerView().environment(manager))
       return PanelSurface(panel: panel, followsCursor: false) { _ in
         let frame = (NSScreen.main ?? NSScreen.screens.first)?.visibleFrame ?? .zero
         return OverlayGeometry.bannerOrigin(in: frame)
@@ -42,14 +42,14 @@ struct AppKitOverlaySurfaces: OverlaySurfaceMaking {
         WellnessOverlayView(type: .custom, statement: reminder.text, symbol: reminder.symbol))
     case .nudge(let manager):
       let panel = Self.nudgePanel()
-      panel.contentView = NSHostingView(rootView: NudgeOverlay().environmentObject(manager))
+      panel.contentView = NSHostingView(rootView: NudgeOverlay().environment(manager))
       return PanelSurface(panel: panel, followsCursor: true) { cursor in
         OverlayGeometry.nudgeOrigin(cursor: cursor, screens: NSScreen.screens.map(\.area))
       }
     case .alert(let manager, let style):
       let panel = Self.floatingPanel(size: OverlayGeometry.alertWindowSize, level: .floating)
       panel.contentView = NSHostingView(
-        rootView: FixedBreakAlertView(isPreview: style.isPreview).environmentObject(manager))
+        rootView: FixedBreakAlertView(isPreview: style.isPreview).environment(manager))
       let placement = AlertPlacement(setting: style.position)
       return PanelSurface(panel: panel, followsCursor: false) { _ in
         let cursor = NSEvent.mouseLocation

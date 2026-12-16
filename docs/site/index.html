@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SuperZen is a native macOS menu bar app that paces your screen time with the 20-20-20 rule.">
+<title>SuperZen: break reminders for macOS</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7fb;--surface:#ffffff;--text:#16181d;--muted:#4f5667;--accent:#1f5fd6;--accent-text:#ffffff;--border:#d9dde8;--shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1116;--surface:#181b22;--text:#eceef3;--muted:#a9b0be;--accent:#7aa8ff;--accent-text:#0b1220;--border:#2a2f3a;--shadow:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:1rem;line-height:1.6}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 40px;text-align:center}
+.eyebrow{margin:0 0 12px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+h1{margin:0 0 12px;font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.1;letter-spacing:-.02em}
+.lead{margin:0 auto 16px;max-width:36em;font-size:clamp(1.15rem,3.5vw,1.35rem);font-weight:600}
+.intro{margin:0 auto;max-width:40em;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--accent);font-weight:600;text-decoration:none;text-align:center}
+.btn-primary{background:var(--accent);color:var(--accent-text)}
+.btn-secondary{background:transparent;color:var(--accent)}
+.meta{margin:0;color:var(--muted);font-size:.9rem}
+section{padding:40px 0;border-top:1px solid var(--border)}
+h2{margin:0 0 8px;font-size:clamp(1.5rem,5vw,1.9rem);line-height:1.2}
+.sub{margin:0 0 24px;color:var(--muted);max-width:44em}
+h3{margin:0 0 8px;font-size:1.05rem;line-height:1.3}
+p{margin:0 0 12px}
+p:last-child{margin-bottom:0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.card p{color:var(--muted)}
+.card strong{color:var(--text)}
+.stats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 20px;text-align:center;box-shadow:var(--shadow)}
+.stat-value{display:block;font-size:2.4rem;font-weight:700;line-height:1.1;color:var(--accent)}
+.stat-label{display:block;margin-top:6px;font-weight:600}
+.stat-note{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:step;display:grid;gap:12px}
+ol.steps li{counter-increment:step;position:relative;padding:16px 16px 16px 60px;background:var(--surface);border:1px solid var(--border);border-radius:14px;color:var(--muted)}
+ol.steps li::before{content:counter(step);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-weight:700;display:flex;align-items:center;justify-content:center}
+ol.steps strong{color:var(--text)}
+pre{margin:12px 0 0;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+ul.plain{margin:0;padding-left:20px;color:var(--muted)}
+ul.plain li{margin-bottom:6px}
+.note{margin-top:20px;color:var(--muted);font-size:.95rem}
+footer{padding:32px 0 48px;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+footer p{margin:0 0 8px}
+@media (max-width:480px){.hero{padding:44px 0 28px}.actions{flex-direction:column;align-items:stretch}.btn{width:100%}section{padding:32px 0}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+<p class="eyebrow">Native macOS menu bar app</p>
+<h1>SuperZen</h1>
+<p class="lead">Your eyes and focus, looked after automatically.</p>
+<p class="intro">SuperZen paces your screen time with the 20-20-20 rule: every 20 minutes, look at something 20 feet (about 6 metres) away for 20 seconds. It stays out of your way the rest of the day.</p>
+<div class="actions">
+<a class="btn btn-primary" href="https://github.com/himudigonda/SuperZen/releases/latest">Download the latest release</a>
+<a class="btn btn-secondary" href="https://github.com/himudigonda/SuperZen">View the source</a>
+</div>
+<p class="meta">macOS 15 (Sequoia) or later, on Apple silicon or Intel.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<section>
+<h2>See it</h2>
+<img src="img/break.png" alt="SuperZen break screen with a countdown" style="max-width:100%;height:auto;border-radius:12px">
+<img src="img/insights.png" alt="Focus charts and break heatmaps in Insights" style="max-width:100%;height:auto;border-radius:12px;margin-top:16px">
+</section>
+<section id="rule">
+<h2>The 20-20-20 rule</h2>
+<p class="sub">The defaults follow the rule the app is named for. Every length is adjustable.</p>
+<div class="stats">
+<div class="stat"><span class="stat-value">20 min</span><span class="stat-label">of focus</span><span class="stat-note">then a break</span></div>
+<div class="stat"><span class="stat-value">20 sec</span><span class="stat-label">eye break</span><span class="stat-note">look 20 feet away</span></div>
+<div class="stat"><span class="stat-value">5 min</span><span class="stat-label">long break</span><span class="stat-note">every 4th break, to stand and stretch</span></div>
+</div>
+</section>
+
+<section id="cycle">
+<h2>The break cycle</h2>
+<p class="sub">SuperZen keeps time from the moment you sit down to the moment you leave, and warns you before it interrupts.</p>
+<div class="grid">
+<article class="card">
+<h3>A heads-up first</h3>
+<p>A small pill follows your cursor for the last 10 seconds before a break, so nothing jumps at you. An optional reminder card can appear at the top left, centre or right of the screen, with Start, Skip and Snooze.</p>
+</article>
+<article class="card">
+<h3>Respectful of your flow</h3>
+<p>If you are typing during the heads-up, the countdown holds on every surface until you pause, for at most 2 minutes.</p>
+</article>
+<article class="card">
+<h3>Stepping away counts</h3>
+<p>Idle for at least 2 minutes counts as a natural break, and the next focus block starts fresh. The 2 minutes is adjustable and is never less than the break length.</p>
+</article>
+<article class="card">
+<h3>Long breaks after heavy typing</h3>
+<p>After a lot of typing and clicking (8,000 presses unless you change it), the next break is a long one. Only a count is kept, never which keys.</p>
+</article>
+<article class="card">
+<h3>Sleep and lock pause the timer</h3>
+<p>Sleep, lock and user switching pause the timer, so a closed lid never turns into fake focus time or an instant break on wake.</p>
+</article>
+<article class="card">
+<h3>A restart picks up where you were</h3>
+<p>If SuperZen closes for less than 5 minutes, the countdown, cycle and any running break continue. A new day starts fresh, with no focus carried over from before a long pause.</p>
+</article>
+<article class="card">
+<h3>Breaks wait for what you are doing</h3>
+<p>During calls, in apps you list and optionally in fullscreen apps, a break waits for no longer than the limit you set.</p>
+</article>
+</div>
+</section>
+
+<section id="break-screen">
+<h2>The break screen</h2>
+<p class="sub">A full-screen shield appears on every connected display, above other windows, and rebuilds itself when displays are plugged in or rearranged.</p>
+<div class="grid">
+<article class="card">
+<h3>Make it yours</h3>
+<p>Pick a blurred-desktop, gradient or custom-image background, and set your own headline. During a break you can add a minute, lock the screen or skip.</p>
+</article>
+<article class="card">
+<h3>Banner or full screen</h3>
+<p>In Appearance, Break style can show a break as a small banner at the top of the screen instead of covering it. Hardcore always uses the full screen.</p>
+</article>
+<article class="card">
+<h3>Casual</h3>
+<p><strong>Skip any time.</strong></p>
+</article>
+<article class="card">
+<h3>Balanced</h3>
+<p><strong>Skip after a short wait.</strong> The wait is half the break by default and never more than a fixed cap.</p>
+</article>
+<article class="card">
+<h3>Hardcore</h3>
+<p><strong>No skipping or snoozing.</strong> The two ways out are a skip during a call or meeting, and an emergency exit that waits 10 seconds and records the break as skipped.</p>
+</article>
+</div>
+</section>
+
+<section id="guided">
+<h2>Guided breaks</h2>
+<p class="sub">Breaks of 2 minutes or more walk you through short steps.</p>
+<div class="grid">
+<article class="card">
+<h3>Stretch, rest, breathe</h3>
+<p>Steps include a stretch, a rest for your eyes, and a breathing exercise with a pacer. Pick one kind or a mix.</p>
+</article>
+<article class="card">
+<h3>Seated or on your feet</h3>
+<p>Keep to steps you can do sitting down, or move on with Next step on the break screen. The steps fill the break exactly, and a lock or restart continues where you were.</p>
+</article>
+<article class="card">
+<h3>Plain countdown</h3>
+<p>Switch guided breaks off in Break Schedule to see a plain countdown.</p>
+</article>
+</div>
+</section>
+
+<section id="reminders">
+<h2>Wellness and your reminders</h2>
+<p class="sub">Short reminders that never get in the way of what you are doing.</p>
+<div class="grid">
+<article class="card">
+<h3>Wellness reminders</h3>
+<p>Short, non-activating pulses for posture, blinking, drinking water and an occasional affirmation. They never take keyboard focus or block clicks, and each has its own interval. You can replace the affirmations with your own lines. They are timed reminders, not trackers.</p>
+</article>
+<article class="card">
+<h3>Your reminders</h3>
+<p>Add up to 20 of your own, in your own words, with a symbol you pick: every so often, or at a set time on the days you choose. A repeating one waits out quiet hours. One at a set time ignores them, and if you are away or on a break it waits up to four hours for you.</p>
+<p>None appear while SuperZen is paused or not running, so do not rely on it alone for medication.</p>
+</article>
+<article class="card">
+<h3>Quiet hours</h3>
+<p>Silence wellness reminders during a window, including one that crosses midnight.</p>
+</article>
+</div>
+</section>
+
+<section id="scheduling">
+<h2>Scheduling and automation</h2>
+<p class="sub">SuperZen follows your day and works with the tools you already use.</p>
+<div class="grid">
+<article class="card">
+<h3>Focus schedule</h3>
+<p>Choose working hours and weekdays. Outside them SuperZen sleeps.</p>
+</article>
+<article class="card">
+<h3>Planned breaks</h3>
+<p>A break at a set time on the days you choose. It starts right at that time, without the heads-up. A call or listed app holds it for up to the limit you set, and time away of more than 5 minutes skips it.</p>
+</article>
+<article class="card">
+<h3>Meetings</h3>
+<p>With calendar access, a break that would land in a meeting moves to just before it, and any other break waits until the meeting ends. Events with other people or a video link count; all-day, free and declined ones do not. Calendar access is optional, and you can leave calendars out.</p>
+</article>
+<article class="card">
+<h3>Focus modes</h3>
+<p>In System Settings, add SuperZen under Focus Filters to pause breaks or switch to another preset while a Focus is on. Your own settings come back when it ends, and Resume works at any time.</p>
+</article>
+<article class="card">
+<h3>Shortcuts and URLs</h3>
+<p>Run a shortcut you made in Apple's Shortcuts app when a break starts and another when it ends. The second one also runs when you skip, snooze or quit mid-break. A <code>superzen://</code> URL scheme starts, skips, pauses and resumes.</p>
+</article>
+<article class="card">
+<h3>Day progress</h3>
+<p>An optional menu bar bar or label shows how much of your workday is done.</p>
+</article>
+</div>
+</section>
+
+<section id="insights">
+<h2>Insights</h2>
+<p class="sub">A local dashboard built on Swift Charts.</p>
+<div class="grid">
+<article class="card">
+<h3>Today at a glance</h3>
+<p>Focus against your daily goal, breaks taken and skipped, your streak, and a 0 to 100 focus quality score.</p>
+</article>
+<article class="card">
+<h3>Trends and timelines</h3>
+<p>A focus trend for today, the week or the month, compared with the same slice of the previous period. A timeline of today's focus, idle time and breaks, and a 7 day heatmap of focus by hour.</p>
+</article>
+<article class="card">
+<h3>Forecast and apps</h3>
+<p>A forecast of when you will reach today's goal, based on your workday hours. Which apps you used during each focus block.</p>
+</article>
+<article class="card">
+<h3>Your last week</h3>
+<p>Once a week, your figures next to the week before, with at most one suggested change, such as a planned break at the hour you keep skipping. You can apply it, undo it or say not now. Turn it off in General, Goals &amp; Analytics.</p>
+</article>
+<article class="card">
+<h3>Export and delete</h3>
+<p>Export breaks, wellness and focus sessions as CSV or JSON. Deleting history asks first and reports what was removed.</p>
+</article>
+</div>
+</section>
+
+<section id="privacy">
+<h2>Privacy</h2>
+<p class="sub">SuperZen works with no special permissions. Everything stays on your Mac.</p>
+<div class="grid">
+<article class="card">
+<h3>No accounts, no analytics</h3>
+<p>Everything is stored locally with SwiftData. There are no accounts and no analytics service.</p>
+</article>
+<article class="card">
+<h3>One network request</h3>
+<p>The only network requests are the update check and, when you choose to install, the download. The check asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.</p>
+</article>
+<article class="card">
+<h3>What it reads</h3>
+<ul class="plain">
+<li>Seconds since your last keyboard or mouse input, and how many key presses and clicks there were. Which keys you press is never read.</li>
+<li>The name of the frontmost app, if you keep app usage on in Advanced.</li>
+<li>Whether a call or camera is running. No audio or video is read.</li>
+<li>The position and size of fullscreen app windows, never their contents or titles.</li>
+<li>Calendar events, only to work out when you are busy. Event details are never stored or shown.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section id="moving">
+<h2>Accessibility, languages and moving Macs</h2>
+<div class="grid">
+<article class="card">
+<h3>Accessible</h3>
+<ul class="plain">
+<li>Every control has a VoiceOver label, and breaks, the heads-up and wellness reminders are announced.</li>
+<li>Animations respect Reduce Motion.</li>
+<li>Increase Contrast raises the app's contrast profile.</li>
+</ul>
+</article>
+<article class="card">
+<h3>Languages</h3>
+<p>English, Spanish, French and German, with proper plurals. Times follow your locale, including 24-hour clocks, and weekdays start on your locale's first day.</p>
+</article>
+<article class="card">
+<h3>Moving to another Mac</h3>
+<p>Advanced, Backup saves your settings to a JSON file and loads them again. It leaves out your history, the custom image path, the shortcuts you run with breaks and whether SuperZen opens at login.</p>
+</article>
+</div>
+</section>
+
+<section id="install">
+<h2>Download and install</h2>
+<p class="sub">SuperZen is distributed as a DMG on GitHub Releases.</p>
+<ol class="steps">
+<li><strong>Download</strong> <code>SuperZen-x.y.z.dmg</code> from the <a href="https://github.com/himudigonda/SuperZen/releases/latest">Releases</a> page. Each release lists the DMG's SHA-256 checksum.</li>
+<li><strong>Install.</strong> Open the DMG and drag SuperZen into Applications.</li>
+<li><strong>Launch.</strong> SuperZen lives in the menu bar and has no Dock icon. A short setup picks your rhythm, how firm breaks are, your working hours and your reminders. Open it again from Advanced.</li>
+<li><strong>Open unnotarized builds.</strong> If a release is not notarized, macOS refuses to open it the first time. Open System Settings, Privacy &amp; Security, choose Open Anyway, then confirm. The release notes say which kind of build you have.</li>
+</ol>
+<p class="note">About, Updates checks for a newer version when you ask, or at launch and once a day if you turn on Check automatically (off by default), and links to the download. Signed and notarized releases can be installed from there with one click.</p>
+</section>
+
+<section id="uninstall">
+<h2>Uninstall</h2>
+<ol class="steps">
+<li>If you turned on Open at login, turn it off in SuperZen's General settings.</li>
+<li>Quit SuperZen from the menu bar and move it from Applications to the Trash.</li>
+<li>To remove your history and settings as well, run:
+<pre><code>rm -rf ~/Library/Application\ Support/SuperZen
+defaults delete com.himudigonda.SuperZen</code></pre>
+</li>
+</ol>
+</section>
+
+<section id="source">
+<h2>Build from source</h2>
+<p class="sub">You need Xcode 26 or later. <a href="https://github.com/casey/just">just</a> is optional but handy.</p>
+<pre><code>git clone https://github.com/himudigonda/SuperZen.git
+cd SuperZen
+just build
+just test</code></pre>
+<p class="note">Or open <code>SuperZen.xcodeproj</code> and press Run. The core timing package runs on its own with <code>swift test --package-path Packages/SuperZenCore</code>.</p>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<p>SuperZen is released under the <a href="https://github.com/himudigonda/SuperZen/blob/main/LICENSE">Apache License 2.0</a>. The bundled Google Sans typeface is licensed under the SIL Open Font License 1.1.</p>
+<p>SuperZen takes inspiration from LookAway by Kushagra Agarwal. SuperZen is an independent project and is not affiliated with Mystical Bits, LLC or Kushagra Agarwal.</p>
+<p>Copyright &copy; 2026 Himansh Mudigonda.</p>
+</div>
+</footer>
+</body>
+</html>

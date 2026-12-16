@@ -44,7 +44,7 @@ struct HardcoreCallSkipTests {
       contentRect: CGRect(origin: CGPoint(x: -6000, y: -6000), size: size), styleMask: [.titled], backing: .buffered,
       defer: false)
     window.isReleasedWhenClosed = false
-    window.contentView = NSHostingView(rootView: BreakOverlayView().environmentObject(manager).zenThemed())
+    window.contentView = NSHostingView(rootView: BreakOverlayView().environment(manager).zenThemed())
     window.setContentSize(size)
     window.setFrameOrigin(CGPoint(x: -6000, y: -6000))
     window.orderFront(nil)

@@ -29,13 +29,25 @@ public struct AvailableRelease: Equatable, Sendable {
   public let version: String
   public let page: URL
 
-  public init(version: String, page: URL) {
+  public let download: URL?
+
+  public init(version: String, page: URL, download: URL? = nil) {
     self.version = version
     self.page = page
+    self.download = download
+  }
+}
+
+private struct ReleaseAsset: Decodable {
+  let url: String
+
+  enum CodingKeys: String, CodingKey {
+    case url = "browser_download_url"
   }
 }
 
 private struct ReleasePayload: Decodable {
+  let assets: [ReleaseAsset]?
   let tag: String
   let page: String
   let draft: Bool?
@@ -46,12 +58,14 @@ private struct ReleasePayload: Decodable {
     case page = "html_url"
     case draft
     case prerelease
+    case assets
   }
 }
 
 public enum ReleaseFeed {
   public static let latest = "https://api.github.com/repos/himudigonda/SuperZen/releases/latest"
   public static let pagePrefix = "https://github.com/himudigonda/SuperZen/releases/"
+  public static let downloadPrefix = pagePrefix + "download/"
   public static let maximumBytes = 256 * 1024
 
   public enum Failure: Error, Equatable {
@@ -69,6 +83,8 @@ public enum ReleaseFeed {
     else { throw Failure.unreadable }
     guard payload.draft != true, payload.prerelease != true, installed < latest else { return nil }
     let version = payload.tag.hasPrefix("v") ? String(payload.tag.dropFirst()) : payload.tag
-    return AvailableRelease(version: version, page: page)
+    let expected = "\(downloadPrefix)\(payload.tag)/SuperZen-\(version).dmg"
+    let asset = payload.assets?.first { $0.url == expected }
+    return AvailableRelease(version: version, page: page, download: asset.flatMap { URL(string: $0.url) })
   }
 }

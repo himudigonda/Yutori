@@ -51,14 +51,17 @@ public struct FocusBlock: Codable, Equatable, Sendable {
   public var startedAt: Date?
   public var typingHeld: TimeInterval
   public var contextDeferralStartedAt: Date?
+  public var deadlineBeforeMeeting: Date?
 
   public init(
-    deadline: Date, startedAt: Date? = nil, typingHeld: TimeInterval = 0, contextDeferralStartedAt: Date? = nil
+    deadline: Date, startedAt: Date? = nil, typingHeld: TimeInterval = 0, contextDeferralStartedAt: Date? = nil,
+    deadlineBeforeMeeting: Date? = nil
   ) {
     self.deadline = deadline
     self.startedAt = startedAt
     self.typingHeld = typingHeld
     self.contextDeferralStartedAt = contextDeferralStartedAt
+    self.deadlineBeforeMeeting = deadlineBeforeMeeting
   }
 
   public func remaining(at now: Date) -> TimeInterval {
@@ -207,13 +210,18 @@ public struct BreakOutcome: Equatable, Sendable {
   public var rested: TimeInterval
   public var planned: TimeInterval
   public var postponed: Bool
+  public var endedAt: Date?
 
-  public init(kind: BreakKind, completed: Bool, rested: TimeInterval, planned: TimeInterval, postponed: Bool = false) {
+  public init(
+    kind: BreakKind, completed: Bool, rested: TimeInterval, planned: TimeInterval, postponed: Bool = false,
+    endedAt: Date? = nil
+  ) {
     self.kind = kind
     self.completed = completed
     self.rested = rested
     self.planned = planned
     self.postponed = postponed
+    self.endedAt = endedAt
   }
 }
 

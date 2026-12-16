@@ -2,7 +2,7 @@ import SuperZenCore
 import SwiftUI
 
 struct PopoverActions: View {
-  @ObservedObject var stateManager: StateManager
+  let stateManager: StateManager
   let dismiss: () -> Void
 
   private var menu: MenuBarSnapshot { stateManager.menuBar }

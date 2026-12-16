@@ -11,6 +11,7 @@ enum SettingsSections {
     SettingKey.activeFocusFilter,
     SettingKey.breakShortcutPending,
     SettingKey.reviewSeenWeek, SettingKey.reviewAnsweredWeek, SettingKey.reviewUndo,
+    SettingKey.dailyWrapUpDeliveredDay,
   ]
 
   static func keys(for section: PreferencesSection) -> [String] {
@@ -25,7 +26,7 @@ enum SettingsSections {
         SettingKey.dayProgressEndMinute, SettingKey.dayProgressBarStyle,
         SettingKey.dayProgressMetric, SettingKey.dayProgressFills,
         SettingKey.dailyFocusGoalMinutes, SettingKey.dailyBreakGoalCount,
-        SettingKey.weeklyReviewEnabled,
+        SettingKey.weeklyReviewEnabled, SettingKey.dailyWrapUpEnabled, SettingKey.dailyWrapUpMinute,
       ]
     case .breakSchedule:
       return [
@@ -39,6 +40,7 @@ enum SettingsSections {
         SettingKey.deferralApps, SettingKey.deferralCap, SettingKey.deferralDuringCalls,
         SettingKey.deferralDuringFullscreen,
         SettingKey.guidedBreaksEnabled, SettingKey.guidedBreakStyle, SettingKey.guidedBreaksSeatedOnly,
+        SettingKey.guidedExercisesOff, SettingKey.guidedExerciseOrder, SettingKey.guidedCustomExercises,
         SettingKey.calendarEnabled, SettingKey.calendarHoldBreaks, SettingKey.calendarBreakBefore,
         SettingKey.calendarEveryBusyEvent, SettingKey.calendarExcluded,
         SettingKey.breakShortcutStart, SettingKey.breakShortcutEnd, SettingKey.breakShortcutLongOnly,

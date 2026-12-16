@@ -43,7 +43,6 @@ extension InsightsViewModel {
     case focus
     case breaks
     case streak
-    case quality
   }
 
   struct KPI: Identifiable, Equatable {
@@ -55,6 +54,18 @@ extension InsightsViewModel {
     let icon: String
 
     var id: KPIKind { kind }
+  }
+
+  struct QualityExplanation: Equatable {
+    let score: Int
+    let rows: [QualityRow]
+  }
+
+  struct QualityRow: Identifiable, Equatable {
+    let id: String
+    let title: String
+    let detail: String
+    let progress: Double
   }
 
   struct DetailStat: Identifiable, Equatable {

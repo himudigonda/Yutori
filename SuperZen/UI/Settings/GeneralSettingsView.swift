@@ -191,6 +191,8 @@ struct GeneralSettingsView: View {
               localized: "Comparing weeks needs at least 21 days of history. Change it in Advanced.",
               comment: "Goals settings row subtitle when history is kept too briefly for the weekly review"),
           isOn: $weeklyReviewEnabled)
+        CardDivider()
+        DailyWrapUpRows()
       }
     }
   }

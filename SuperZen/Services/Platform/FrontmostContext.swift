@@ -3,11 +3,15 @@ import SuperZenCore
 
 @MainActor
 protocol ContextProviding {
-  func sample(for settings: DeferralSettings) -> ContextSample
+  func sample(for settings: DeferralSettings, probingCalls: Bool) -> ContextSample
+}
+
+extension ContextProviding {
+  func sample(for settings: DeferralSettings) -> ContextSample { sample(for: settings, probingCalls: true) }
 }
 
 struct NoContext: ContextProviding {
-  func sample(for settings: DeferralSettings) -> ContextSample { .unknown }
+  func sample(for settings: DeferralSettings, probingCalls: Bool) -> ContextSample { .unknown }
 }
 
 struct ExpiringProbe<Key: Equatable> {
@@ -66,7 +70,7 @@ final class FrontmostContext: ContextProviding {
     self.fullscreen = fullscreen
   }
 
-  func sample(for settings: DeferralSettings) -> ContextSample {
+  func sample(for settings: DeferralSettings, probingCalls: Bool) -> ContextSample {
     let app = frontmost()
     let now = clock.now
     var sample = ContextSample(frontmostBundleID: app.bundleID)
@@ -75,10 +79,10 @@ final class FrontmostContext: ContextProviding {
       fullscreenProbe.invalidate()
       return sample
     }
-    if settings.duringCalls {
-      sample.isCallInProgress = callProbe.value(at: now) { microphone() || camera() }
-    } else {
+    if !settings.duringCalls {
       callProbe.invalidate()
+    } else if probingCalls {
+      sample.isCallInProgress = callProbe.value(at: now) { microphone() || camera() }
     }
     if settings.duringFullscreen, let pid = app.pid, pid != ProcessInfo.processInfo.processIdentifier {
       sample.isFullscreenAppFrontmost = fullscreenProbe.value(for: pid, at: now) { fullscreen(pid) }

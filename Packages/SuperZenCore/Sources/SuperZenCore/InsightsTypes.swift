@@ -157,6 +157,7 @@ public struct Insights: Equatable, Sendable {
   public var breakGoalProgress: Double
   public var wellnessGoalProgress: Double
   public var qualityScore: Int
+  public var qualityFactors: [QualityFactor]
   public var hasData: Bool
   public var streakDays: Int
   public var activeDays: Int

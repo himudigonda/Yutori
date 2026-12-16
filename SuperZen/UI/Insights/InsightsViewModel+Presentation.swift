@@ -33,13 +33,6 @@ extension InsightsViewModel {
         caption: String(localized: "Days in a row at your focus goal", comment: "Insights KPI caption"),
         progress: nil,
         icon: "flame"),
-      KPI(
-        kind: .quality,
-        title: String(localized: "Quality", comment: "Insights KPI title"),
-        value: result.hasData ? "\(result.qualityScore)" : InsightsFormat.noValue,
-        caption: String(localized: "Score out of 100", comment: "Insights KPI caption under the quality score"),
-        progress: result.hasData ? Double(result.qualityScore) / 100 : nil,
-        icon: "checkmark.seal"),
     ]
   }
 
@@ -72,6 +65,85 @@ extension InsightsViewModel {
         id: "wellness", title: String(localized: "Wellness done", comment: "Insights detail title"),
         value: result.wellnessTotal > 0 ? "\(result.wellnessCompleted)/\(result.wellnessTotal)" : "–", icon: "heart"),
     ]
+  }
+
+  static func describe(_ headline: InsightHeadline, range: Range) -> String {
+    let time = { (seconds: TimeInterval) in InsightsFormat.duration(seconds) }
+    switch (headline, range) {
+    case (.nothingRecorded, .today):
+      return String(localized: "Nothing recorded yet today.", comment: "Insights headline")
+    case (.nothingRecorded, .week):
+      return String(localized: "Nothing recorded in the last 7 days.", comment: "Insights headline")
+    case (.nothingRecorded, .month):
+      return String(localized: "Nothing recorded in the last 30 days.", comment: "Insights headline")
+    case (.goalReached(let focus, let goal), .today):
+      return String(
+        localized: "You focused \(time(focus)) today and reached your \(time(goal)) goal.",
+        comment: "Insights headline")
+    case (.goalReached(let focus, let goal), .week):
+      return String(
+        localized: "You focused \(time(focus)) in the last 7 days and reached your \(time(goal)) goal.",
+        comment: "Insights headline")
+    case (.goalReached(let focus, let goal), .month):
+      return String(
+        localized: "You focused \(time(focus)) in the last 30 days and reached your \(time(goal)) goal.",
+        comment: "Insights headline")
+    case (.progress(let focus, let goal, let percent), .today):
+      return String(
+        localized: "You focused \(time(focus)) today, \(percent)% of your \(time(goal)) goal.",
+        comment: "Insights headline")
+    case (.progress(let focus, let goal, let percent), .week):
+      return String(
+        localized: "You focused \(time(focus)) in the last 7 days, \(percent)% of your \(time(goal)) goal.",
+        comment: "Insights headline")
+    case (.progress(let focus, let goal, let percent), .month):
+      return String(
+        localized: "You focused \(time(focus)) in the last 30 days, \(percent)% of your \(time(goal)) goal.",
+        comment: "Insights headline")
+    }
+  }
+
+  static func describe(_ note: InsightNote, on day: Date) -> String {
+    let share = { (fraction: Double) in fraction.formatted(.percent.precision(.fractionLength(0))) }
+    switch note {
+    case .bestFocusHours(let start, let end):
+      return String(
+        localized:
+          "Your best focus this week is from \(InsightsFormat.hour(start, on: day)) to \(InsightsFormat.hour(end, on: day)).",
+        comment: "Insights plain-language note")
+    case .focusUp(let change):
+      return String(
+        localized: "Focus is up \(share(change)) on the previous period.", comment: "Insights plain-language note")
+    case .focusDown(let change):
+      return String(
+        localized: "Focus is down \(share(change)) on the previous period.", comment: "Insights plain-language note")
+    }
+  }
+
+  static func explain(_ result: Insights) -> QualityExplanation {
+    QualityExplanation(
+      score: result.qualityScore,
+      rows: result.qualityFactors.map { factor in
+        let points = String(
+          localized: "\(factor.points) of \(factor.maximum) points", comment: "Insights quality score factor")
+        let value =
+          factor.value.map { $0.formatted(.percent.precision(.fractionLength(0))) }
+          ?? String(localized: "nothing recorded, counts as half", comment: "Insights quality score factor")
+        return QualityRow(
+          id: factor.kind.rawValue,
+          title: title(of: factor.kind),
+          detail: "\(points) · \(value)",
+          progress: factor.value ?? InsightsCalculator.neutralComponent)
+      })
+  }
+
+  private static func title(of kind: QualityFactorKind) -> String {
+    switch kind {
+    case .focus: return String(localized: "Time focused, not idle", comment: "Insights quality score factor")
+    case .breaks: return String(localized: "Breaks taken", comment: "Insights KPI title")
+    case .wellness: return String(localized: "Wellness reminders done", comment: "Insights quality score factor")
+    case .interruptions: return String(localized: "Few interruptions", comment: "Insights quality score factor")
+    }
   }
 
   static func percent(_ fraction: Double?) -> Int {

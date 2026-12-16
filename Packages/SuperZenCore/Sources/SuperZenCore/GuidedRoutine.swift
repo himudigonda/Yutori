@@ -65,19 +65,39 @@ public struct GuidedRoutine: Equatable, Sendable {
   }
 
   static func step(at index: Int, settings: GuideSettings, seed: Int) -> GuidedStep {
-    let style: GuideStyle
-    let turn: Int
-    if settings.style == .mixed {
-      let position = index % mixedOrder.count
-      style = mixedOrder[position]
-      let perRound = mixedOrder.filter { $0 == style }.count
-      turn = index / mixedOrder.count * perRound + mixedOrder[..<position].filter { $0 == style }.count
-    } else {
-      style = settings.style
-      turn = index
+    let order = styleOrder(settings)
+    let position = index % order.count
+    let style = order[position]
+    let perRound = order.filter { $0 == style }.count
+    let turn = index / order.count * perRound + order[..<position].filter { $0 == style }.count
+    let pool = pool(style, settings: settings)
+    let offset = settings.order.isEmpty ? seed : 0
+    return pool[(offset % pool.count + pool.count + turn) % pool.count]
+  }
+
+  private static func styleOrder(_ settings: GuideSettings) -> [GuideStyle] {
+    guard settings.style == .mixed else { return [settings.style] }
+    var order = mixedOrder.filter { !enabled($0, settings: settings).isEmpty }
+    let hasOwn = !enabled(.mixed, settings: settings).isEmpty
+    if order.isEmpty { return hasOwn ? [.mixed] : mixedOrder }
+    if hasOwn { order.insert(.mixed, at: 1) }
+    return order
+  }
+
+  private static func candidates(_ style: GuideStyle, settings: GuideSettings) -> [GuidedStep] {
+    settings.exercises.filter {
+      ($0.style == style || (settings.style != .mixed && $0.style == .mixed))
+        && !(settings.seatedOnly && $0.needsStanding)
     }
-    let pool = GuidedStep.allCases.filter { $0.style == style && !(settings.seatedOnly && $0.needsStanding) }
-    return pool[(seed % pool.count + pool.count + turn) % pool.count]
+  }
+
+  private static func enabled(_ style: GuideStyle, settings: GuideSettings) -> [GuidedStep] {
+    candidates(style, settings: settings).filter { !settings.off.contains($0.id) }
+  }
+
+  private static func pool(_ style: GuideStyle, settings: GuideSettings) -> [GuidedStep] {
+    let on = enabled(style, settings: settings)
+    return on.isEmpty ? candidates(style, settings: settings) : on
   }
 }
 
@@ -105,6 +125,19 @@ extension Reducer {
     guard let moment = state.guidedMoment(at: now), let before, before.index != moment.index else { return }
     emit(.showGuideStep(moment.step))
     playSound(.guideStep)
+  }
+
+  mutating func realignGuide(from before: GuidedMoment?) {
+    guard case .onBreak(var session) = state.phase, let seed = session.guideSeed, let before else { return }
+    let slots = state.guidedRoutine(for: session, seed: seed).slots
+    guard !slots.isEmpty else { return }
+    let index = min(before.index, slots.count - 1)
+    let start = slots.prefix(index).reduce(0) { $0 + $1.duration }
+    let isSame = slots[index].step == before.step
+    let target = start + (isSame ? before.elapsed : 0)
+    session.guideSkipped = (session.guideSkipped ?? 0) + target - session.guideProgress(at: now)
+    state.phase = .onBreak(session)
+    if !isSame, state.settings.guide.enabled { emit(.showGuideStep(slots[index].step)) }
   }
 
   mutating func nextGuideStep() {

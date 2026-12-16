@@ -35,29 +35,30 @@ extension Reducer {
     state.cyclesSinceLongBreak = kind == .long ? 0 : state.cyclesSinceLongBreak + 1
   }
 
-  mutating func creditNaturalBreak(lasting duration: TimeInterval) {
+  mutating func creditNaturalBreak(lasting duration: TimeInterval, endedAt: Date? = nil) {
     if duration >= timer.longBreakDuration {
       state.cyclesSinceLongBreak = 0
       clearInputs()
-      recordNaturalBreak(.long, lasting: duration)
+      recordNaturalBreak(.long, lasting: duration, endedAt: endedAt)
     } else if duration >= timer.naturalBreakThreshold {
       state.cyclesSinceLongBreak += 1
-      recordNaturalBreak(.short, lasting: duration)
+      recordNaturalBreak(.short, lasting: duration, endedAt: endedAt)
     }
     state.continuousActive = 0
     state.postponesUsed = 0
     state.owedBreak = nil
   }
 
-  mutating func returnFromNaturalBreak(lasting duration: TimeInterval) {
+  mutating func returnFromNaturalBreak(lasting duration: TimeInterval, endedAt: Date? = nil) {
     shiftWellness(by: duration)
-    creditNaturalBreak(lasting: duration)
+    creditNaturalBreak(lasting: duration, endedAt: endedAt)
     emit(.telemetry(.focusStarted))
     beginFocus()
   }
 
-  mutating func recordNaturalBreak(_ kind: BreakKind, lasting duration: TimeInterval) {
-    let outcome = BreakOutcome(kind: kind, completed: true, rested: duration, planned: timer.duration(of: kind))
+  mutating func recordNaturalBreak(_ kind: BreakKind, lasting duration: TimeInterval, endedAt: Date? = nil) {
+    let outcome = BreakOutcome(
+      kind: kind, completed: true, rested: duration, planned: timer.duration(of: kind), endedAt: endedAt)
     emit(.telemetry(.naturalBreak(outcome)))
   }
 
@@ -165,7 +166,9 @@ extension Reducer {
     emit(.hideOverlays)
     let base = block.deadline.clamped(notBefore: now)
     state.phase = .focus(
-      FocusBlock(deadline: base.addingTimeInterval(min(duration, Settings.maximumDuration)), startedAt: block.startedAt)
+      FocusBlock(
+        deadline: base.addingTimeInterval(min(duration, Settings.maximumDuration)), startedAt: block.startedAt,
+        deadlineBeforeMeeting: block.deadlineBeforeMeeting)
     )
     state.postponesUsed += 1
   }
@@ -176,7 +179,8 @@ extension Reducer {
     switch state.phase {
     case .nudge(let block):
       emit(.hideOverlays)
-      state.phase = .focus(FocusBlock(deadline: deadline, startedAt: block.startedAt))
+      state.phase = .focus(
+        FocusBlock(deadline: deadline, startedAt: block.startedAt, deadlineBeforeMeeting: block.deadlineBeforeMeeting))
     case .onBreak(let session):
       emit(.hideOverlays)
       emit(.breakFinished(session.kind))

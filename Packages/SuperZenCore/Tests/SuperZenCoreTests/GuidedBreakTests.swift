@@ -80,6 +80,86 @@ struct GuidedRoutineTests {
   }
 }
 
+struct GuidedExerciseTests {
+  private let own = CustomExercise(id: "custom-plank", title: "Plank", text: "Hold it.", duration: 30)
+
+  private func steps(_ guide: GuideSettings, seed: Int = 3) -> [GuidedStep] {
+    GuidedRoutine(settings: guide, length: 900, seed: seed).slots.map(\.step)
+  }
+
+  @Test func switchedOffExercisesNeverAppear() {
+    var guide = guideSettings()
+    guide.off = ["lookFar", "palming", "nearFar", "slowBlinks", "reachUp"]
+    for seed in 0..<9 {
+      #expect(steps(guide, seed: seed).allSatisfy { !guide.off.contains($0.id) })
+    }
+  }
+
+  @Test(arguments: GuideStyle.allCases, [false, true])
+  func everythingOffFallsBackToTheFullPool(_ style: GuideStyle, _ seatedOnly: Bool) {
+    var guide = guideSettings(style, seatedOnly: seatedOnly)
+    let full = steps(guide)
+    guide.off = Set(GuidedStep.allCases.map(\.id))
+    #expect(steps(guide) == full)
+  }
+
+  @Test func yourOrderStartsFromTheTop() {
+    var guide = guideSettings(.eyes)
+    guide.order = guide.order(moving: "slowBlinks", by: -1)
+    #expect(Array(steps(guide, seed: 2).prefix(4)) == [.lookFar, .palming, .slowBlinks, .nearFar])
+    #expect(guide.order(moving: "shoulderRolls", by: -1) == guide.order)
+  }
+
+  @Test(arguments: GuideStyle.allCases)
+  func yourOwnExerciseJoinsEveryStyle(_ style: GuideStyle) {
+    var guide = guideSettings(style)
+    guide.custom = [own]
+    #expect(steps(guide).contains(.custom(own)))
+    guide.off = [own.id]
+    #expect(!steps(guide).contains(.custom(own)))
+  }
+
+  @Test func ownExercisesAreCleanedAndBounded() {
+    let raw = [
+      CustomExercise(id: "custom-a", title: "  Arm \n circles ", text: "", duration: 1),
+      CustomExercise(id: "custom-a", title: "Twice", text: ""),
+      CustomExercise(id: "reachUp", title: "Impostor", text: ""),
+      CustomExercise(id: "custom-b", title: " ", text: "Nameless"),
+    ]
+    let list = CustomExercise.list(fromJSON: CustomExercise.json(from: raw))
+    #expect(list == [CustomExercise(id: "custom-a", title: "Arm circles", text: "", duration: 20)])
+  }
+
+  @Test func storedExercisesAndOldSettingsBothRead() throws {
+    let stored: [String: Any] = [
+      "guidedExercisesOff": "reachUp,palming", "guidedExerciseOrder": "palming,reachUp",
+      "guidedCustomExercises": CustomExercise.json(from: [own]),
+    ]
+    let guide = LegacySettingsMigration.migrate { stored[$0] }.guide
+    #expect(guide.off == ["reachUp", "palming"] && guide.order == ["palming", "reachUp"] && guide.custom == [own])
+    let old = Data(#"{"enabled":false,"style":"eyes","seatedOnly":true}"#.utf8)
+    let decoded = try JSONDecoder().decode(GuideSettings.self, from: old)
+    #expect(!decoded.enabled && decoded.style == .eyes && decoded.off.isEmpty && decoded.custom.isEmpty)
+  }
+
+  @Test func dismissingAStepSwapsItInPlace() throws {
+    var harness = longBreakHarness()
+    harness.run(for: 10)
+    harness.send(.nextGuideStep)
+    harness.run(for: 5)
+    let before = try #require(harness.moment)
+    let remaining = harness.remaining
+    harness.clearEffects()
+    var settings = harness.state.settings
+    settings.guide.off = [before.step.id]
+    harness.send(.settingsChanged(settings))
+    let after = try #require(harness.moment)
+    #expect(after.index == before.index && after.step != before.step && after.elapsed == 0)
+    #expect(harness.remaining == remaining)
+    #expect(harness.shownSteps == [after.step])
+  }
+}
+
 struct BreathPatternTests {
   @Test func boxBreathingWalksThroughFourPhases() throws {
     let box = try #require(GuidedStep.boxBreathing.breath)

@@ -228,3 +228,102 @@ struct InsightsHeatmapChart: View {
     return theme.color(.primary, scheme: colorScheme).opacity(0.25 + 0.75 * intensity)
   }
 }
+
+struct InsightsAdherenceChart: View {
+  let adherence: BreakAdherence
+
+  @Environment(\.zenTheme) private var theme
+  @Environment(\.colorScheme) private var colorScheme
+
+  private static let cellInset = 0.06
+  private static let axisHours = [0, 6, 12, 18, 24]
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: ZenSpacing.sm) {
+      chart
+      Text(summary)
+        .font(ZenFont.bodySmall)
+        .foregroundStyle(ZenColor.onSurfaceVariant)
+      HStack(spacing: ZenSpacing.md) {
+        legend(String(localized: "Mostly taken", comment: "Insights adherence legend"), rate: 1)
+        legend(String(localized: "Mixed", comment: "Insights adherence legend"), rate: 0.5)
+        legend(String(localized: "Mostly skipped", comment: "Insights adherence legend"), rate: 0)
+      }
+    }
+  }
+
+  private var chart: some View {
+    Chart(adherence.cells.indices, id: \.self) { index in
+      let cell = adherence.cells[index]
+      RectangleMark(
+        xStart: .value("Hour", Double(cell.hour) + Self.cellInset),
+        xEnd: .value("Hour", Double(cell.hour + 1) - Self.cellInset),
+        y: .value("Day", weekday(cell.weekday)),
+        height: .ratio(0.84)
+      )
+      .foregroundStyle(fill(for: cell.rate))
+      .cornerRadius(ZenRadius.xs)
+    }
+    .chartXScale(domain: 0...Double(InsightsCalculator.hoursPerDay))
+    .chartYScale(domain: adherence.weekdays.map(weekday))
+    .chartXAxis {
+      AxisMarks(values: Self.axisHours.map { Double($0) }) { value in
+        AxisValueLabel {
+          if let hour = value.as(Double.self) {
+            Text(InsightsFormat.hour(Int(hour) % InsightsCalculator.hoursPerDay, on: Date()))
+              .font(ZenFont.labelSmall)
+              .foregroundStyle(ZenColor.onSurfaceVariant)
+          }
+        }
+      }
+    }
+    .chartYAxis {
+      AxisMarks(preset: .aligned, position: .leading) { value in
+        AxisValueLabel {
+          if let day = value.as(String.self) {
+            Text(day).offset(y: 12)
+          }
+        }
+        .font(ZenFont.labelSmall)
+        .foregroundStyle(ZenColor.onSurfaceVariant)
+      }
+    }
+    .frame(height: 200)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel(String(localized: "Break adherence", comment: "Insights section title"))
+    .accessibilityValue(summary)
+  }
+
+  private var summary: String {
+    let taken = String(
+      localized: "\(adherence.taken) of \(adherence.total) breaks taken.", comment: "Insights adherence summary")
+    guard let weakest = adherence.weakest else { return taken }
+    let when = "\(weekday(weakest.weekday)) \(InsightsFormat.hour(weakest.hour, on: Date()))"
+    let missed = String(localized: "Most missed: \(when).", comment: "Insights adherence summary")
+    return "\(taken) \(missed)"
+  }
+
+  private func weekday(_ weekday: Int) -> String {
+    let symbols = Calendar.current.shortWeekdaySymbols
+    return symbols[(weekday - 1) % symbols.count]
+  }
+
+  private func legend(_ title: String, rate: Double) -> some View {
+    HStack(spacing: ZenSpacing.xxs) {
+      Circle()
+        .fill(fill(for: rate))
+        .frame(width: ZenSpacing.xs, height: ZenSpacing.xs)
+        .accessibilityHidden(true)
+      Text(title)
+        .font(ZenFont.bodySmall)
+        .foregroundStyle(ZenColor.onSurfaceVariant)
+    }
+  }
+
+  private func fill(for rate: Double?) -> Color {
+    guard let rate else { return theme.color(.surfaceContainerHighest, scheme: colorScheme) }
+    if rate >= 0.75 { return theme.color(.success, scheme: colorScheme) }
+    if rate >= 0.5 { return theme.color(.warning, scheme: colorScheme) }
+    return theme.color(.error, scheme: colorScheme)
+  }
+}

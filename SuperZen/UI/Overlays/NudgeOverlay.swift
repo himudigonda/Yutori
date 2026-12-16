@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct NudgeOverlay: View {
-  @EnvironmentObject var stateManager: StateManager
+  @Environment(StateManager.self) var stateManager
 
   var body: some View {
     HStack(spacing: ZenSpacing.sm) {

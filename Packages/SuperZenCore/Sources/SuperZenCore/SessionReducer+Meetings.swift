@@ -65,6 +65,12 @@ extension Reducer {
     guard case .focus = state.phase, let moved = state.meetingBringingBreakForward(block, at: now) else { return block }
     var earlier = block
     earlier.deadline = moved.breakAt
+    earlier.deadlineBeforeMeeting = block.deadlineBeforeMeeting ?? block.deadline
     return earlier
+  }
+
+  func focusLeftBeforeMeetingBreak(_ block: FocusBlock) -> TimeInterval? {
+    guard let original = block.deadlineBeforeMeeting else { return nil }
+    return max(0, original.timeIntervalSince(now))
   }
 }

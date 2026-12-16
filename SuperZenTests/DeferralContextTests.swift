@@ -10,15 +10,19 @@ final class FakeContext: ContextProviding {
   var current: ContextSample
   private(set) var samples = 0
   private(set) var lastRequested: DeferralSettings?
+  private(set) var probeRequests: [Bool] = []
 
   init(_ bundleID: String? = nil) {
     current = ContextSample(frontmostBundleID: bundleID)
   }
 
-  func sample(for settings: DeferralSettings) -> ContextSample {
+  func sample(for settings: DeferralSettings, probingCalls: Bool) -> ContextSample {
     samples += 1
     lastRequested = settings
-    return current
+    probeRequests.append(probingCalls)
+    var sample = current
+    sample.isCallInProgress = probingCalls && current.isCallInProgress
+    return sample
   }
 }
 
@@ -53,6 +57,27 @@ struct DeferralContextTests {
       clock.advance(by: 1)
       manager.tick()
     }
+  }
+
+  @Test func callsAreProbedOnlyNearTheBreakAndBeforeARequestedOne() {
+    let manager = makeManager()
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    advance(manager, by: 5)
+    #expect(context.probeRequests == Array(repeating: false, count: 5))
+    manager.startBreak()
+    #expect(context.probeRequests.last == true)
+    #expect(context.samples == 6)
+  }
+
+  @Test func aCallThatStartsUnprobedStillDefersTheBreak() {
+    let manager = makeManager()
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    advance(manager, by: 1000)
+    context.current = ContextSample(isCallInProgress: true)
+    advance(manager, by: 210)
+    #expect(context.probeRequests.last == true)
+    #expect(manager.menuBar.deferredByApp)
+    #expect(manager.status == .active)
   }
 
   @Test func everyTickSamplesTheProviderOnce() {
@@ -225,6 +250,15 @@ struct LiveContextProbeTests {
     #expect(!sample.isFullscreenAppFrontmost)
     #expect(microphoneCalls.count == 1)
     #expect(fullscreenCalls.count == 0)
+  }
+
+  @Test func callProbeWaitsUntilTheAnswerCanMatter() {
+    let context = makeContext()
+    let calls = settings(calls: true, fullscreen: false)
+    #expect(!context.sample(for: calls, probingCalls: false).isCallInProgress)
+    #expect(microphoneCalls.count == 0)
+    #expect(context.sample(for: calls, probingCalls: true).isCallInProgress)
+    #expect(microphoneCalls.count == 1)
   }
 
   @Test func fullscreenProbeReceivesTheFrontmostPid() {

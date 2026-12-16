@@ -13,6 +13,8 @@ struct InsightsView: View {
   @State private var reviewLeads = false
   @State private var confirmingClear = false
   @State private var rangeEdge: Edge = .trailing
+  @State private var showsDetails = false
+  @State private var showsQuality = false
 
   var body: some View {
     VStack(alignment: .leading, spacing: ZenSpacing.xl) {
@@ -53,9 +55,10 @@ struct InsightsView: View {
         } catch {
           break
         }
-        viewModel.refresh()
+        viewModel.refreshIfVisible()
       }
     }
+    .background(WindowVisibilityReader { viewModel.setWindowVisible($0) })
     .task(id: viewModel.clearOutcome) {
       guard viewModel.clearOutcome != nil else { return }
       do {
@@ -102,14 +105,14 @@ struct InsightsView: View {
     if reviewLeads { WeeklyReviewSection(model: review) }
 
     VStack(alignment: .leading, spacing: ZenSpacing.xl) {
-      kpiRow
-      if let forecast = viewModel.forecastText {
-        InsightsMessageCard(
-          title: String(localized: "Forecast", comment: "Insights forecast card title"),
-          message: forecast,
-          icon: "calendar.badge.clock")
+      lead
+      if !viewModel.notes.isEmpty {
+        InsightsNotesCard(notes: viewModel.notes)
       }
       if !suggestsPlannedBreak { SkipPatternCard(hour: viewModel.skipPatternHour) }
+      if let quality = viewModel.quality {
+        QualityScoreCard(quality: quality, isExpanded: $showsQuality)
+      }
       CardSection(
         String(localized: "Focus trend", comment: "Insights section title"),
         subtitle: viewModel.selectedRange.trendTitle
@@ -139,24 +142,59 @@ struct InsightsView: View {
         .padding(ZenSpacing.md)
     }
 
-    PageSection(
-      String(localized: "Details", comment: "Insights section title"),
-      subtitle: String(localized: "Sessions, interruptions and comparisons", comment: "Insights section subtitle")
+    CardSection(
+      String(localized: "Break adherence", comment: "Insights section title"),
+      subtitle: String(localized: "Breaks taken by hour over the last 28 days", comment: "Insights section subtitle")
+    ) {
+      adherenceContent
+        .padding(ZenSpacing.md)
+    }
+
+    appsContent
+
+    InsightsDisclosure(
+      title: String(localized: "Details", comment: "Insights section title"), isExpanded: $showsDetails
     ) {
       TileGrid {
         ForEach(viewModel.details) { stat in
           StatTile(stat.title, value: stat.value, icon: stat.icon)
         }
       }
-    }
-
-    HStack(alignment: .top, spacing: ZenSpacing.md) {
       WellnessBreakdownCard(stats: viewModel.wellnessStats)
-      appsContent
     }
-    .fixedSize(horizontal: false, vertical: true)
 
     if !reviewLeads { WeeklyReviewSection(model: review) }
+  }
+
+  private var lead: some View {
+    VStack(alignment: .leading, spacing: ZenSpacing.md) {
+      Text(viewModel.headline)
+        .font(ZenFont.headlineSmall)
+        .foregroundStyle(ZenColor.onSurface)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityAddTraits(.isHeader)
+      HStack(alignment: .top, spacing: ZenSpacing.md) {
+        ForEach(viewModel.kpis) { kpi in
+          StatTile(
+            kpi.title, value: kpi.value, caption: kpi.caption, icon: kpi.icon, progress: kpi.progress,
+            tint: tint(for: kpi.kind))
+        }
+      }
+      .fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
+  @ViewBuilder private var adherenceContent: some View {
+    if viewModel.adherence.isEmpty {
+      InsightsEmptyState(
+        title: String(localized: "No breaks yet", comment: "Insights empty adherence title"),
+        message: String(
+          localized: "After a few breaks you will see which hours you skip them.",
+          comment: "Insights empty adherence message"),
+        icon: "square.grid.3x3")
+    } else {
+      InsightsAdherenceChart(adherence: viewModel.adherence)
+    }
   }
 
   private var suggestsPlannedBreak: Bool {
@@ -260,7 +298,6 @@ struct InsightsView: View {
     case .focus: return .primary
     case .breaks: return .success
     case .streak: return .warning
-    case .quality: return .info
     }
   }
 

@@ -160,6 +160,7 @@ struct ScreenRenderTests {
           InsightsTimelineChart(blocks: model.timelineBlocks, domain: domain, totals: [.focus: 600])
           InsightsHeatmapChart(
             points: model.heatmap, days: model.heatmapDays, peakMinutes: 60, summary: "Focus by hour")
+          InsightsAdherenceChart(adherence: model.adherence)
         }), width: 760, height: 900)
   }
 
@@ -167,9 +168,9 @@ struct ScreenRenderTests {
   func everyBreakSurfaceDraws(_ difficulty: BreakDifficulty) async throws {
     let manager = makeManager([SettingKey.difficulty: difficulty.rawValue])
     manager.startBreak()
-    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 1_440, height: 900)
-    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 800, height: 600)
-    try await expectDrawn(BreakBannerView().environmentObject(manager), width: 520, height: 120)
+    try await expectDrawn(BreakOverlayView().environment(manager), width: 1_440, height: 900)
+    try await expectDrawn(BreakOverlayView().environment(manager), width: 800, height: 600)
+    try await expectDrawn(BreakBannerView().environment(manager), width: 520, height: 120)
     try await expectDrawn(MenuBarPopover(stateManager: manager), width: 340, height: 520)
   }
 
@@ -178,17 +179,17 @@ struct ScreenRenderTests {
     let manager = makeManager([SettingKey.longBreakEvery: 1, SettingKey.guidedBreakStyle: style.rawValue])
     manager.startBreak()
     #expect(manager.guide != nil)
-    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 1_440, height: 900)
-    try await expectDrawn(BreakOverlayView().environmentObject(manager), width: 800, height: 600)
-    try await expectDrawn(BreakBannerView().environmentObject(manager), width: 520, height: 120)
+    try await expectDrawn(BreakOverlayView().environment(manager), width: 1_440, height: 900)
+    try await expectDrawn(BreakOverlayView().environment(manager), width: 800, height: 600)
+    try await expectDrawn(BreakBannerView().environment(manager), width: 520, height: 120)
   }
 
   @Test func heldAndIdleSurfacesDraw() async throws {
     let manager = makeManager()
     try await expectDrawn(
-      FixedBreakAlertView(isPreview: true).environmentObject(manager), width: 460, height: 240)
-    try await expectDrawn(FixedBreakAlertView().environmentObject(manager), width: 460, height: 240)
-    try await expectDrawn(NudgeOverlay().environmentObject(manager), width: 260, height: 80)
+      FixedBreakAlertView(isPreview: true).environment(manager), width: 460, height: 240)
+    try await expectDrawn(FixedBreakAlertView().environment(manager), width: 460, height: 240)
+    try await expectDrawn(NudgeOverlay().environment(manager), width: 260, height: 80)
     manager.togglePause()
     try await expectDrawn(MenuBarPopover(stateManager: manager), width: 340, height: 520)
     let fresh = makeManager([SettingKey.hasCompletedOnboarding: false])

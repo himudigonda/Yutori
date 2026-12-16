@@ -75,7 +75,7 @@ extension Reducer {
       emit(.telemetry(.focusStarted))
       beginFocus(remaining: max(1, remaining))
     case .naturalBreak(let since):
-      returnFromNaturalBreak(lasting: pause.since.timeIntervalSince(since))
+      returnFromNaturalBreak(lasting: pause.since.timeIntervalSince(since), endedAt: pause.since)
     case .onBreak(let session):
       state.phase = .onBreak(session.resumed(at: now))
       emit(.showBreak(session.kind))

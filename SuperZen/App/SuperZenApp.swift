@@ -35,6 +35,7 @@ struct SuperZenApp: App {
     TelemetryService.shared.attach(Self.sharedModelContainer.mainContext)
     if !AppRuntime.isHostingUnitTests {
       UpdateChecker.shared.startAutomaticChecks()
+      DailyWrapUp.shared.start()
       BreakShortcuts.shared.start(duringBreak: stateManager.session.currentBreak?.kind)
       Task { await FocusFilterStore.syncWithSystem() }
     }

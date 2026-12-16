@@ -39,6 +39,29 @@ struct FocusFilterTests {
     #expect(abs(harness.remaining - before) <= 2)
   }
 
+  @Test func aNaturalBreakPausedByAFocusIsRecordedToTheMomentThePauseBegan() {
+    let settings = quietSettings()
+    var harness = Harness(settings: settings)
+    harness.runIdle(for: 200)
+    guard case .naturalBreak(let since) = harness.phase else {
+      Issue.record("expected a natural break")
+      return
+    }
+    harness.send(.settingsChanged(paused(settings)))
+    harness.run(for: 1)
+    guard case .paused(let pause) = harness.phase else {
+      Issue.record("expected a focus pause")
+      return
+    }
+    harness.run(for: 600)
+    harness.send(.settingsChanged(settings))
+    harness.run(for: 1)
+    #expect(harness.phase.isFocus)
+    let outcome = BreakOutcome(
+      kind: .short, completed: true, rested: pause.since.timeIntervalSince(since), planned: 20, endedAt: pause.since)
+    #expect(harness.telemetry.contains(.naturalBreak(outcome)))
+  }
+
   @Test func aSleepFocusStartsTheNextDayFresh() {
     let settings = quietSettings()
     var harness = Harness(settings: settings, at: utcDate(2026, 11, 2, 22))

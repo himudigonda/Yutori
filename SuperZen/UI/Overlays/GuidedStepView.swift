@@ -2,9 +2,14 @@ import SuperZenCore
 import SwiftUI
 
 extension GuidedStep {
-  var title: String { String(localized: String.LocalizationValue(englishTitle)) }
-  var text: String { String(localized: String.LocalizationValue(englishText)) }
+  var title: String { localized(englishTitle) }
+  var text: String { localized(englishText) }
   var announcement: String { "\(title). \(text)" }
+
+  private func localized(_ english: String) -> String {
+    if case .custom = self { return english }
+    return String(localized: String.LocalizationValue(english))
+  }
 
   var symbolName: String {
     switch self {
@@ -22,6 +27,7 @@ extension GuidedStep {
     case .slowBlinks: return "eye.fill"
     case .longExhale: return "wind"
     case .boxBreathing: return "square.dashed"
+    case .custom: return "star.fill"
     }
   }
 }
@@ -51,6 +57,7 @@ struct GuidedStepView: View {
   let moment: GuidedMoment
   let onPrevious: () -> Void
   let onNext: () -> Void
+  @AppStorage(SettingKey.guidedExercisesOff) private var offCSV = ""
 
   var body: some View {
     VStack(spacing: ZenSpacing.md) {
@@ -82,6 +89,7 @@ struct GuidedStepView: View {
         Text("Step \(moment.index + 1) of \(moment.count)")
           .font(ZenFont.labelLarge)
           .foregroundStyle(ZenColor.overlayTextSecondary)
+          .lineLimit(1)
         Spacer(minLength: 0)
         stepButton(
           String(localized: "Next step", comment: "Guided break button"), symbol: "chevron.forward",
@@ -91,7 +99,21 @@ struct GuidedStepView: View {
     .padding(ZenSpacing.lg)
     .frame(maxWidth: ZenOverlayMetrics.guideWidth)
     .background(ZenColor.overlayControl, in: RoundedRectangle(cornerRadius: ZenRadius.xl, style: .continuous))
+    .overlay(alignment: .topTrailing) { dismissButton.padding(ZenSpacing.xs) }
     .zenAnimation(.standard, value: moment.index)
+  }
+
+  private var dismissButton: some View {
+    Button {
+      let off = Set(GuideSettings.ids(fromCSV: offCSV)).union([moment.step.id])
+      offCSV = GuideSettings.csv(from: off.sorted())
+    } label: {
+      Text(String(localized: "Don't show this again", comment: "Guided break button"))
+        .font(ZenFont.labelMedium)
+        .foregroundStyle(ZenColor.overlayTextSecondary)
+        .minimumScaleFactor(0.7)
+    }
+    .buttonStyle(ZenButtonStyle(kind: .text, size: .small))
   }
 
   private func stepButton(
@@ -119,8 +141,29 @@ struct GuidedStepView: View {
       Image(systemName: moment.step.symbolName)
         .font(ZenFont.heroIcon)
         .foregroundStyle(ZenColor.overlayText)
+        .modifier(StepSymbolMotion(step: moment.step))
         .frame(width: ZenOverlayMetrics.guideBadge, height: ZenOverlayMetrics.guideBadge)
         .accessibilityHidden(true)
+    }
+  }
+}
+
+private struct StepSymbolMotion: ViewModifier {
+  let step: GuidedStep
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  private var repeating: SymbolEffectOptions { .repeat(.periodic(delay: 1.5)) }
+
+  func body(content: Content) -> some View {
+    switch step {
+    case .reachUp, .calfRaises, .shortWalk:
+      content.symbolEffect(.bounce.up, options: repeating, isActive: !reduceMotion)
+    case .shoulderRolls, .neckTilts, .sideBend, .wristStretch:
+      content.symbolEffect(.wiggle, options: repeating, isActive: !reduceMotion)
+    case .openChest, .lookFar, .nearFar:
+      content.symbolEffect(.breathe, isActive: !reduceMotion)
+    case .palming, .slowBlinks, .longExhale, .boxBreathing, .custom:
+      content.symbolEffect(.pulse, isActive: !reduceMotion)
     }
   }
 }

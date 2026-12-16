@@ -9,6 +9,7 @@ final class InsightsViewModel: ObservableObject {
   static let initialStreakLookbackDays = 35
   static let maximumStreakLookbackDays = 3650
   static let heatmapDays = 7
+  static let staleAfter: TimeInterval = 60
 
   @Published private(set) var selectedRange: Range = .today
   @Published private(set) var insights: Insights?
@@ -25,6 +26,10 @@ final class InsightsViewModel: ObservableObject {
   @Published private(set) var heatmapDays: [Date] = []
   @Published private(set) var heatmapPeakMinutes: Double = 0
   @Published private(set) var forecastText: String?
+  @Published private(set) var headline = ""
+  @Published private(set) var notes: [String] = []
+  @Published private(set) var quality: QualityExplanation?
+  @Published private(set) var adherence = BreakAdherence(weekdays: [], cells: [])
   @Published private(set) var wellnessStats: [WellnessTypeStat] = []
   @Published private(set) var workBlockAppSummaries: [WorkBlockAppSummary] = []
   @Published private(set) var topAppsInRange: [TopAppSummary] = []
@@ -40,6 +45,8 @@ final class InsightsViewModel: ObservableObject {
   private let clearData: @MainActor () throws -> Int
   private let logger = Logger(subsystem: "com.himudigonda.SuperZen", category: "Insights")
   private(set) var context: ModelContext?
+  private var isWindowVisible = true
+  private var missedChange = false
   private var subscriptions = Set<AnyCancellable>()
 
   init(
@@ -59,7 +66,7 @@ final class InsightsViewModel: ObservableObject {
     self.clearData = clearData
     notificationCenter.publisher(for: .superZenTelemetryDidChange)
       .sink { [weak self] _ in
-        MainActor.assumeIsolated { self?.refresh() }
+        MainActor.assumeIsolated { self?.telemetryChanged() }
       }
       .store(in: &subscriptions)
   }
@@ -109,8 +116,24 @@ final class InsightsViewModel: ObservableObject {
     refresh()
   }
 
+  func setWindowVisible(_ visible: Bool) {
+    guard visible != isWindowVisible else { return }
+    isWindowVisible = visible
+    let isStale = lastUpdated.map { clock().timeIntervalSince($0) >= Self.staleAfter } ?? false
+    if visible, missedChange || isStale { refresh() }
+  }
+
+  func refreshIfVisible() {
+    if isWindowVisible { refresh() }
+  }
+
+  private func telemetryChanged() {
+    if isWindowVisible { refresh() } else { missedChange = true }
+  }
+
   func refresh() {
     guard let context else { return }
+    missedChange = false
     let now = clock()
     do {
       let configuration = currentConfiguration(at: now)
@@ -251,6 +274,14 @@ final class InsightsViewModel: ObservableObject {
     heatmapPeakMinutes = (map.peak?.focus ?? 0) / 60
 
     forecastText = result.hasData ? Self.describe(result.forecast) : nil
+    headline = Self.describe(
+      InsightNarrator.headline(for: result, goals: configuration.goals), range: selectedRange)
+    let forecastNote = result.forecast == .goalMet ? nil : forecastText
+    notes =
+      [forecastNote].compactMap { $0 }
+      + InsightNarrator.notes(for: result, heatmap: map).map { Self.describe($0, on: now) }
+    quality = result.hasData ? Self.explain(result) : nil
+    adherence = BreakAdherence.analyze(snapshot.breaks, at: now, calendar: calculator.calendar)
     wellnessStats = result.wellnessByKind.map {
       WellnessTypeStat(
         id: $0.kind.rawValue,

@@ -28,6 +28,70 @@ struct InsightsMessageCard: View {
   }
 }
 
+struct InsightsNotesCard: View {
+  let notes: [String]
+
+  var body: some View {
+    Card(padding: ZenSpacing.md) {
+      VStack(alignment: .leading, spacing: ZenSpacing.xs) {
+        ForEach(notes, id: \.self) { note in
+          Label(note, systemImage: "sparkles")
+            .font(ZenFont.bodyMedium)
+            .foregroundStyle(ZenColor.onSurface)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+      }
+    }
+  }
+}
+
+struct InsightsDisclosure<Content: View>: View {
+  let title: String
+  @Binding var isExpanded: Bool
+  @ViewBuilder let content: Content
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: ZenSpacing.sm) {
+      Button {
+        withZenAnimation(.standard, reduceMotion: reduceMotion) { isExpanded.toggle() }
+      } label: {
+        Label(title, systemImage: isExpanded ? "chevron.down" : "chevron.right")
+      }
+      .buttonStyle(.zenText)
+      .accessibilityValue(
+        isExpanded
+          ? String(localized: "Expanded", comment: "Disclosure state")
+          : String(localized: "Collapsed", comment: "Disclosure state"))
+      if isExpanded { content }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+}
+
+struct QualityScoreCard: View {
+  let quality: InsightsViewModel.QualityExplanation
+  @Binding var isExpanded: Bool
+
+  var body: some View {
+    Card(padding: ZenSpacing.md) {
+      VStack(alignment: .leading, spacing: ZenSpacing.xs) {
+        Label("Quality score \(quality.score) out of 100", systemImage: "checkmark.seal")
+          .font(ZenFont.titleSmall)
+          .foregroundStyle(ZenColor.onSurface)
+        InsightsDisclosure(
+          title: String(localized: "Why \(quality.score)?", comment: "Insights quality score explainer button"),
+          isExpanded: $isExpanded
+        ) {
+          ForEach(quality.rows) { row in
+            InsightsProgressRow(title: row.title, detail: row.detail, progress: row.progress)
+          }
+        }
+      }
+    }
+  }
+}
+
 struct InsightsProgressRow: View {
   let title: String
   let detail: String

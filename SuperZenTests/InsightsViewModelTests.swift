@@ -114,8 +114,10 @@ struct InsightsViewModelTests {
     #expect(viewModel.kpis.map(\.kind) == InsightsViewModel.KPIKind.allCases)
     #expect(kpi(.focus, in: viewModel)?.value == "0m")
     #expect(kpi(.focus, in: viewModel)?.caption == "of 1h goal")
-    #expect(kpi(.quality, in: viewModel)?.value == InsightsFormat.noValue)
-    #expect(kpi(.quality, in: viewModel)?.progress == nil)
+    #expect(viewModel.quality == nil)
+    #expect(viewModel.headline == "Nothing recorded yet today.")
+    #expect(viewModel.notes.isEmpty)
+    #expect(viewModel.adherence.isEmpty)
     #expect(viewModel.trend.count == 24)
     #expect(viewModel.timelineBlocks.isEmpty)
     #expect(viewModel.heatmap.count == 7 * 24)
@@ -139,6 +141,11 @@ struct InsightsViewModelTests {
     #expect(kpi(.streak, in: viewModel)?.value == "1 day")
     #expect(viewModel.details.first { $0.id == "trend" }?.value == "+200%")
     #expect(viewModel.forecastText == InsightsViewModel.describe(.goalMet))
+    #expect(viewModel.headline == "You focused 1h 30m today and reached your 1h goal.")
+    #expect(!viewModel.notes.contains(InsightsViewModel.describe(.goalMet)))
+    #expect(viewModel.quality?.rows.map(\.id) == QualityFactorKind.allCases.map(\.rawValue))
+    #expect(viewModel.adherence.taken == 1)
+    #expect(viewModel.adherence.total == 2)
 
     #expect(viewModel.timelineBlocks.map(\.lane) == [.focus, .rest])
     #expect(viewModel.timelineBlocks.first?.start == november(4, hour: 9))
@@ -195,6 +202,19 @@ struct InsightsViewModelTests {
     #expect(kpi(.focus, in: viewModel)?.value == "0m")
     try store(todaysRecords)
     center.post(name: .superZenTelemetryDidChange, object: nil)
+    #expect(kpi(.focus, in: viewModel)?.value == "1h 30m")
+  }
+
+  @Test func hiddenWindowDefersRefetchUntilItIsVisibleAgain() throws {
+    let viewModel = makeViewModel()
+    viewModel.load(context: context)
+    viewModel.setWindowVisible(false)
+    try store(todaysRecords)
+    center.post(name: .superZenTelemetryDidChange, object: nil)
+    viewModel.refreshIfVisible()
+    #expect(kpi(.focus, in: viewModel)?.value == "0m")
+
+    viewModel.setWindowVisible(true)
     #expect(kpi(.focus, in: viewModel)?.value == "1h 30m")
   }
 

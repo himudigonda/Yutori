@@ -101,7 +101,7 @@ struct BreakBannerTests {
   }
 
   private func pixelsBelowTheTitle(_ manager: StateManager) throws -> [NSColor?] {
-    let host = NSHostingView(rootView: BreakBannerView().environmentObject(manager))
+    let host = NSHostingView(rootView: BreakBannerView().environment(manager))
     host.frame = CGRect(origin: .zero, size: OverlayGeometry.bannerWindowSize)
     let image = try #require(host.bitmapImageRepForCachingDisplay(in: host.bounds))
     host.cacheDisplay(in: host.bounds, to: image)

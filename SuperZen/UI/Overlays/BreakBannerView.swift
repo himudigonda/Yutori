@@ -2,7 +2,7 @@ import SuperZenCore
 import SwiftUI
 
 struct BreakBannerView: View {
-  @EnvironmentObject var stateManager: StateManager
+  @Environment(StateManager.self) var stateManager
 
   var body: some View {
     let shape = RoundedRectangle(cornerRadius: ZenRadius.xl, style: .continuous)

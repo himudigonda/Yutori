@@ -55,6 +55,19 @@ struct ReleaseCheckTests {
     #expect(throws: ReleaseFeed.Failure.unreadable) { try ReleaseFeed.newerRelease(in: data, than: "0.1.1") }
   }
 
+  @Test func onlyTheDiskImageNamedForTheReleaseInThisRepositoryIsOffered() throws {
+    let expected = ReleaseFeed.downloadPrefix + "v0.2.0/SuperZen-0.2.0.dmg"
+    func download(_ url: String) throws -> String? {
+      let data = try JSONSerialization.data(withJSONObject: [
+        "tag_name": "v0.2.0", "html_url": ReleaseFeed.pagePrefix + "tag/v0.2.0",
+        "assets": [["browser_download_url": url]],
+      ])
+      return try ReleaseFeed.newerRelease(in: data, than: "0.1.1")?.download?.absoluteString
+    }
+    #expect(try download(expected) == expected)
+    #expect(try download("https://example.com/SuperZen-0.2.0.dmg") == nil)
+  }
+
   @Test func unreadableOrOversizedAnswersFail() throws {
     #expect(throws: ReleaseFeed.Failure.unreadable) {
       try ReleaseFeed.newerRelease(in: Data("{\"message\":\"Not Found\"}".utf8), than: "0.1.1")

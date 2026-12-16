@@ -5,6 +5,7 @@ extension Reducer {
     let previous = state.settings
     let settings = incoming.validated()
     guard settings != previous else { return }
+    let guideBefore = state.guidedMoment(at: now)
     state.settings = settings
 
     if settings.timer.workDuration != previous.timer.workDuration {
@@ -22,6 +23,7 @@ extension Reducer {
       rebuilt.guideSkipped = nil
       state.phase = .onBreak(rebuilt)
     }
+    if settings.guide != previous.guide { realignGuide(from: guideBefore) }
     markPlannedBreaksAlreadyDue(previous: previous.plannedBreaks)
     if !settings.timer.deferWhileTyping { state.isTyping = false }
     syncWellnessSchedule(previous: previous.wellness)

@@ -1,5 +1,6 @@
 import Foundation
 import SuperZenCore
+import Synchronization
 import Testing
 
 @testable import SuperZen
@@ -49,6 +50,29 @@ struct MenuBarTests {
     manager.togglePause()
     #expect(manager.menuBar.isPaused)
     #expect(manager.menuBar.actions.canSkip == false)
+  }
+
+  @Test(arguments: [(TimerStyle.clock, 60...60), (TimerStyle.minutes, 1...14)])
+  func snapshotPublishesOnlyWhenTheDrawingChanges(style: TimerStyle, publishes: ClosedRange<Int>) {
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    defaults.set(style.rawValue, forKey: SettingKey.timerStyle)
+    let manager = makeManager()
+    let changes = Mutex(0)
+    var observedAt = -1
+    for _ in 0..<60 {
+      let seen = changes.withLock { $0 }
+      if observedAt != seen {
+        observedAt = seen
+        withObservationTracking {
+          _ = manager.menuBar
+        } onChange: {
+          changes.withLock { $0 += 1 }
+        }
+      }
+      advance(manager, by: 1)
+    }
+    #expect(publishes.contains(changes.withLock { $0 }))
+    #expect(manager.timeRemaining == 1140)
   }
 
   @Test func breakShowsSkipCountdown() {

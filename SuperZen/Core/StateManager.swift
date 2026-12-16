@@ -1,24 +1,26 @@
 import AppKit
 import Combine
 import Foundation
+import Observation
 import SuperZenCore
 
 @MainActor
-final class StateManager: ObservableObject {
-  @Published private(set) var status: AppStatus = .active
-  @Published private(set) var timeRemaining: TimeInterval = 0
-  @Published private(set) var isTyping = false
-  @Published private(set) var showTypingIndicator = false
-  @Published private(set) var isScheduleSleeping = false
-  @Published private(set) var continuousFocusTime: TimeInterval = 0
-  @Published private(set) var canSkip = true
-  @Published private(set) var skipSecondsRemaining = 0
-  @Published private(set) var dayProgress: DayProgress = .zero
-  @Published private(set) var dayProgressEnabled = false
-  @Published private(set) var menuBar = MenuBarSnapshot.initial
-  @Published private(set) var needsSetup = false
-  @Published private(set) var guide: GuidedMoment?
-  @Published private(set) var emergencyExit = EmergencyExitCountdown()
+@Observable
+final class StateManager {
+  private(set) var status: AppStatus = .active
+  private(set) var timeRemaining: TimeInterval = 0
+  private(set) var isTyping = false
+  private(set) var showTypingIndicator = false
+  private(set) var isScheduleSleeping = false
+  private(set) var continuousFocusTime: TimeInterval = 0
+  private(set) var canSkip = true
+  private(set) var skipSecondsRemaining = 0
+  private(set) var dayProgress: DayProgress = .zero
+  private(set) var dayProgressEnabled = false
+  private(set) var menuBar = MenuBarSnapshot.initial
+  private(set) var needsSetup = false
+  private(set) var guide: GuidedMoment?
+  private(set) var emergencyExit = EmergencyExitCountdown()
 
   private(set) var session: SessionState
 
@@ -32,20 +34,20 @@ final class StateManager: ObservableObject {
   private let locker: any ScreenLocking
   private let presence: any PresenceProbing
   private let store: (any SessionStoring)?
-  private var suspensionWatch = StaleSuspensionWatch()
-  private var pendingStartEffects: [SessionEffect] = []
-  private var lastSave: SessionSnapshot?
+  @ObservationIgnored private var suspensionWatch = StaleSuspensionWatch()
+  @ObservationIgnored private var pendingStartEffects: [SessionEffect] = []
+  @ObservationIgnored private var lastSave: SessionSnapshot?
   private static let saveInterval: TimeInterval = 30
   let hotkeys: HotkeyCenter
-  private var dayProgressWindow: TimeWindow?
+  @ObservationIgnored private var dayProgressWindow: TimeWindow?
   private static let hotkeyRetryInterval = 30
-  private var ticksSinceHotkeyRetry = 0
-  private var heartbeat: AnyCancellable?
-  private var emergencyExitTask: Task<Void, Never>?
-  private var awaitingOnboarding = false
-  private var defaultsObserver: AnyCancellable?
-  private var systemObserver: SystemActivityObserver?
-  private var terminationObserver: AnyCancellable?
+  @ObservationIgnored private var ticksSinceHotkeyRetry = 0
+  @ObservationIgnored private var heartbeat: AnyCancellable?
+  @ObservationIgnored private var emergencyExitTask: Task<Void, Never>?
+  @ObservationIgnored private var awaitingOnboarding = false
+  @ObservationIgnored private var defaultsObserver: AnyCancellable?
+  @ObservationIgnored private var systemObserver: SystemActivityObserver?
+  @ObservationIgnored private var terminationObserver: AnyCancellable?
 
   var difficulty: BreakDifficulty { session.settings.skipPolicy.difficulty }
   var nudgeLeadTime: TimeInterval { session.settings.timer.nudgeLeadTime }
@@ -109,16 +111,24 @@ final class StateManager: ObservableObject {
   }
 
   func tick() {
-    var contextSample = context.sample(for: session.settings.deferral)
-    contextSample.meetings = meetings.meetings(for: session.settings.calendar, at: clock.now)
-    if contextSample != session.context { send(.context(contextSample)) }
     let activitySample = activity.sample()
+    refreshContext(activitySample)
     releaseStaleSuspensions(idle: activitySample.secondsSinceInput)
     send(.tick(activitySample))
     ticksSinceHotkeyRetry += 1
     guard ticksSinceHotkeyRetry >= Self.hotkeyRetryInterval else { return }
     ticksSinceHotkeyRetry = 0
     hotkeys.reload()
+  }
+
+  private func refreshContext(_ activitySample: ActivitySample, forcingCallProbe: Bool = false) {
+    let upcoming = meetings.meetings(for: session.settings.calendar, at: clock.now)
+    let probing =
+      forcingCallProbe
+      || engine.needsCallState(session, meetings: upcoming, activity: activitySample, at: clock.now)
+    var contextSample = context.sample(for: session.settings.deferral, probingCalls: probing)
+    contextSample.meetings = upcoming
+    if contextSample != session.context { send(.context(contextSample)) }
   }
 
   private func releaseStaleSuspensions(idle: TimeInterval) {
@@ -145,7 +155,10 @@ final class StateManager: ObservableObject {
     saveSession()
   }
 
-  func startBreak() { send(.startBreak) }
+  func startBreak() {
+    refreshContext(.present, forcingCallProbe: true)
+    send(.startBreak)
+  }
   func skipBreak() { send(.skipBreak) }
   func emergencyExitBreak() { send(.emergencyExit) }
 
@@ -214,7 +227,7 @@ final class StateManager: ObservableObject {
   }
 
   private func startRuntime() {
-    heartbeat = Timer.publish(every: 1, on: .main, in: .common)
+    heartbeat = Timer.publish(every: 1, tolerance: 0.2, on: .main, in: .common)
       .autoconnect()
       .sink { [weak self] _ in self?.heartbeatFired() }
     defaultsObserver = NotificationCenter.default
@@ -272,8 +285,14 @@ final class StateManager: ObservableObject {
     let moment = session.guidedMoment(at: now)
     if guide != moment { guide = moment }
     let snapshot = MenuBarSnapshot(state: session, at: now)
-    if menuBar != snapshot { menuBar = snapshot }
+    if !menuBar.drawsSame(as: snapshot, showingSeconds: menuBarShowsSeconds) { menuBar = snapshot }
     if needsSetup != lacksOnboarding { needsSetup = lacksOnboarding }
+  }
+
+  private var menuBarShowsSeconds: Bool {
+    MenuBarLabelContent.showsSeconds(
+      display: defaults.string(forKey: SettingKey.menuBarDisplay) ?? SettingsCatalog.menuBarDisplayDefault,
+      timerStyle: defaults.string(forKey: SettingKey.timerStyle).flatMap(TimerStyle.init(rawValue:)) ?? .clock)
   }
 
   private static func loadSettings(from defaults: UserDefaults) -> Settings {

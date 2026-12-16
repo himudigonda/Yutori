@@ -41,6 +41,9 @@ public enum LegacyKey: String, CaseIterable, Sendable {
   case guidedBreaksEnabled
   case guidedBreakStyle
   case guidedBreaksSeatedOnly
+  case guidedExercisesOff
+  case guidedExerciseOrder
+  case guidedCustomExercises
   case calendarEnabled
   case calendarHoldBreaks
   case calendarBreakBefore
@@ -80,6 +83,9 @@ public enum LegacySettingsMigration {
     reader.bool(.guidedBreaksEnabled).map { settings.guide.enabled = $0 }
     reader.string(.guidedBreakStyle).flatMap(GuideStyle.init(rawValue:)).map { settings.guide.style = $0 }
     reader.bool(.guidedBreaksSeatedOnly).map { settings.guide.seatedOnly = $0 }
+    reader.string(.guidedExercisesOff).map { settings.guide.off = Set(GuideSettings.ids(fromCSV: $0)) }
+    reader.string(.guidedExerciseOrder).map { settings.guide.order = GuideSettings.ids(fromCSV: $0) }
+    reader.string(.guidedCustomExercises).map { settings.guide.custom = CustomExercise.list(fromJSON: $0) }
     reader.bool(.calendarEnabled).map { settings.calendar.enabled = $0 }
     reader.bool(.calendarHoldBreaks).map { settings.calendar.holdDuring = $0 }
     reader.bool(.calendarBreakBefore).map { settings.calendar.breakBefore = $0 }

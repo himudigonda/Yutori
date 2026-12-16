@@ -95,7 +95,7 @@ struct EnvironmentRobustnessTests {
     for range in InsightsViewModel.Range.allCases {
       viewModel.select(range)
       #expect(viewModel.loadFailed == false)
-      #expect(viewModel.kpis.count == 4)
+      #expect(viewModel.kpis.count == 3)
       #expect(viewModel.hasRangeData || range == .today)
     }
   }

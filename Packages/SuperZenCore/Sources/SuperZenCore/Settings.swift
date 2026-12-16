@@ -38,6 +38,7 @@ public struct Settings: Codable, Equatable, Sendable {
     copy.deferral = deferral.validated()
     copy.calendar = calendar.validated()
     copy.workload = workload.validated()
+    copy.guide = guide.validated()
     copy.plannedBreaks = plannedBreaks.map(\.validated)
     copy.skipPolicy.balancedLockRatio = min(
       SkipPolicy.lockRatioRange.upperBound, max(SkipPolicy.lockRatioRange.lowerBound, skipPolicy.balancedLockRatio))

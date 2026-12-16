@@ -58,7 +58,7 @@ private enum SourceStrings {
   }
 
   static func normalized(_ key: String) -> String {
-    key.replacing(#/%(?:\d\$)?(?:lld|@|lf)/#, with: "%@")
+    key.replacing(#/%(?:\d\$)?(?:lld|@|lf)/#, with: "%@").replacing("%%", with: "%")
   }
 }
 

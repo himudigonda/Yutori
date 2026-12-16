@@ -86,6 +86,9 @@ enum SettingKey {
   static let guidedBreaksEnabled = LegacyKey.guidedBreaksEnabled.rawValue
   static let guidedBreakStyle = LegacyKey.guidedBreakStyle.rawValue
   static let guidedBreaksSeatedOnly = LegacyKey.guidedBreaksSeatedOnly.rawValue
+  static let guidedExercisesOff = LegacyKey.guidedExercisesOff.rawValue
+  static let guidedExerciseOrder = LegacyKey.guidedExerciseOrder.rawValue
+  static let guidedCustomExercises = LegacyKey.guidedCustomExercises.rawValue
   static let customReminders = LegacyKey.customReminders.rawValue
   static let soundGuideStep = "soundGuideStep"
   static let calendarEnabled = LegacyKey.calendarEnabled.rawValue
@@ -112,6 +115,9 @@ enum SettingKey {
   static let breakMessage = "breakMessage"
   static let customAffirmations = "customAffirmations"
   static let onboardingStep = "onboardingStep"
+  static let dailyWrapUpEnabled = "dailyWrapUpEnabled"
+  static let dailyWrapUpMinute = "dailyWrapUpMinute"
+  static let dailyWrapUpDeliveredDay = "dailyWrapUpDeliveredDay"
 
   /// Every settings key above, in one place. Used by the test suite to snapshot and
   /// restore the real UserDefaults domain around each test (the test target's TEST_HOST
@@ -137,10 +143,12 @@ enum SettingKey {
     deferralDuringFullscreen, plannedBreaks, breakTipsEnabled, breakPresentation, appUsageTrackingEnabled,
     automaticUpdateChecks, breakMessage, customAffirmations, onboardingStep,
     guidedBreaksEnabled, guidedBreakStyle, guidedBreaksSeatedOnly, soundGuideStep,
+    guidedExercisesOff, guidedExerciseOrder, guidedCustomExercises,
     calendarEnabled, calendarHoldBreaks, calendarBreakBefore, calendarEveryBusyEvent, calendarExcluded,
     calendarOfferDismissed, customReminders, focusFiltersEnabled, activeFocusFilter,
     breakShortcutStart, breakShortcutEnd, breakShortcutLongOnly, breakShortcutPending,
     workloadLongBreaks, workloadLimit, weeklyReviewEnabled, reviewSeenWeek, reviewAnsweredWeek, reviewUndo,
+    dailyWrapUpEnabled, dailyWrapUpMinute, dailyWrapUpDeliveredDay,
   ]
 
   /// Call once at app launch so UserDefaults always has sane values even before
@@ -226,6 +234,9 @@ enum SettingKey {
       guidedBreaksEnabled: GuideSettings().enabled,
       guidedBreakStyle: GuideSettings().style.rawValue,
       guidedBreaksSeatedOnly: GuideSettings().seatedOnly,
+      guidedExercisesOff: "",
+      guidedExerciseOrder: "",
+      guidedCustomExercises: CustomExercise.json(from: []),
       soundGuideStep: SettingsCatalog.soundGuideStepDefault,
       calendarEnabled: CalendarSettings().enabled,
       calendarHoldBreaks: CalendarSettings().holdDuring,
@@ -241,6 +252,9 @@ enum SettingKey {
       breakShortcutLongOnly: false,
       breakShortcutPending: false,
       weeklyReviewEnabled: true,
+      dailyWrapUpEnabled: false,
+      dailyWrapUpMinute: SettingsCatalog.defaultWorkdayEndMinute,
+      dailyWrapUpDeliveredDay: "",
       reviewSeenWeek: "",
       reviewAnsweredWeek: "",
       reviewUndo: [String: String](),
