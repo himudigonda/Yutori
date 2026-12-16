@@ -142,6 +142,16 @@ struct GuidedExerciseTests {
     #expect(!decoded.enabled && decoded.style == .eyes && decoded.off.isEmpty && decoded.custom.isEmpty)
   }
 
+  @Test(arguments: GuidedStep.allCases)
+  func hidingAnyStepKeepsTheTotal(_ hidden: GuidedStep) throws {
+    var harness = longBreakHarness { $0.timer.longBreakDuration = 600 }
+    let count = try #require(harness.moment).count
+    var settings = harness.state.settings
+    settings.guide.off = [hidden.id]
+    harness.send(.settingsChanged(settings))
+    #expect(harness.moment?.count == count)
+  }
+
   @Test func dismissingAStepSwapsItInPlace() throws {
     var harness = longBreakHarness()
     harness.run(for: 10)
@@ -155,8 +165,11 @@ struct GuidedExerciseTests {
     harness.send(.settingsChanged(settings))
     let after = try #require(harness.moment)
     #expect(after.index == before.index && after.step != before.step && after.elapsed == 0)
+    #expect(after.count == before.count)
     #expect(harness.remaining == remaining)
     #expect(harness.shownSteps == [after.step])
+    for _ in 0..<before.count { harness.send(.nextGuideStep) }
+    #expect(harness.moment?.count == before.count)
   }
 }
 

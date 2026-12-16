@@ -80,6 +80,7 @@ public struct BreakSession: Codable, Equatable, Sendable {
   public var timeClosed: TimeInterval?
   public var guideSeed: Int?
   public var guideSkipped: TimeInterval?
+  public var guideSlots: [GuidedRoutine.Slot]?
   public var inputsBeforeBreak: Int?
 
   public init(

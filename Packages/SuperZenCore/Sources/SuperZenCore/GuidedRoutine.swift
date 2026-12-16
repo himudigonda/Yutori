@@ -19,7 +19,7 @@ public struct GuidedMoment: Equatable, Sendable {
 }
 
 public struct GuidedRoutine: Equatable, Sendable {
-  public struct Slot: Equatable, Sendable {
+  public struct Slot: Codable, Equatable, Sendable {
     public var step: GuidedStep
     public var duration: TimeInterval
   }
@@ -28,6 +28,10 @@ public struct GuidedRoutine: Equatable, Sendable {
   private static let mixedOrder: [GuideStyle] = [.stretch, .eyes, .stretch, .breathing]
 
   public let slots: [Slot]
+
+  init(slots: [Slot]) {
+    self.slots = slots
+  }
 
   public init(settings: GuideSettings, length: TimeInterval, seed: Int) {
     let length = length.isFinite ? min(max(0, length), Settings.maximumDuration) : 0
@@ -116,7 +120,11 @@ extension SessionState {
   }
 
   func guidedRoutine(for session: BreakSession, seed: Int) -> GuidedRoutine {
-    GuidedRoutine(settings: settings.guide, length: session.planned, seed: seed)
+    guard var slots = session.guideSlots, let last = slots.indices.last else {
+      return GuidedRoutine(settings: settings.guide, length: session.planned, seed: seed)
+    }
+    slots[last].duration += max(0, session.planned - slots.reduce(0) { $0 + $1.duration })
+    return GuidedRoutine(slots: slots)
   }
 }
 
@@ -127,8 +135,31 @@ extension Reducer {
     playSound(.guideStep)
   }
 
-  mutating func realignGuide(from before: GuidedMoment?) {
-    guard case .onBreak(var session) = state.phase, let seed = session.guideSeed, let before else { return }
+  private mutating func swapHiddenSteps(since previous: GuideSettings, from index: Int) {
+    var comparable = previous
+    comparable.off = state.settings.guide.off
+    guard case .onBreak(var session) = state.phase, let seed = session.guideSeed, comparable == state.settings.guide
+    else { return }
+    var former = state
+    former.settings.guide = previous
+    var slots = former.guidedRoutine(for: session, seed: seed).slots
+    for position in slots.indices.dropFirst(index) where state.settings.guide.off.contains(slots[position].step.id) {
+      slots[position].step = GuidedRoutine.step(at: position, settings: state.settings.guide, seed: seed)
+    }
+    session.guideSlots = slots
+    state.phase = .onBreak(session)
+  }
+
+  mutating func realignGuide(from before: GuidedMoment?, previous: GuideSettings) {
+    guard case .onBreak(var onBreak) = state.phase, let before else { return }
+    var comparable = previous
+    comparable.off = state.settings.guide.off
+    if comparable != state.settings.guide {
+      onBreak.guideSlots = nil
+      state.phase = .onBreak(onBreak)
+    }
+    swapHiddenSteps(since: previous, from: before.index)
+    guard case .onBreak(var session) = state.phase, let seed = session.guideSeed else { return }
     let slots = state.guidedRoutine(for: session, seed: seed).slots
     guard !slots.isEmpty else { return }
     let index = min(before.index, slots.count - 1)

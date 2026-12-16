@@ -21,9 +21,10 @@ extension Reducer {
       rebuilt.elapsedBeforeResume = 0
       rebuilt.resumedAt = now
       rebuilt.guideSkipped = nil
+      rebuilt.guideSlots = nil
       state.phase = .onBreak(rebuilt)
     }
-    if settings.guide != previous.guide { realignGuide(from: guideBefore) }
+    if settings.guide != previous.guide { realignGuide(from: guideBefore, previous: previous.guide) }
     markPlannedBreaksAlreadyDue(previous: previous.plannedBreaks)
     if !settings.timer.deferWhileTyping { state.isTyping = false }
     syncWellnessSchedule(previous: previous.wellness)

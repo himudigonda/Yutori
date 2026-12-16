@@ -23,7 +23,7 @@ BACKGROUND="scripts/dmg_assets/background.png"
 release_log "packaging $RELEASE_APP_NAME $VERSION ($BUILD_NUMBER), signing: $SIGNING, notarization: $NOTARIZATION"
 
 if [ "$SIGNING" = "developer-id" ]; then
-  if ! security find-identity -v -p codesigning | grep -qF "$DEVELOPER_ID_APPLICATION"; then
+  if ! grep -qF "$DEVELOPER_ID_APPLICATION" <<<"$(security find-identity -v -p codesigning)"; then
     release_die "signing identity '$DEVELOPER_ID_APPLICATION' is not in the keychain"
     exit 1
   fi
