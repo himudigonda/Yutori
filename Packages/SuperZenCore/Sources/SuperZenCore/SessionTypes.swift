@@ -187,6 +187,7 @@ public enum SessionEvent: Equatable, Sendable {
   case snooze(TimeInterval?)
   case extendBreak(TimeInterval)
   case nextGuideStep
+  case previousGuideStep
   case togglePause
   case pause(for: TimeInterval?)
   case postpone(TimeInterval?)

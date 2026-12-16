@@ -174,6 +174,7 @@ final class StateManager: ObservableObject {
   func togglePause() { send(.togglePause) }
   func extendBreak(by seconds: TimeInterval) { send(.extendBreak(seconds)) }
   func nextGuideStep() { send(.nextGuideStep) }
+  func previousGuideStep() { send(.previousGuideStep) }
   func snoozeNudge(by seconds: TimeInterval? = nil) { send(.snooze(seconds)) }
 
   func lockScreen() {

@@ -31,6 +31,7 @@ struct Reducer {
     case .snooze(let duration): snooze(duration ?? timer.snoozeDuration)
     case .extendBreak(let seconds): extendBreak(by: seconds)
     case .nextGuideStep: nextGuideStep()
+    case .previousGuideStep: previousGuideStep()
     case .togglePause: togglePause()
     case .pause(let duration): pauseRequested(for: duration)
     case .postpone(let duration): postpone(duration ?? timer.snoozeDuration)

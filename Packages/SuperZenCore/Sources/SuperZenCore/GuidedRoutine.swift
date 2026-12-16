@@ -53,10 +53,11 @@ public struct GuidedRoutine: Equatable, Sendable {
     var start: TimeInterval = 0
     let position = max(0, elapsed)
     for (index, slot) in slots.enumerated() {
-      if position < start + slot.duration || index == slots.count - 1 {
-        let inside = min(slot.duration, position - start)
+      if position + 0.001 < start + slot.duration || index == slots.count - 1 {
+        let inside = max(0, position - start)
         return GuidedMoment(
-          step: slot.step, index: index, count: slots.count, elapsed: inside, remaining: slot.duration - inside)
+          step: slot.step, index: index, count: slots.count, elapsed: inside,
+          remaining: max(0, slot.duration - inside))
       }
       start += slot.duration
     }
@@ -91,9 +92,11 @@ extension SessionState {
     guard settings.guide.enabled, let session = currentBreak, let seed = session.guideSeed,
       session.plannedAtStart >= GuideSettings.minimumBreak
     else { return nil }
-    return GuidedRoutine(
-      settings: settings.guide, length: session.planned + (session.guideSkipped ?? 0), seed: seed
-    ).moment(at: session.guideProgress(at: now))
+    return guidedRoutine(for: session, seed: seed).moment(at: session.guideProgress(at: now))
+  }
+
+  func guidedRoutine(for session: BreakSession, seed: Int) -> GuidedRoutine {
+    GuidedRoutine(settings: settings.guide, length: session.planned, seed: seed)
   }
 }
 
@@ -108,6 +111,16 @@ extension Reducer {
     guard case .onBreak(var session) = state.phase, let moment = state.guidedMoment(at: now), !moment.isLast
     else { return }
     session.guideSkipped = (session.guideSkipped ?? 0) + moment.remaining
+    state.phase = .onBreak(session)
+    followGuide(from: moment)
+  }
+
+  mutating func previousGuideStep() {
+    guard case .onBreak(var session) = state.phase, let seed = session.guideSeed,
+      let moment = state.guidedMoment(at: now), moment.index > 0
+    else { return }
+    let previous = state.guidedRoutine(for: session, seed: seed).slots[moment.index - 1]
+    session.guideSkipped = (session.guideSkipped ?? 0) - moment.elapsed - previous.duration
     state.phase = .onBreak(session)
     followGuide(from: moment)
   }

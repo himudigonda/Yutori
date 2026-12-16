@@ -49,6 +49,7 @@ extension BreathPhase {
 
 struct GuidedStepView: View {
   let moment: GuidedMoment
+  let onPrevious: () -> Void
   let onNext: () -> Void
 
   var body: some View {
@@ -70,28 +71,45 @@ struct GuidedStepView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .accessibilityElement(children: .combine)
+      .id(moment.index)
+      .transition(.opacity)
 
       HStack(spacing: ZenSpacing.md) {
+        stepButton(
+          String(localized: "Previous step", comment: "Guided break button"), symbol: "chevron.backward",
+          edge: .leading, isAvailable: moment.index > 0, action: onPrevious)
+        Spacer(minLength: 0)
         Text("Step \(moment.index + 1) of \(moment.count)")
           .font(ZenFont.labelLarge)
           .foregroundStyle(ZenColor.overlayTextSecondary)
         Spacer(minLength: 0)
-        if !moment.isLast {
-          Button(action: onNext) {
-            Label(String(localized: "Next step", comment: "Guided break button"), systemImage: "chevron.forward")
-              .font(ZenFont.labelLarge)
-              .foregroundStyle(ZenColor.overlayText)
-          }
-          .buttonStyle(ZenButtonStyle(kind: .text, size: .small))
-        }
+        stepButton(
+          String(localized: "Next step", comment: "Guided break button"), symbol: "chevron.forward",
+          edge: .trailing, isAvailable: !moment.isLast, action: onNext)
       }
     }
     .padding(ZenSpacing.lg)
     .frame(maxWidth: ZenOverlayMetrics.guideWidth)
     .background(ZenColor.overlayControl, in: RoundedRectangle(cornerRadius: ZenRadius.xl, style: .continuous))
-    .id(moment.index)
-    .transition(.opacity)
     .zenAnimation(.standard, value: moment.index)
+  }
+
+  private func stepButton(
+    _ title: String, symbol: String, edge: HorizontalEdge, isAvailable: Bool, action: @escaping () -> Void
+  ) -> some View {
+    Button(action: action) {
+      HStack(spacing: ZenSpacing.xs) {
+        if edge == .leading { Image(systemName: symbol) }
+        Text(title)
+        if edge == .trailing { Image(systemName: symbol) }
+      }
+      .font(ZenFont.labelLarge)
+      .foregroundStyle(ZenColor.overlayText)
+    }
+    .buttonStyle(ZenButtonStyle(kind: .text, size: .small))
+    .opacity(isAvailable ? 1 : 0)
+    .disabled(!isAvailable)
+    .accessibilityHidden(!isAvailable)
   }
 
   @ViewBuilder private var badge: some View {

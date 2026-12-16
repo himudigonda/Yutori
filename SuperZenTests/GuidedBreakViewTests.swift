@@ -96,7 +96,7 @@ struct GuidedBreakViewTests {
     let moment = try #require(manager.guide)
     var presses = 0
     let window = show(
-      GuidedStepView(moment: moment) {
+      GuidedStepView(moment: moment, onPrevious: {}) {
         presses += 1
         manager.nextGuideStep()
       }, size: CGSize(width: 620, height: 190))

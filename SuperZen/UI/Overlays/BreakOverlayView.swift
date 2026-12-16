@@ -45,7 +45,10 @@ struct BreakOverlayView: View {
         .accessibilityHidden(true)
 
         if let guide = stateManager.guide {
-          GuidedStepView(moment: guide) { stateManager.nextGuideStep() }
+          GuidedStepView(
+            moment: guide,
+            onPrevious: { stateManager.previousGuideStep() },
+            onNext: { stateManager.nextGuideStep() })
         } else if let tip {
           BreakTipView(tip: tip)
         }

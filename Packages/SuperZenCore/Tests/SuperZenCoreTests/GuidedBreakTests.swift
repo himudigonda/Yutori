@@ -150,6 +150,35 @@ struct GuidedBreakEngineTests {
     #expect(harness.phase.isFocus)
   }
 
+  @Test func steppingNeverChangesTheStepCount() throws {
+    var harness = longBreakHarness()
+    let count = try #require(harness.moment).count
+    for _ in 0..<40 { harness.send(.nextGuideStep) }
+    let last = try #require(harness.moment)
+    #expect(last.count == count && last.isLast)
+    for _ in 0..<40 { harness.send(.previousGuideStep) }
+    let first = try #require(harness.moment)
+    #expect(first.count == count && first.index == 0)
+  }
+
+  @Test func previousStepRestartsTheOneBeforeWithoutLengtheningTheBreak() throws {
+    var harness = longBreakHarness()
+    let first = try #require(harness.moment)
+    harness.run(for: 10)
+    harness.send(.nextGuideStep)
+    harness.run(for: 7)
+    let remaining = harness.remaining
+    harness.clearEffects()
+    harness.send(.previousGuideStep)
+    let back = try #require(harness.moment)
+    #expect(back.index == 0 && back.step == first.step && back.elapsed == 0)
+    #expect(harness.remaining == remaining)
+    #expect(harness.shownSteps == [first.step])
+    let state = harness.state
+    harness.send(.previousGuideStep)
+    #expect(harness.state == state)
+  }
+
   @Test func nextStepDoesNothingWithoutAGuide() {
     var harness = Harness(settings: quietSettings())
     let before = harness.state

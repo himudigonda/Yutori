@@ -8189,6 +8189,36 @@
         }
       }
     },
+    "Previous step": {
+      "comment": "Guided break button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous step"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paso anterior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étape précédente"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriger Schritt"
+          }
+        }
+      }
+    },
     "Progress, not perfection. Keep moving forward.": {
       "comment": "Wellness overlay affirmation sentence",
       "extractionState": "manual",
