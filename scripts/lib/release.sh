@@ -150,7 +150,7 @@ release_check() {
   local project_version
   project_version="$(release_project_value MARKETING_VERSION "$pbxproj")" || return 1
   if [ "$project_version" != "$version" ]; then
-    release_die "project is at $project_version, not $version. Run 'just bump $version' and merge it first"
+    release_die "project is at $project_version, not $version. Run 'broski run bump $version' and merge it first"
     return 1
   fi
   release_project_value CURRENT_PROJECT_VERSION "$pbxproj" >/dev/null || return 1

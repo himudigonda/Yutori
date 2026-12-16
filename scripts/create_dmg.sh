@@ -7,7 +7,7 @@ source scripts/lib/release.sh
 VERSION="$(release_project_value MARKETING_VERSION)"
 BUILD_NUMBER="$(release_project_value CURRENT_PROJECT_VERSION)"
 if [ -n "${1:-}" ] && [ "$1" != "$VERSION" ]; then
-  release_die "asked for $1 but the project is at $VERSION. Run 'just bump $1' first"
+  release_die "asked for $1 but the project is at $VERSION. Run 'broski run bump $1' first"
   exit 1
 fi
 
