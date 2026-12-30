@@ -3,10 +3,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-[ $# -eq 2 ] || { echo "usage: $0 <SuperZen.app> <output dir>" >&2; exit 1; }
+[ $# -eq 2 ] || { echo "usage: $0 <Yutori.app> <output dir>" >&2; exit 1; }
 APP="$1"
 OUTPUT="$2"
-BINARY="$APP/Contents/MacOS/SuperZen"
+BINARY="$APP/Contents/MacOS/Yutori"
 ALIVE_SECONDS="${SMOKE_ALIVE_SECONDS:-25}"
 
 [ -x "$BINARY" ] || { echo "error: no executable at $BINARY" >&2; exit 1; }
@@ -28,7 +28,7 @@ if ! kill -0 "$PID" 2>/dev/null; then
   wait "$PID" || STATUS=$?
   echo "error: app exited with status $STATUS within $ALIVE_SECONDS seconds" >&2
   tail -40 "$OUTPUT/app.log" >&2
-  find "$HOME/Library/Logs/DiagnosticReports" -name 'SuperZen*' -exec cp {} "$OUTPUT/" \; 2>/dev/null || true
+  find "$HOME/Library/Logs/DiagnosticReports" -name 'Yutori*' -exec cp {} "$OUTPUT/" \; 2>/dev/null || true
   exit 1
 fi
 
@@ -36,7 +36,7 @@ screencapture -x "$OUTPUT/launch.png" || echo "warning: screen capture is not av
 ps -o %cpu=,rss= -p "$PID" | awk '{printf "cpu %s%%, memory %d MB\n", $1, $2 / 1024}'
 kill "$PID"
 wait "$PID" 2>/dev/null || true
-[ -f "$HOME_DIR/Library/Application Support/SuperZen/telemetry.store" ] || {
+[ -f "$HOME_DIR/Library/Application Support/Yutori/telemetry.store" ] || {
   echo "error: the telemetry store was not created in the app's folder" >&2
   exit 1
 }

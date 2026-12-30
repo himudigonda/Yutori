@@ -2,7 +2,7 @@
 
 write_changelog() {
   cat >"$1" <<'CHANGELOG'
-# SuperZen Changelog
+# Yutori Changelog
 
 ## [1.4.0] - 2026-11-01
 
@@ -28,12 +28,12 @@ CHANGELOG
 }
 
 copy_project() {
-  mkdir -p "$1/SuperZen.xcodeproj"
-  cp "$REPO_ROOT/SuperZen.xcodeproj/project.pbxproj" "$1/SuperZen.xcodeproj/project.pbxproj"
+  mkdir -p "$1/Yutori.xcodeproj"
+  cp "$REPO_ROOT/Yutori.xcodeproj/project.pbxproj" "$1/Yutori.xcodeproj/project.pbxproj"
 }
 
 set_project_version() {
-  local file="$1/SuperZen.xcodeproj/project.pbxproj" tmp
+  local file="$1/Yutori.xcodeproj/project.pbxproj" tmp
   tmp="$(mktemp)"
   sed -E \
     -e "s/^([[:space:]]*MARKETING_VERSION = )[^;]+;/\\1$2;/" \

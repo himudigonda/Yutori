@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-RELEASE_APP_NAME="SuperZen"
-RELEASE_PBXPROJ="SuperZen.xcodeproj/project.pbxproj"
+RELEASE_APP_NAME="Yutori"
+RELEASE_PBXPROJ="Yutori.xcodeproj/project.pbxproj"
 RELEASE_CHANGELOG="CHANGELOG.md"
 
 release_log() {
@@ -133,12 +133,12 @@ release_notes() {
 
 ## Installation note
 
-This build is not notarized by Apple, so macOS blocks it the first time. Drag SuperZen into Applications and open it once, then open System Settings, Privacy & Security, and choose **Open Anyway**.
+This build is not notarized by Apple, so macOS blocks it the first time. Drag Yutori into Applications and open it once, then open System Settings, Privacy & Security, and choose **Open Anyway**.
 
-If macOS says SuperZen "is damaged" and offers no Open Anyway button, check the DMG against the published SHA-256 checksum, then run:
+If macOS says Yutori "is damaged" and offers no Open Anyway button, check the DMG against the published SHA-256 checksum, then run:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/SuperZen.app
+xattr -dr com.apple.quarantine /Applications/Yutori.app
 ```
 EOF
   fi

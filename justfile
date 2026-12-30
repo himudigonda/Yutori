@@ -6,31 +6,31 @@ default:
     @just --list
 
 build:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' build {{adhoc}}
+    xcodebuild -scheme Yutori -project Yutori.xcodeproj -configuration Debug -destination 'platform=macOS' build {{adhoc}}
 
 test:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -skip-testing:SuperZenUITests test {{adhoc}}
+    xcodebuild -scheme Yutori -project Yutori.xcodeproj -configuration Debug -destination 'platform=macOS' -skip-testing:YutoriUITests test {{adhoc}}
 
 test-ui:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj -configuration Debug -destination 'platform=macOS' -only-testing:SuperZenUITests test {{adhoc}}
+    xcodebuild -scheme Yutori -project Yutori.xcodeproj -configuration Debug -destination 'platform=macOS' -only-testing:YutoriUITests test {{adhoc}}
 
 test-core:
-    swift test --package-path Packages/SuperZenCore
+    swift test --package-path Packages/YutoriCore
 
 test-scripts:
     shellcheck -x scripts/*.sh scripts/lib/*.sh scripts/tests/*.sh
     scripts/tests/run.sh
 
 format:
-    xcrun swift-format format --in-place --parallel --recursive SuperZen SuperZenTests SuperZenUITests Packages/SuperZenCore/Sources Packages/SuperZenCore/Tests Packages/SuperZenCore/Package.swift scripts
+    xcrun swift-format format --in-place --parallel --recursive Yutori YutoriTests YutoriUITests Packages/YutoriCore/Sources Packages/YutoriCore/Tests Packages/YutoriCore/Package.swift scripts
     swiftlint lint --fix
 
 lint:
-    xcrun swift-format lint --strict --parallel --recursive SuperZen SuperZenTests SuperZenUITests Packages/SuperZenCore/Sources Packages/SuperZenCore/Tests Packages/SuperZenCore/Package.swift scripts
+    xcrun swift-format lint --strict --parallel --recursive Yutori YutoriTests YutoriUITests Packages/YutoriCore/Sources Packages/YutoriCore/Tests Packages/YutoriCore/Package.swift scripts
     swiftlint lint --strict
 
 clean:
-    xcodebuild -scheme SuperZen -project SuperZen.xcodeproj clean
+    xcodebuild -scheme Yutori -project Yutori.xcodeproj clean
     rm -rf build/
 
 version:
@@ -58,5 +58,5 @@ ship version:
 nuke:
     rm -rf build/
     rm -rf DerivedData/
-    rm -rf ~/Library/Application\ Support/SuperZen
+    rm -rf ~/Library/Application\ Support/Yutori
     @echo "System data cleared."

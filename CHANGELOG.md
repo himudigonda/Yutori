@@ -1,6 +1,12 @@
-# 🧘‍♂️ SuperZen Changelog
+# 🧘‍♂️ Yutori Changelog
 
 ## [Unreleased]
+
+### ✨ Changes
+
+* **SuperZen is now Yutori.** The app, its bundle ID, its data folder and its repository all have the new name. The first launch copies your settings and history from SuperZen and leaves the originals where they are.
+* `yutori://` replaces `superzen://` in links. Old links and old settings backups still work.
+* macOS treats Yutori as a new app, so allow calendar access and notifications again, and turn **Open at login** back on.
 
 ## [0.2.0] - 2026-12-15
 
@@ -25,7 +31,7 @@
 ### ✨ Changes
 
 * **Guided breaks**: breaks of 2 minutes or more walk you through stretches, eye rest and paced breathing, with a seated-only option.
-* **Meetings**: with your permission, SuperZen reads your calendar, takes a break just before a meeting and holds the others until it ends.
+* **Meetings**: with your permission, Yutori reads your calendar, takes a break just before a meeting and holds the others until it ends.
 * **Your reminders** shows your own words on a wellness overlay, every so often or at a set time on the days you pick.
 * **Focus modes**: a macOS Focus can pause breaks or switch to another preset, and your own settings return when it ends.
 * **Shortcuts**: run one of your own shortcuts when a break starts and another when it ends.

@@ -70,8 +70,8 @@ jobs:
       - name: swift-format
         run: |
           xcrun swift-format lint --strict --parallel --recursive \
-            SuperZen SuperZenTests SuperZenUITests \
-            Packages/SuperZenCore/Sources Packages/SuperZenCore/Tests Packages/SuperZenCore/Package.swift scripts
+            Yutori YutoriTests YutoriUITests \
+            Packages/YutoriCore/Sources Packages/YutoriCore/Tests Packages/YutoriCore/Package.swift scripts
       - name: SwiftLint
         run: |
           command -v swiftlint >/dev/null || brew install swiftlint
@@ -91,8 +91,8 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild build \
-            -project SuperZen.xcodeproj \
-            -scheme SuperZen \
+            -project Yutori.xcodeproj \
+            -scheme Yutori \
             -configuration Release \
             -destination 'generic/platform=macOS' \
             -derivedDataPath build/DerivedData \
@@ -101,11 +101,11 @@ jobs:
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM= \
             | xcbeautify --renderer github-actions
-          tar -C build/DerivedData/Build/Products/Release -czf build/SuperZen-app.tgz SuperZen.app
+          tar -C build/DerivedData/Build/Products/Release -czf build/Yutori-app.tgz Yutori.app
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: SuperZen-app
-          path: build/SuperZen-app.tgz
+          name: Yutori-app
+          path: build/Yutori-app.tgz
           if-no-files-found: error
 
   compat:
@@ -121,12 +121,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: SuperZen-app
+          name: Yutori-app
           path: build
       - name: Unpack
-        run: tar -C build -xzf build/SuperZen-app.tgz
+        run: tar -C build -xzf build/Yutori-app.tgz
       - name: Check symbols and launch
-        run: scripts/smoke_launch.sh build/SuperZen.app build/smoke
+        run: scripts/smoke_launch.sh build/Yutori.app build/smoke
       - name: Upload launch evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -154,13 +154,13 @@ jobs:
           mkdir -p build
           (
             sleep 300
-            for pid in $(pgrep -x SuperZen); do
+            for pid in $(pgrep -x Yutori); do
               sample "$pid" 3 -f "build/stalled-$pid.txt" || true
             done
           ) >/dev/null 2>&1 &
           xcodebuild test \
-            -project SuperZen.xcodeproj \
-            -scheme SuperZen \
+            -project Yutori.xcodeproj \
+            -scheme Yutori \
             -destination 'platform=macOS' \
             -resultBundlePath build/TestResults.xcresult \
             -enableCodeCoverage YES \
@@ -181,7 +181,7 @@ jobs:
         run: |
           [ -d build/TestResults.xcresult ] || exit 0
           {
-            echo "### Coverage: SuperZen app"
+            echo "### Coverage: Yutori app"
             echo '```'
             xcrun xccov view --report --only-targets build/TestResults.xcresult
             echo '```'

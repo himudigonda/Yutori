@@ -15,8 +15,8 @@ excluded:
   - .build
   - build
   - Packages/*/.build
-  - SuperZenUITests
-  - SuperZenTests
+  - YutoriUITests
+  - YutoriTests
   - .claude
 
 opening_brace:

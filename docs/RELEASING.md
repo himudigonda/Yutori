@@ -1,4 +1,4 @@
-# Releasing SuperZen
+# Releasing Yutori
 
 Releases are cut from `main` by pushing a `vX.Y.Z` tag. The Release workflow builds the DMG on a macOS runner, signs and notarizes it when the secrets below exist, and publishes a GitHub release with the DMG and its SHA-256 checksum.
 

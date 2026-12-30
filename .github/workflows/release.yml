@@ -106,10 +106,10 @@ jobs:
       - name: Upload build artifacts
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: SuperZen-${{ env.RELEASE_VERSION }}
+          name: Yutori-${{ env.RELEASE_VERSION }}
           path: |
-            build/SuperZen-*.dmg
-            build/SuperZen-*.dmg.sha256
+            build/Yutori-*.dmg
+            build/Yutori-*.dmg.sha256
             build/RELEASE_NOTES.md
           if-no-files-found: error
 
@@ -119,10 +119,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            "build/SuperZen-$RELEASE_VERSION.dmg" \
-            "build/SuperZen-$RELEASE_VERSION.dmg.sha256" \
+            "build/Yutori-$RELEASE_VERSION.dmg" \
+            "build/Yutori-$RELEASE_VERSION.dmg.sha256" \
             --verify-tag \
-            --title "SuperZen $GITHUB_REF_NAME" \
+            --title "Yutori $GITHUB_REF_NAME" \
             --notes-file build/RELEASE_NOTES.md
 
       - name: Remove signing keychain

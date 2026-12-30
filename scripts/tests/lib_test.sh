@@ -4,7 +4,7 @@ source "$(dirname "$0")/harness.sh"
 source "$(dirname "$0")/fixtures.sh"
 source "$REPO_ROOT/scripts/lib/release.sh"
 
-PBX="SuperZen.xcodeproj/project.pbxproj"
+PBX="Yutori.xcodeproj/project.pbxproj"
 
 test_semver_accepts_plain_versions() {
   release_is_semver 1.4.0
@@ -125,7 +125,7 @@ test_notes_add_install_note_only_when_not_notarized() {
   local notes
   notes="$(release_notes 1.4.0 CHANGELOG.md)"
   assert_contains "$notes" "Release pipeline hardened."
-  assert_contains "$notes" "xattr -dr com.apple.quarantine /Applications/SuperZen.app"
+  assert_contains "$notes" "xattr -dr com.apple.quarantine /Applications/Yutori.app"
   export DEVELOPER_ID_APPLICATION="Developer ID Application: Test (ABCDE12345)" APPLE_TEAM_ID=ABCDE12345
   export NOTARY_APPLE_ID=dev@example.com NOTARY_PASSWORD=secret
   notes="$(release_notes 1.4.0 CHANGELOG.md)"
@@ -153,17 +153,17 @@ test_check_rejects_broken_signing_config() {
 
 test_checksum_round_trip_and_tamper_detection() {
   mkdir build
-  printf 'dmg-bytes' >build/SuperZen-1.4.0.dmg
-  release_write_checksum build/SuperZen-1.4.0.dmg
-  assert_contains "$(cat build/SuperZen-1.4.0.dmg.sha256)" "  SuperZen-1.4.0.dmg"
-  release_verify_checksum build/SuperZen-1.4.0.dmg
-  printf 'tampered' >build/SuperZen-1.4.0.dmg
-  assert_fails release_verify_checksum build/SuperZen-1.4.0.dmg
+  printf 'dmg-bytes' >build/Yutori-1.4.0.dmg
+  release_write_checksum build/Yutori-1.4.0.dmg
+  assert_contains "$(cat build/Yutori-1.4.0.dmg.sha256)" "  Yutori-1.4.0.dmg"
+  release_verify_checksum build/Yutori-1.4.0.dmg
+  printf 'tampered' >build/Yutori-1.4.0.dmg
+  assert_fails release_verify_checksum build/Yutori-1.4.0.dmg
   assert_fails release_verify_checksum build/missing.dmg
 }
 
 test_dmg_path_matches_release_asset_name() {
-  assert_eq "$(release_dmg_path 1.4.0)" build/SuperZen-1.4.0.dmg
+  assert_eq "$(release_dmg_path 1.4.0)" build/Yutori-1.4.0.dmg
 }
 
 run_suite lib

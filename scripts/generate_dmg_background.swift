@@ -40,7 +40,7 @@ head.move(to: NSPoint(x: 462, y: 215))
 head.line(to: NSPoint(x: 444, y: 202))
 head.stroke()
 
-let title = "Drag SuperZen to Applications"
+let title = "Drag Yutori to Applications"
 let subtitle = "Install by dropping the app icon on the folder"
 
 let titleAttrs: [NSAttributedString.Key: Any] = [
