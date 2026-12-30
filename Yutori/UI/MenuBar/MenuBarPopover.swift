@@ -7,20 +7,18 @@ struct MenuBarPopover: View {
   @StateObject private var weeklyReview = WeeklyReviewModel()
   @Environment(\.openWindow) private var openWindow
   @Environment(\.dismiss) private var dismiss
-
-  private var menu: MenuBarSnapshot {
-    var live = stateManager.menuBar
-    live.remaining = stateManager.timeRemaining
-    return live
-  }
-  private var timer: TimerSettings { stateManager.session.settings.timer }
+  @State private var isOnScreen = true
+  @State private var feed = PopoverFeed()
 
   var body: some View {
+    let moment = feed.moment(isOnScreen: isOnScreen, from: stateManager)
     VStack(alignment: .leading, spacing: ZenSpacing.md) {
-      if stateManager.needsSetup {
+      if moment.needsSetup {
         setupPrompt
       } else {
-        session
+        PopoverSession(
+          stateManager: stateManager, moment: moment, weeklyReview: weeklyReview, dismiss: { dismiss() },
+          openWindow: openWindow)
       }
       UpdateNotice(checker: UpdateChecker.shared)
       ZenDivider()
@@ -35,29 +33,16 @@ struct MenuBarPopover: View {
     .background(ZenColor.surfaceContainerLow, ignoresSafeAreaEdges: .all)
     .zenOverlayHost()
     .zenThemed()
-    .zenAnimation(.standard, value: menu.glyph)
+    .zenAnimation(.standard, value: moment.menu.glyph)
+    .background(WindowVisibilityReader { isOnScreen = $0 })
   }
 
-  @ViewBuilder private var session: some View {
-    header
-    HStack(alignment: .center, spacing: ZenSpacing.lg) {
-      ProgressRing(menu: menu)
-      VStack(alignment: .leading, spacing: ZenSpacing.sm) {
-        scheduleSummary
-        if stateManager.dayProgressEnabled && !menu.isPaused && menu.glyph != .away && !menu.deferredByApp {
-          DayProgressSummary(progress: stateManager.dayProgress)
-        }
-      }
-      .frame(maxWidth: .infinity, alignment: .leading)
-    }
-    actions
-    TodayStrip()
-    CalendarOffer()
-    WeeklyReviewNotice(model: weeklyReview) {
-      UserDefaults.standard.set(PreferencesSection.insights.rawValue, forKey: ContentView.selectionKey)
-      dismiss()
-      MainWindow.open(openWindow)
-    }
+  static func breakDetail(for menu: MenuBarSnapshot, lasting duration: TimeInterval) -> String {
+    let summary = "\(menu.nextBreakKind.title), \(DurationFormat.compact(duration))"
+    guard menu.isLongForWorkload else { return summary }
+    return String(
+      localized: "\(summary), after a lot of typing and clicking",
+      comment: "Menu bar popover: why the next break is long, argument is like Long break, 5m")
   }
 
   private func refreshWeeklyReview() {
@@ -71,6 +56,93 @@ struct MenuBarPopover: View {
       detail: String(
         localized: "Finish the short setup, then your breaks begin.",
         comment: "Menu bar popover text before onboarding is finished"))
+  }
+
+  private var footer: some View {
+    HStack(spacing: 0) {
+      Button {
+        dismiss()
+        MainWindow.open(openWindow)
+      } label: {
+        Label(
+          String(localized: "Open Yutori", comment: "Menu bar popover footer action"),
+          systemImage: "gearshape")
+      }
+      .keyboardShortcut(",")
+      Spacer()
+      Button(String(localized: "Quit", comment: "Menu bar popover footer action")) {
+        NSApplication.shared.terminate(nil)
+      }
+      .keyboardShortcut("q")
+    }
+    .buttonStyle(ZenButtonStyle(kind: .text, size: .small))
+    .padding(.horizontal, -ZenSpacing.xs)
+    .padding(.vertical, -ZenSpacing.xxs)
+  }
+}
+
+struct PopoverMoment {
+  let menu: MenuBarSnapshot
+  let needsSetup: Bool
+  let nextBreakDuration: TimeInterval
+  let snoozeDuration: TimeInterval
+  let dayProgress: DayProgress?
+  let now: Date
+
+  @MainActor
+  init(_ stateManager: StateManager) {
+    var live = stateManager.menuBar
+    live.remaining = stateManager.timeRemaining
+    menu = live
+    needsSetup = stateManager.needsSetup
+    nextBreakDuration = stateManager.session.nextBreakDuration
+    snoozeDuration = stateManager.session.settings.timer.snoozeDuration
+    dayProgress = stateManager.dayProgressEnabled ? stateManager.dayProgress : nil
+    now = stateManager.currentTime
+  }
+}
+
+@MainActor
+final class PopoverFeed {
+  private var latest: PopoverMoment?
+
+  func moment(isOnScreen: Bool, from stateManager: StateManager) -> PopoverMoment {
+    if !isOnScreen, let latest { return latest }
+    let moment = PopoverMoment(stateManager)
+    latest = moment
+    return moment
+  }
+}
+
+private struct PopoverSession: View {
+  let stateManager: StateManager
+  let moment: PopoverMoment
+  let weeklyReview: WeeklyReviewModel
+  let dismiss: () -> Void
+  let openWindow: OpenWindowAction
+
+  private var menu: MenuBarSnapshot { moment.menu }
+
+  @ViewBuilder var body: some View {
+    header
+    HStack(alignment: .center, spacing: ZenSpacing.lg) {
+      ProgressRing(menu: menu)
+      VStack(alignment: .leading, spacing: ZenSpacing.sm) {
+        scheduleSummary
+        if let progress = moment.dayProgress, !menu.isPaused, menu.glyph != .away, !menu.deferredByApp {
+          DayProgressSummary(progress: progress)
+        }
+      }
+      .frame(maxWidth: .infinity, alignment: .leading)
+    }
+    actions
+    TodayStrip()
+    CalendarOffer()
+    WeeklyReviewNotice(model: weeklyReview) {
+      UserDefaults.standard.set(PreferencesSection.insights.rawValue, forKey: ContentView.selectionKey)
+      dismiss()
+      MainWindow.open(openWindow)
+    }
   }
 
   private var header: some View {
@@ -95,11 +167,11 @@ struct MenuBarPopover: View {
         title: String(localized: "Next break", comment: "Menu bar popover label"),
         value: nextBreak.formatted(date: .omitted, time: .shortened),
         detail: timingDetail
-          ?? Self.breakDetail(for: menu, lasting: stateManager.session.nextBreakDuration))
+          ?? MenuBarPopover.breakDetail(for: menu, lasting: moment.nextBreakDuration))
     } else if let kind = menu.currentBreakKind {
       InfoLine(
         title: String(localized: "Back to work at", comment: "Menu bar popover label during a break"),
-        value: stateManager.currentTime.addingTimeInterval(menu.remaining)
+        value: moment.now.addingTimeInterval(menu.remaining)
           .formatted(date: .omitted, time: .shortened),
         detail: kind.title)
     } else {
@@ -108,14 +180,6 @@ struct MenuBarPopover: View {
         value: String(localized: "On hold", comment: "Menu bar popover: no break scheduled"),
         detail: pausedDetail)
     }
-  }
-
-  static func breakDetail(for menu: MenuBarSnapshot, lasting duration: TimeInterval) -> String {
-    let summary = "\(menu.nextBreakKind.title), \(DurationFormat.compact(duration))"
-    guard menu.isLongForWorkload else { return summary }
-    return String(
-      localized: "\(summary), after a lot of typing and clicking",
-      comment: "Menu bar popover: why the next break is long, argument is like Long break, 5m")
   }
 
   private var timingDetail: String? {
@@ -142,7 +206,7 @@ struct MenuBarPopover: View {
     guard menu.isPaused else { return nil }
     if let until = menu.pausedUntil {
       let time =
-        Calendar.current.isDate(until, inSameDayAs: stateManager.currentTime)
+        Calendar.current.isDate(until, inSameDayAs: moment.now)
         ? until.formatted(date: .omitted, time: .shortened)
         : until.formatted(.dateTime.weekday(.abbreviated).hour().minute())
       return String(
@@ -166,29 +230,8 @@ struct MenuBarPopover: View {
   }
 
   private var actions: some View {
-    PopoverActions(stateManager: stateManager, dismiss: { dismiss() })
-  }
-
-  private var footer: some View {
-    HStack(spacing: 0) {
-      Button {
-        dismiss()
-        MainWindow.open(openWindow)
-      } label: {
-        Label(
-          String(localized: "Open Yutori", comment: "Menu bar popover footer action"),
-          systemImage: "gearshape")
-      }
-      .keyboardShortcut(",")
-      Spacer()
-      Button(String(localized: "Quit", comment: "Menu bar popover footer action")) {
-        NSApplication.shared.terminate(nil)
-      }
-      .keyboardShortcut("q")
-    }
-    .buttonStyle(ZenButtonStyle(kind: .text, size: .small))
-    .padding(.horizontal, -ZenSpacing.xs)
-    .padding(.vertical, -ZenSpacing.xxs)
+    PopoverActions(
+      stateManager: stateManager, menu: menu, snoozeDuration: moment.snoozeDuration, dismiss: dismiss)
   }
 }
 

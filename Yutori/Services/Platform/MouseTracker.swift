@@ -7,13 +7,20 @@ class MouseTracker {
   private var globalMonitor: Any?
   private var localMonitor: Any?
   private var ticker: AnyCancellable?
-  private var targetPosition: CGPoint = NSEvent.mouseLocation
-  private var follower = CursorFollower(position: NSEvent.mouseLocation, reduceMotion: false)
+  private let pointer: () -> CGPoint
+  private var targetPosition: CGPoint
+  private var follower: CursorFollower
   private var isTracking = false
 
   var onMove: ((CGPoint) -> Void)?
 
-  private init() {}
+  var isAnimating: Bool { ticker != nil }
+
+  init(pointer: @escaping () -> CGPoint = { NSEvent.mouseLocation }) {
+    self.pointer = pointer
+    targetPosition = pointer()
+    follower = CursorFollower(position: targetPosition, reduceMotion: false)
+  }
 
   func startTracking() {
     guard !isTracking else { return }
@@ -25,21 +32,23 @@ class MouseTracker {
     ]
 
     globalMonitor = NSEvent.addGlobalMonitorForEvents(matching: events) { [weak self] _ in
-      self?.targetPosition = NSEvent.mouseLocation
+      guard let self else { return }
+      self.follow(self.pointer())
     }
 
     localMonitor = NSEvent.addLocalMonitorForEvents(matching: events) { [weak self] event in
-      if let window = event.window {
-        self?.targetPosition = window.convertPoint(toScreen: event.locationInWindow)
-      } else {
-        self?.targetPosition = NSEvent.mouseLocation
-      }
+      guard let self else { return event }
+      self.follow(event.window?.convertPoint(toScreen: event.locationInWindow) ?? self.pointer())
       return event
     }
 
-    targetPosition = NSEvent.mouseLocation
+    targetPosition = pointer()
     follower.jump(to: targetPosition)
+  }
 
+  func follow(_ position: CGPoint) {
+    targetPosition = position
+    guard isTracking, ticker == nil else { return }
     ticker = Timer.publish(every: 1.0 / 120.0, on: .main, in: .common)
       .autoconnect()
       .sink { [weak self] _ in
@@ -66,7 +75,11 @@ class MouseTracker {
 
   private func emitSmoothedPosition() {
     follower.reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
-    guard let position = follower.step(toward: targetPosition) else { return }
+    guard let position = follower.step(toward: targetPosition) else {
+      ticker?.cancel()
+      ticker = nil
+      return
+    }
     onMove?(position)
   }
 }

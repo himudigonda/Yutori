@@ -26,6 +26,8 @@ SuperZen is now **Yutori**, with a new bundle ID, data folder, repository and `y
 ### Performance
 
 * Fewer menu bar and view redraws, fewer microphone and camera checks, and no stats refresh while the window is hidden.
+* The menu no longer keeps redrawing after you close it, which cut idle CPU use by about two thirds once it had been opened.
+* The workday bar redraws when it moves, not every second, and the break notice stops tracking a cursor that is not moving.
 
 ### Fixes
 

@@ -37,6 +37,8 @@ flowchart LR
 
 A one second heartbeat samples activity and sends it to the engine as `.tick`. Sleep, screen lock and user switching arrive as `.suspend` and `.resume`.
 
+macOS keeps the menu bar popover alive after it closes. `PopoverFeed` hands it live state only while it is on screen, so a closed popover does not redraw on every heartbeat. Read per-second state through it, not from `StateManager`.
+
 ## Stored data
 
 * **Settings** are in the app's preferences. Defaults are in `SettingsCatalog.swift` and allowed ranges in `SettingLimits.swift`.

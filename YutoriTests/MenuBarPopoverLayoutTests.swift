@@ -1,5 +1,6 @@
 import AppKit
 import SwiftUI
+import Synchronization
 import Testing
 import YutoriCore
 
@@ -15,10 +16,12 @@ struct MenuBarPopoverLayoutTests {
     defaults = UserDefaults(suiteName: suiteName)!
   }
 
-  private func makeManager(onboarded: Bool = true) -> StateManager {
+  private func makeManager(
+    onboarded: Bool = true, clock: ManualClock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
+  ) -> StateManager {
     defaults.set(onboarded, forKey: SettingKey.hasCompletedOnboarding)
     return StateManager(
-      defaults: defaults, clock: ManualClock(Date(timeIntervalSince1970: 1_793_620_800)), calendar: .current,
+      defaults: defaults, clock: clock, calendar: .current,
       activity: ScriptedActivity(), effects: RecordingEffects(), locker: FakeLocker(),
       hotkeyRegistrar: FakeHotkeyRegistrar(), startsAutomatically: false)
   }
@@ -46,6 +49,33 @@ struct MenuBarPopoverLayoutTests {
     #expect(manager.menuBar.isPaused)
     let until = try #require(manager.menuBar.pausedUntil)
     #expect(abs(until.timeIntervalSince(manager.currentTime) - 3600) < 1)
+  }
+
+  @Test func aClosedPopoverIgnoresTheTimerUntilItIsShownAgain() {
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let clock = ManualClock(Date(timeIntervalSince1970: 1_793_620_800))
+    defaults.set(true, forKey: SettingKey.dayProgressEnabled)
+    let manager = makeManager(clock: clock)
+    let feed = PopoverFeed()
+    let shown = feed.moment(isOnScreen: true, from: manager)
+    let changes = Mutex(0)
+    let closed = withObservationTracking {
+      feed.moment(isOnScreen: false, from: manager)
+    } onChange: {
+      changes.withLock { $0 += 1 }
+    }
+    clock.advance(by: 90)
+    manager.tick()
+    #expect(changes.withLock { $0 } == 0)
+    #expect(closed.menu.remaining == shown.menu.remaining)
+    #expect(feed.moment(isOnScreen: true, from: manager).menu.remaining == manager.timeRemaining)
+    #expect(manager.timeRemaining < shown.menu.remaining)
+  }
+
+  @Test func theFirstMomentIsLiveEvenBeforeTheWindowIsOnScreen() {
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let manager = makeManager()
+    #expect(PopoverFeed().moment(isOnScreen: false, from: manager).menu.remaining == manager.timeRemaining)
   }
 
   @Test(arguments: [false, true])

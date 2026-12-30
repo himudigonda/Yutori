@@ -75,6 +75,21 @@ struct MenuBarTests {
     #expect(manager.timeRemaining == 1140)
   }
 
+  @Test func dayProgressPublishesOnlyWhenTheDrawingChanges() {
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    defaults.set(true, forKey: SettingKey.dayProgressEnabled)
+    defaults.set(0, forKey: SettingKey.dayProgressStartMinute)
+    defaults.set(23 * 60, forKey: SettingKey.dayProgressEndMinute)
+    let manager = makeManager()
+    #expect(manager.dayProgress.elapsed > 0)
+    var values: Set<TimeInterval> = []
+    for _ in 0..<60 {
+      advance(manager, by: 1)
+      values.insert(manager.dayProgress.elapsed)
+    }
+    #expect((1...4).contains(values.count))
+  }
+
   @Test func breakShowsSkipCountdown() {
     defer { defaults.removePersistentDomain(forName: suiteName) }
     let manager = makeManager()

@@ -3,10 +3,9 @@ import YutoriCore
 
 struct PopoverActions: View {
   let stateManager: StateManager
+  let menu: MenuBarSnapshot
+  let snoozeDuration: TimeInterval
   let dismiss: () -> Void
-
-  private var menu: MenuBarSnapshot { stateManager.menuBar }
-  private var timer: TimerSettings { stateManager.session.settings.timer }
 
   var body: some View {
     Grid(horizontalSpacing: ZenSpacing.xs, verticalSpacing: ZenSpacing.xs) {
@@ -25,7 +24,7 @@ struct PopoverActions: View {
       GridRow {
         PopoverActionButton(
           title: String(
-            localized: "Snooze \(DurationFormat.compact(timer.snoozeDuration))",
+            localized: "Snooze \(DurationFormat.compact(snoozeDuration))",
             comment: "Menu bar popover action with snooze length"),
           symbol: "zzz", isEnabled: menu.actions.canSnooze || menu.actions.canPostpone,
           style: menu.isPaused ? .zenOutlined : .zenTonal

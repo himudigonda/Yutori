@@ -13,6 +13,13 @@ public struct DayProgress: Equatable, Sendable {
 
   public static let zero = DayProgress(fraction: 0, elapsed: 0, remaining: 0)
 
+  public func drawsSame(as other: DayProgress) -> Bool { drawn == other.drawn }
+
+  private var drawn: [Double] {
+    [(fraction * 200).rounded(.down), (elapsed / 60).rounded(.down)]
+      + [(remaining / 60).rounded(.down), (remaining / 60).rounded(.up)]
+  }
+
   public static func compute(window: TimeWindow, at now: Date, calendar: Calendar) -> DayProgress {
     guard window.startMinute != window.endMinute else { return .zero }
     let today = calendar.startOfDay(for: now)

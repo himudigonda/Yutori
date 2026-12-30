@@ -281,7 +281,7 @@ final class StateManager {
     if dayProgressEnabled != progressEnabled { dayProgressEnabled = progressEnabled }
     let progress =
       dayProgressWindow.map { DayProgress.compute(window: $0, at: now, calendar: engine.calendar) } ?? .zero
-    if dayProgress != progress { dayProgress = progress }
+    if !dayProgress.drawsSame(as: progress) { dayProgress = progress }
     let moment = session.guidedMoment(at: now)
     if guide != moment { guide = moment }
     let snapshot = MenuBarSnapshot(state: session, at: now)

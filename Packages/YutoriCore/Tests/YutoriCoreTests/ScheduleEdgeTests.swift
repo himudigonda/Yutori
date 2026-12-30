@@ -134,4 +134,13 @@ private func overnight(weekdays: Set<Int> = [2, 3, 4, 5, 6]) -> FocusSchedule {
     quiet.window = TimeWindow(startMinute: 300, endMinute: 300)
     #expect(SchedulePolicy.isWithinQuietHours(quiet, at: utcDate(2026, 11, 3, 13, 0), calendar: .utc))
   }
+
+  @Test func dayProgressDrawsTheSameUntilAMinuteOrTheBarMoves() {
+    let start = DayProgress(fraction: 0.5, elapsed: 14_401, remaining: 14_399)
+    #expect(start.drawsSame(as: DayProgress(fraction: 0.5001, elapsed: 14_430, remaining: 14_370)))
+    #expect(!start.drawsSame(as: DayProgress(fraction: 0.5001, elapsed: 14_460, remaining: 14_340)))
+    #expect(!start.drawsSame(as: DayProgress(fraction: 0.505, elapsed: 14_430, remaining: 14_370)))
+    let onTheHour = DayProgress(fraction: 0.5, elapsed: 14_400, remaining: 14_400)
+    #expect(!onTheHour.drawsSame(as: DayProgress(fraction: 0.5, elapsed: 14_401, remaining: 14_399)))
+  }
 }
