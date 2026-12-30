@@ -13,7 +13,7 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics
-      description: In Yutori, open About and choose Copy diagnostics, then paste here. It holds the version, settings and record counts, with no file paths or app names.
+      description: In Yutori, open About, choose Copy next to Diagnostics, then paste here. It holds the version, settings and record counts, with no file paths or app names.
       render: text
   - type: input
     id: macos

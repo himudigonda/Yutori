@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Yutori is a native macOS menu bar app that paces your screen time with the 20-20-20 rule.">
 <title>Yutori: break reminders for macOS</title>
+<meta property="og:title" content="Yutori">
+<meta property="og:description" content="A calm break reminder for your Mac. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/himudigonda/Yutori/main/docs/site/img/banner.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light dark;--bg:#f6f7fb;--surface:#ffffff;--text:#16181d;--muted:#4f5667;--accent:#1f5fd6;--accent-text:#ffffff;--border:#d9dde8;--shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.06)}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1116;--surface:#181b22;--text:#eceef3;--muted:#a9b0be;--accent:#7aa8ff;--accent-text:#0b1220;--border:#2a2f3a;--shadow:none}}
@@ -69,10 +74,22 @@ footer p{margin:0 0 8px}
 
 <main class="wrap">
 
+<section id="film">
+<h2>See it in a minute</h2>
+<video controls playsinline preload="none" poster="media/yutori-poster.jpg" width="1920" height="1080" style="display:block;width:100%;height:auto;border-radius:12px;background:#1a1c1e">
+<source src="media/yutori-launch-1080.mp4" type="video/mp4">
+<track kind="captions" src="media/yutori-launch.vtt" srclang="en" label="English">
+<a href="media/yutori-launch-1080.mp4">Watch the Yutori film</a>
+</video>
+<p class="note">Music: "Horizon Hills" by <a href="https://freemusicarchive.org/music/roy-colwin/single/horizon-hills/">Roy Colwin</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>, edited.</p>
+</section>
+
 <section>
 <h2>See it</h2>
 <img src="img/break.png" alt="Yutori break screen with a countdown" style="max-width:100%;height:auto;border-radius:12px">
+<img src="img/guided-break.png" alt="Guided break showing a breathing exercise" style="max-width:100%;height:auto;border-radius:12px;margin-top:16px">
 <img src="img/insights.png" alt="Focus charts and break heatmaps in Insights" style="max-width:100%;height:auto;border-radius:12px;margin-top:16px">
+<p class="note">The history shown is sample data.</p>
 </section>
 <section id="rule">
 <h2>The 20-20-20 rule</h2>
@@ -207,7 +224,7 @@ footer p{margin:0 0 8px}
 </article>
 <article class="card">
 <h3>Shortcuts and URLs</h3>
-<p>Run a shortcut you made in Apple's Shortcuts app when a break starts and another when it ends. The second one also runs when you skip, snooze or quit mid-break. A <code>yutori://</code> URL scheme starts, skips, pauses and resumes.</p>
+<p>Run a shortcut you made in Apple's Shortcuts app when a break starts and another when it ends. The second one also runs when you skip, snooze or quit mid-break. A <code>yutori://</code> URL scheme starts a break, skips, postpones, pauses and resumes.</p>
 </article>
 <article class="card">
 <h3>Day progress</h3>
@@ -245,14 +262,14 @@ footer p{margin:0 0 8px}
 
 <section id="privacy">
 <h2>Privacy</h2>
-<p class="sub">Yutori works with no special permissions. Everything stays on your Mac.</p>
+<p class="sub">Yutori works with no special permissions. Calendar access and notifications are optional, and everything stays on your Mac.</p>
 <div class="grid">
 <article class="card">
 <h3>No accounts, no analytics</h3>
 <p>Everything is stored locally with SwiftData. There are no accounts and no analytics service.</p>
 </article>
 <article class="card">
-<h3>One network request</h3>
+<h3>Only the update check</h3>
 <p>The only network requests are the update check and, when you choose to install, the download. The check asks GitHub for the latest release and sends nothing about you or your Mac beyond what any web request reveals, such as your IP address.</p>
 </article>
 <article class="card">
@@ -299,7 +316,7 @@ footer p{margin:0 0 8px}
 <li><strong>Launch.</strong> Yutori lives in the menu bar and has no Dock icon. A short setup picks your rhythm, how firm breaks are, your working hours and your reminders. Open it again from Advanced.</li>
 <li><strong>Open unnotarized builds.</strong> If a release is not notarized, macOS refuses to open it the first time. Open System Settings, Privacy &amp; Security, choose Open Anyway, then confirm. The release notes say which kind of build you have.</li>
 </ol>
-<p class="note">About, Updates checks for a newer version when you ask, or at launch and once a day if you turn on Check automatically (off by default), and links to the download. Signed and notarized releases can be installed from there with one click.</p>
+<p class="note">About, Updates checks for a newer version when you ask, or at launch and once a day if you turn on Check automatically (off by default), and links to the download. When your copy and the new release are both notarized and signed with the same Developer ID, it can install the update after you click. Otherwise it opens the release page.</p>
 </section>
 
 <section id="uninstall">
@@ -316,11 +333,11 @@ defaults delete com.himudigonda.Yutori</code></pre>
 
 <section id="source">
 <h2>Build from source</h2>
-<p class="sub">You need Xcode 26 or later. <a href="https://github.com/casey/just">just</a> is optional but handy.</p>
+<p class="sub">You need Xcode 26 or later. <a href="https://github.com/himudigonda/Broski">Broski</a> runs the tasks.</p>
 <pre><code>git clone https://github.com/himudigonda/Yutori.git
 cd Yutori
-just build
-just test</code></pre>
+broski run build
+broski run test</code></pre>
 <p class="note">Or open <code>Yutori.xcodeproj</code> and press Run. The core timing package runs on its own with <code>swift test --package-path Packages/YutoriCore</code>.</p>
 </section>
 
