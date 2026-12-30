@@ -105,15 +105,19 @@ final class TelemetryService {
   }
 
   func saveNow() {
-    saveTask?.cancel()
-    saveTask = nil
-    guard let context, context.hasChanges else { return }
     do {
-      try context.save()
-      notifyChange()
+      try savePending()
     } catch {
       logger.error("Telemetry save failed: \(error.localizedDescription, privacy: .public)")
     }
+  }
+
+  func savePending() throws {
+    saveTask?.cancel()
+    saveTask = nil
+    guard let context, context.hasChanges else { return }
+    try context.save()
+    notifyChange()
   }
 
   @discardableResult

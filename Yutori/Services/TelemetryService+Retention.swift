@@ -52,7 +52,7 @@ extension TelemetryService {
     usage: Predicate<WorkBlockAppUsage>?
   ) throws -> PruneSummary {
     guard let context else { return .empty }
-    saveNow()
+    try savePending()
     do {
       let activityRows = try context.fetch(FetchDescriptor(predicate: activity))
       let breakRows = try context.fetch(FetchDescriptor(predicate: breaks))

@@ -402,4 +402,20 @@ struct TelemetryServiceTests {
     #expect(cleared.sessionsDeleted == 1)
     #expect(try context.fetchCount(FetchDescriptor<ActivityRecordModel>()) == 0)
   }
+
+  @Test func recordsThatCannotBeSavedSurviveAPrune() throws {
+    let url = try temporaryStoreURL()
+    let schema = TelemetryStore.makeContainer(at: url).schema
+    let readOnly = try TelemetryStore.open(
+      ModelConfiguration(schema: schema, url: url, allowsSave: false), usesMigrationPlan: false)
+    let context = readOnly.mainContext
+    let service = TelemetryService(saveDelay: .seconds(60))
+    service.attach(context, defaults: isolatedDefaults(), now: start)
+    play([.focusStarted, .activeTime(60), .focusEnded], on: service, from: start)
+    #expect(context.insertedModelsArray.isEmpty == false)
+    let unsaved = context.insertedModelsArray.count
+
+    #expect(service.pruneHistoricalData(retainingDays: 30, now: start) == .empty)
+    #expect(context.insertedModelsArray.count == unsaved)
+  }
 }
