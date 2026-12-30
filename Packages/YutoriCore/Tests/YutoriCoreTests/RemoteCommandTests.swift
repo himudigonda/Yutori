@@ -148,10 +148,8 @@ private func parse(_ text: String) -> RemoteCommand? {
     #expect(RemoteCommand.pause(minutes: 480).urlString == "yutori://pause?minutes=480")
   }
 
-  @Test func linksMadeForSuperZenStillWork() {
-    #expect(parse("superzen://start-break") == .startBreak)
-    #expect(parse("superzen://pause?minutes=30") == .pause(minutes: 30))
-    #expect(parse("superzen://pause?minutes=0") == nil)
-    #expect(parse("superzenx://skip") == nil)
+  @Test func linksWithAnotherSchemeAreRefused() {
+    #expect(parse("superzen://start-break") == nil)
+    #expect(parse("yutorix://skip") == nil)
   }
 }

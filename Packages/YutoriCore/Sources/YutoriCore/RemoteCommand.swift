@@ -8,7 +8,6 @@ public enum RemoteCommand: Equatable, Sendable {
   case postpone
 
   public static let scheme = "yutori"
-  public static let previousScheme = "superzen"
   public static let pauseMinutesRange = 1...480
 
   private static let prefix = scheme + "://"
@@ -37,8 +36,8 @@ public enum RemoteCommand: Equatable, Sendable {
   }
 
   private static func parse(_ text: String) -> RemoteCommand? {
-    guard let used = [prefix, previousScheme + "://"].first(where: text.hasPrefix) else { return nil }
-    let rest = text.dropFirst(used.count)
+    guard text.hasPrefix(prefix) else { return nil }
+    let rest = text.dropFirst(prefix.count)
     let parts = rest.split(separator: "?", maxSplits: 1, omittingEmptySubsequences: false)
     guard let host = parts.first else { return nil }
     let query: Substring? = parts.count > 1 ? parts[1] : nil

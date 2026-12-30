@@ -12,7 +12,6 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>yutori</string>
-				<string>superzen</string>
 			</array>
 		</dict>
 	</array>

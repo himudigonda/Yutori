@@ -9,7 +9,6 @@ enum SettingsBackup {
   static let currentVersion = 1
   static let maximumBytes = 1_000_000
   private static let appName = "Yutori"
-  private static let acceptedAppNames = [appName, PreviousAppImport.folderName]
   private static let machineKeys = [
     SettingKey.customImagePath, SettingKey.breakShortcutStart, SettingKey.breakShortcutEnd,
   ]
@@ -29,7 +28,7 @@ enum SettingsBackup {
   static func restore(_ data: Data, into defaults: UserDefaults) throws -> Int {
     guard data.count <= maximumBytes,
       let root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-      let app = root["app"] as? String, acceptedAppNames.contains(app), let version = root["version"] as? Int,
+      root["app"] as? String == appName, let version = root["version"] as? Int,
       let settings = root["settings"] as? [String: Any]
     else { throw Failure.notABackup }
     guard version <= currentVersion else { throw Failure.newerVersion }

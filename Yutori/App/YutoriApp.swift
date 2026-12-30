@@ -26,7 +26,6 @@ struct YutoriApp: App {
 
   init() {
     SingleInstance.yieldToRunningInstance()
-    if !AppRuntime.isHostingUnitTests { PreviousAppImport.run() }
     stateManager = StateManager.shared
     _ = FrontmostAppHistory.shared
     SettingsMigrations.run(in: .standard)
